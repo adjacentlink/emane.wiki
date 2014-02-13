@@ -1,1 +1,29 @@
-Welcome to the emane wiki!
+Welcome to the EMANE wiki!
+
+We have finally completed all major changes to our fork of EMANE and decided now was the right time to move to GitHub.
+
+We are preparing for our official 0.9.1 release and have made our preparation branch available for any early adopters.
+
+branch: release/v0.9.1
+
+With regression testing underway we are working on updating emulator user and model developer documentation.
+
+### Models
+====
+* [[Physical Layer Model]]
+* [[RF Pipe Model]]
+* [[IEEE 802.11abg Model]]
+* [[Comm Effect Model]]
+
+### Transports
+===
+* [[Raw Transport]]
+* [[Virtual Transport]]
+
+### Event Generators
+===
+* [[EEL Generator]]
+
+### Event Agents
+===
+* [[GPSD Location Agent]]
