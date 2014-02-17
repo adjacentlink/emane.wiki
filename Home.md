@@ -9,6 +9,10 @@ branch: release/v0.9.1
 With regression testing underway we are working on updating emulator user and model developer documentation.
 
 ===
+### Interfacing with the Emulator
+* [[EMANE Shell]]
+
+===
 ### Models
 
 * [[Physical Layer Model]]
