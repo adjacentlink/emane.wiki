@@ -30,7 +30,7 @@ The following configuration parameters are available to tailor layer functionali
 * [txpower](\#txpower)
 
 ###<a name='bandwidth'></a>**bandwidth**
-Defines the center frequency bandwidth in Hz
+Defines receiver bandwidth in Hz and also serves as the default bandwidth for OTA transmissions when not provided by the MAC.
 
 *Type:* uint64   
 *Running-State Modifiable:* no   
@@ -39,7 +39,7 @@ Defines the center frequency bandwidth in Hz
 *Default Value(s):* 1000000   
 
 ###<a name='fixedantennagain'></a>**fixedantennagain**
-Defines the antenna gain in dBi.
+Defines the antenna gain in dBi and is valid only when fixedantennagainenable is enabled.
 
 *Type:* double   
 *Running-State Modifiable:* yes   
@@ -57,7 +57,7 @@ Defines whether fixed antenna gain is used or whether antenna profiles are in us
 *Default Value(s):* yes   
 
 ###<a name='frequency'></a>**frequency**
-Defines the transmit center frequency in Hz. This value is included in the Common PHY Header of all transmitted OTA packets.
+Defines the default transmit center frequency in Hz when not provided by the MAC. This value is included in the Common PHY Header of all transmitted OTA packets.
 
 *Type:* uint64   
 *Running-State Modifiable:* no   
@@ -66,7 +66,7 @@ Defines the transmit center frequency in Hz. This value is included in the Commo
 *Default Value(s):* 2347000000   
 
 ###<a name='frequencyofinterest'></a>**frequencyofinterest**
-Defines a set of frequencies in Hz that the will be monitor.
+Defines a set of center frequencies in Hz that are monitored for reception as either in-band or out-of-band.
 
 *Type:* uint64   
 *Running-State Modifiable:* no   
@@ -75,7 +75,7 @@ Defines a set of frequencies in Hz that the will be monitor.
 *Default Value(s):* 2347000000   
 
 ###<a name='noisebinsize'></a>**noisebinsize**
-Noise bin size in microseconds.
+Defines the noise bin size in microseconds and translates into timing accuracy associated with aligning the start and end of reception times of multiple packets for modeling of interference effects.
 
 *Type:* uint64   
 *Running-State Modifiable:* no   
@@ -84,7 +84,7 @@ Noise bin size in microseconds.
 *Default Value(s):* 20   
 
 ###<a name='noisemaxclampenable'></a>**noisemaxclampenable**
-Clamp any above max segment offset, segment duration or message propagation to the maximums defined by noisemaxsegmentoffset, noisemaxsegmentduration and noisemaxmessagepropagation. When disabled any packet with an above max value will be dropped.
+Defines whether segment offset, segment duration and message propagation associated with a received packet will be clamped to their respective maximums defined by noisemaxsegmentoffset, noisemaxsegmentduration and noisemaxmessagepropagation. When disabled, any packet with an above max value will be dropped.
 
 *Type:* bool   
 *Running-State Modifiable:* no   
@@ -111,7 +111,7 @@ Noise maximum segment duration in microseconds.
 *Default Value(s):* 1000000   
 
 ###<a name='noisemaxsegmentoffset'></a>**noisemaxsegmentoffset**
-Noise maximum segment offset microseconds.
+Noise maximum segment offset in microseconds.
 
 *Type:* uint64   
 *Running-State Modifiable:* no   
@@ -138,7 +138,7 @@ Defines the pathloss mode of operation: precomputed, 2ray or freespace.
 *Regex:* ^(precomputed|2ray|freespace)$   
 
 ###<a name='subid'></a>**subid**
-Defines the Framework PHY subid used by multiple NEM definitions. Once instantiated, these NEMs may be using the same frequency. In order to differentiate between Framework PHY instances for different waveforms, the subid is used as part of the unique waveform identifying tuple: PHY Layer Registration Id, Framework PHY subid and packet center frequency.
+Defines the emulator PHY subid used by multiple NEM definitions. Once instantiated, these NEMs may be using the same frequency. In order to differentiate between emulator PHY instances for different waveforms, the subid is used as part of the unique waveform identifying tuple: PHY Layer Registration Id, emulator PHY subid and packet center frequency.
 
 *Type:* uint16   
 *Running-State Modifiable:* no   
@@ -147,7 +147,7 @@ Defines the Framework PHY subid used by multiple NEM definitions. Once instantia
 *Value Range:* [1,65535]   
 
 ###<a name='systemnoisefigure'></a>**systemnoisefigure**
-Defines the system noise figure in dB.
+Defines the system noise figure in dB and is used to determine the receiver sensitivity.
 
 *Type:* double   
 *Running-State Modifiable:* no   
@@ -156,7 +156,7 @@ Defines the system noise figure in dB.
 *Default Value(s):* 4.000000   
 
 ###<a name='timesyncthreshold'></a>**timesyncthreshold**
-Time sync detection threshold in microseconds. If a received OTA message is more than this threshold, the message reception time will be used as the source transmission time instead of the time contained in the Common PHY Header. This allows the emulator to be used across distributed nodes without time sync.
+Defines the time sync detection threshold in microseconds. If a received OTA message is more than this threshold, the message reception time will be used as the source transmission time instead of the time contained in the Common PHY Header. This allows the emulator to be used across distributed nodes without time sync.
 
 *Type:* uint64   
 *Running-State Modifiable:* no   
