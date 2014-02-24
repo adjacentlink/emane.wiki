@@ -24,7 +24,7 @@ The following configuration parameters are available to tailor layer functionali
 * [radiometricreportinterval](\#radiometricreportinterval)
 
 ###<a name='datarate'></a>**datarate**
-Datarate in bps.
+Defines the transmit datarate in bps. The datarate is used by the transmitter to compute the transmit delay (packet size/datarate) between successive transmissions.
 
 *Type:* uint64   
 *Running-State Modifiable:* yes   
@@ -33,7 +33,7 @@ Datarate in bps.
 *Default Value(s):* 1000000   
 
 ###<a name='delay'></a>**delay**
-Delay in seconds.
+Defines an additional fixed delay in seconds applied to each transmitted packet.
 
 *Type:* float   
 *Running-State Modifiable:* yes   
@@ -42,7 +42,7 @@ Delay in seconds.
 *Default Value(s):* 0.000000   
 
 ###<a name='enablepromiscuousmode'></a>**enablepromiscuousmode**
-Enable promiscuous mode.
+Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabled, all received packets (intended for the given node or not) that pass the probability of reception check are sent upstream to the transport.
 
 *Type:* bool   
 *Running-State Modifiable:* yes   
@@ -51,7 +51,7 @@ Enable promiscuous mode.
 *Default Value(s):* no   
 
 ###<a name='flowcontrolenable'></a>**flowcontrolenable**
-Enable flow control with transport.
+Defines whether flow control is enabled. Flow control only works with the virtual transport and the setting must match the setting within the virtual transport configuration.
 
 *Type:* bool   
 *Running-State Modifiable:* no   
@@ -60,7 +60,7 @@ Enable flow control with transport.
 *Default Value(s):* no   
 
 ###<a name='flowcontroltokens'></a>**flowcontroltokens**
-Number of flow control tokens.
+Defines the maximum number of flow control tokens (packet transmission units) that can be processed from the virtual transport without being refreshed. The number of available tokens at any given time is coordinated with the virtual transport and when the token count reaches zero, no further packets are transmitted causing application socket queues to backup.
 
 *Type:* uint16   
 *Running-State Modifiable:* no   
@@ -69,7 +69,7 @@ Number of flow control tokens.
 *Default Value(s):* 10   
 
 ###<a name='jitter'></a>**jitter**
-Jitter in seconds.
+Defines delay jitter in seconds applied to each transmitted packet. The jitter is added to the configured delay based on a uniform random distribution between +/- the configured jitter value.
 
 *Type:* float   
 *Running-State Modifiable:* yes   
@@ -78,7 +78,7 @@ Jitter in seconds.
 *Default Value(s):* 0.000000   
 
 ###<a name='neighbormetricdeletetime'></a>**neighbormetricdeletetime**
-Neighbor metric delete time in sec.
+Defines the time in seconds of no RF receptions from a given neighbor before it is removed from the neighbor table.
 
 *Type:* float   
 *Running-State Modifiable:* yes   
@@ -87,7 +87,7 @@ Neighbor metric delete time in sec.
 *Default Value(s):* 60.000000   
 
 ###<a name='pcrcurveuri'></a>**pcrcurveuri**
-Absolute URI of the PCR curve file.
+Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR).
 
 *Type:* string   
 *Running-State Modifiable:* no   
@@ -95,7 +95,7 @@ Absolute URI of the PCR curve file.
 *Occurrence Range:* [1,1]   
 
 ###<a name='radiometricenable'></a>**radiometricenable**
-Radio metric enable/disable.
+Defines if radio metrics will be reported up via the Radio to Router Interface (R2RI).
 
 *Type:* bool   
 *Running-State Modifiable:* no   
@@ -104,7 +104,7 @@ Radio metric enable/disable.
 *Default Value(s):* no   
 
 ###<a name='radiometricreportinterval'></a>**radiometricreportinterval**
-Radio metric report interval in sec.
+Defines the metric report interval in seconds in support of the R2RI feature.
 
 *Type:* float   
 *Running-State Modifiable:* no   
