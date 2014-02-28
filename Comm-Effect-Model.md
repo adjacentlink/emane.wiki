@@ -28,7 +28,7 @@ Defines the default connectivity mode for Comm Effects. When set to on, full con
 *Default Value(s):* yes   
 
 ###<a name='enablepromiscuousmode'></a>**enablepromiscuousmode**
-Enable promiscuous mode.
+Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabled, all received packets (intended for the given node or not) that pass the receive test are sent upstream to the transport.
 
 *Type:* bool   
 *Running-State Modifiable:* no   
@@ -37,14 +37,14 @@ Enable promiscuous mode.
 *Default Value(s):* no   
 
 ###<a name='filterfile'></a>**filterfile**
-Comm Effect filter XML file.
+Defines the absolute URI of the effects filter XML file which contains static filters to control network impairments.
 
 *Type:* string   
 *Running-State Modifiable:* no   
 *Occurrence Range:* [1,1]   
 
 ###<a name='groupid'></a>**groupid**
-Defines the Comm Effect Group Id.  Only NEMs in the same Comm Effect Group can communticate.
+Defines the Comm Effect Group Id.  Only NEMs in the same Comm Effect Group can communicate.
 
 *Type:* uint32   
 *Running-State Modifiable:* no   
@@ -53,7 +53,7 @@ Defines the Comm Effect Group Id.  Only NEMs in the same Comm Effect Group can c
 *Default Value(s):* 0   
 
 ###<a name='receivebufferperiod'></a>**receivebufferperiod**
-Receive buffer period in seconds.
+Defines the max buffering time in seconds for packets received from an NEM. The buffering interval for a given packet is determined by the bitrate for the source NEM and the packet size. Packets are then placed in a timed queue based on this interval and all packets that would cause the receive buffer period to be exceeded are discarded. A value of 0.0 disables the limit and allows all received packets to stack up in the queue.
 
 *Type:* double   
 *Running-State Modifiable:* no   
