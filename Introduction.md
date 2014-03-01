@@ -6,7 +6,7 @@ The EMANE emulator consists of three major subsystems:
  * [Event Processing] (#Event Processing)
 
 ###<a name='Emulation Processing'></a>Emulation Processing
-EMANE emulation processing consists of *physical layer model* instances paired with instances of one or more *radio (waveform) models*. The [[emulator|Man Page emane]] processes configuration XML in order to determine the type of radio model plugins to instantiate, how the models and [[physical layer|Physical Layer Model]] instances should be configured and what general application level settings to apply.
+EMANE emulation processing consists of *physical layer model* instances paired with instances of one or more *radio (waveform) models*. The [[emulator|Man Page emane]] processes [[configuration XML|Configuring the Emulator]] in order to determine the type of radio model plugins to instantiate, how the models and [[physical layer|Physical Layer Model]] instances should be configured and what general application level settings to apply.
 
 The EMANE distribution contains two radio models: 
  * [[RF Pipe Model]]
