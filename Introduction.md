@@ -51,7 +51,7 @@ The EMANE distribution contains four events:
  * Location Event
  * Pathloss Event
 
-Events are created by an event generator. The [[Event Service|Man Page emaneeventservice]] EMANE application processes configuration XML in order to determine the types of event generator plugins to instantiate, how the plugins should be configured and what general application level settings to apply.
+Events are created by an event generator. The [[Event Service|Man Page emaneeventservice]] EMANE application processes [[configuration XML|Configuring the Event Service]] in order to determine the types of event generator plugins to instantiate, how the plugins should be configured and what general application level settings to apply.
 
 The EMANE distribution contains one event generator that will create all the standard events:
  * [[EEL Generator]]
