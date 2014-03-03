@@ -11,6 +11,8 @@ With regression testing underway we are working on updating emulator user and mo
 ===
 ### Contents
 * [[Introduction]]
+   * [[Configuring the Emulator]]
+   * [[Configuring the Event Service]]
 * Interfacing with the Emulator  
    * [[EMANE Shell]]
 * [[Emulator Physical Layer|Physical Layer Model]]
