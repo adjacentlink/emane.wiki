@@ -17,13 +17,26 @@ the RF Pipe applies a delay between packets based on packet size and configured 
   2. The computed delay is sent to the emulator physical layer and is included in the Common PHY Header as message duration.
   3. Bandwidth is a per node limit and not an overall network limit.
 
-2. Transmission delay emulation: On the receive side (upstream), the RF Pipe will compute and apply a transmission delay for each packet before sending it up the stack. The transmission delay is computed as follows:  
+2. Network delay emulation:  On the transmit side (downstream), the RF Pipe will apply a configurable
+network delay before a packet is sent to the physical layer for transmission over the air. The network delay is computed as follows:
+
+  *networkDelay* = *delay* + *jitter*
+
+  Where,
+
+  *delay* is the configuration parameter [*delay*](#delay)  
+  *jitter* is the configuration parameter [*jitter*](#jitter)       
+
+3. Transmission delay emulation: On the receive side (upstream), the RF Pipe will compute and apply a transmission delay for each packet before sending it up the stack. The transmission delay is computed as follows:  
   
   *transmissionDelay* = *messageDuration* + *propagationDelay*
 
-  Where, both *messageDuration* and *propagationDelay* are provided by the transmitter via the Common PHY Header.
+  Where, 
 
-3. Use of user defined Packet Completion Rate (*PCR*) curves as a function of SINR. The RF Pipe does not apply any additional interference effects and as such, the use of negative SINR values within the PCR curve file is valid only when noise processing is enabled within the physical layer to raise the noise floor above the inherent receiver sensitivity.
+  *messageDuration* is provided by the transmitter via the Common PHY Header  
+  *propagationDelay* is computed by the physical layer using location events and provided as part of per packet control information
+
+4. Use of user defined Packet Completion Rate (*PCR*) curves as a function of SINR. The RF Pipe does not apply any additional inband interference effects and as such, the use of negative SINR values within the PCR curve file is valid only when the physical layer [[nodemode|Physical Layer Model#noisemode]] is set to *outofband* in order to raise the noise floor above the inherent receiver sensitivity.
 
 ##<a name='Packet Completion Rate'></a> Packet Completion Rate
 
