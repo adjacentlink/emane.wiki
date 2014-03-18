@@ -1,5 +1,6 @@
 ## <a name='Contents'></a>Contents
 * [Features](#Features)
+* [Packet Completion Rate](#Packet Completion Rate)
 * [Configuration Parameters](#Configuration Parameters)
 * [Example XML](#Example XML)
 * [Statistics](#Statistics)
@@ -8,7 +9,92 @@
 ---
 ##<a name='Features'></a>Features
 
+The RF Pipe provides the following set of features to support emulation of a varying of radio waveforms:
 
+1. Data/Burst rate emulation of bandwidth (rate of data transfer): On the transmit side (downstream),
+the RF Pipe applies a delay between packets based on packet size and configured data rate to limit the data transfer rate as configured. Where,  
+  1. Delay between packet transmissions is applied after packet transmission.
+  2. The computed delay is sent to the emulator physical layer and is included in the Common PHY Header as message duration.
+  3. Bandwidth is a per node limit and not an overall network limit.
+
+2. Transmission delay emulation: On the receive side (upstream), the RF Pipe will compute and apply a transmission delay for each packet before sending it up the stack. The transmission delay is computed as follows:  
+  
+  *transmissionDelay* = *messageDuration* + *propagationDelay*
+
+  Where, both *messageDuration* and *propagationDelay* are provided by the transmitter via the Common PHY Header.
+
+3. Use of user defined Packet Completion Rate (*PCR*) curves as a function of SINR. The RF Pipe does not apply any additional interference effects and as such, the use of negative SINR values within the PCR curve file is valid only when noise processing is enabled within the physical layer to raise the noise floor above the inherent receiver sensitivity.
+
+##<a name='Packet Completion Rate'></a> Packet Completion Rate
+
+The RF Pipe Packet Completion Rate is specified as a curve defined via XML. The curve definition is comprised of a series of SINR values along with their corresponding probability of reception. The curve definition must contain a minimum of two points with one SINR representing POR = 0 and one SINR representing POR = 100. Linear interpolation is preformed when an exact SINR match is not found.
+
+Specifying a packet size (*\<table\>* attribute *pktsize*) in the curve file will adjust the POR based on received packet size. Specifying a *pktsize* of 0 disregards received packet size when computing the POR.
+
+The POR is obtained using the following calculation when a non-zero *pktsize* is specified:
+
+*POR* = *POR0*^(*S1*/*S0*)
+
+Where,
+
+*POR0* is the POR value determined from the PCR curve for the given SINR value  
+*S0* is the packet size specified in the curve file (*pktsize*)  
+*S1* is the received packet size
+
+The emulator provides the following default RF Pipe PCR curve definition. 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pcr SYSTEM "file:///usr/share/emane/dtd/rfpipepcr.dtd">
+<pcr>
+    <table pktsize="0">
+        <row sinr="0.0"         por="0"/>
+        <row sinr="0.5"         por="2.5"/>
+        <row sinr="1.0"         por="5"/>
+        <row sinr="1.5"         por="7.5"/>
+        <row sinr="2.0"         por="10"/>
+        <row sinr="2.5"         por="12.5"/>
+        <row sinr="3.0"         por="15"/>
+        <row sinr="3.5"         por="17.5"/>
+        <row sinr="4.0"         por="20"/>
+        <row sinr="4.5"         por="22.5"/>
+        <row sinr="5.0"         por="25"/>
+        <row sinr="5.5"         por="27.5"/>
+        <row sinr="6.0"         por="30"/>
+        <row sinr="6.5"         por="32.5"/>
+        <row sinr="7.0"         por="35"/>
+        <row sinr="7.5"         por="37.5"/>
+        <row sinr="8.0"         por="40"/>
+        <row sinr="8.5"         por="42.5"/>
+        <row sinr="9.0"         por="45"/>
+        <row sinr="9.5"         por="47.5"/>
+        <row sinr="10.0"        por="50"/>
+        <row sinr="10.5"        por="52.5"/>
+        <row sinr="11.0"        por="55"/>
+        <row sinr="11.5"        por="57.5"/>
+        <row sinr="12.0"        por="60"/>
+        <row sinr="12.5"        por="62.5"/>
+        <row sinr="13.0"        por="65"/>
+        <row sinr="13.5"        por="67.5"/>
+        <row sinr="14.0"        por="70"/>
+        <row sinr="14.5"        por="72.5"/>
+        <row sinr="15.0"        por="75"/>
+        <row sinr="15.5"        por="77.5"/>
+        <row sinr="16.0"        por="80"/>
+        <row sinr="16.5"        por="82.5"/>
+        <row sinr="17.0"        por="85"/>
+        <row sinr="17.5"        por="87.5"/>
+        <row sinr="18.0"        por="90"/>
+        <row sinr="18.5"        por="92.5"/>
+        <row sinr="19.0"        por="95"/>
+        <row sinr="19.5"        por="97.5"/>
+        <row sinr="20.0"        por="100"/>
+    </table>
+</pcr>
+```
+
+The above definition produces the following PCR curve:
+[[images/rfpipepcr.png]]
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
