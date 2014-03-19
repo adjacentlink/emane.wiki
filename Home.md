@@ -34,3 +34,4 @@ With regression testing underway we are working on updating emulator user and mo
    * [[emaneeventservice|Man page emaneeventservice]]
    * [[emaneeventd|Man page emaneeventd]]
 * [[FAQ]]
+* [[Copyright]]
