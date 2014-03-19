@@ -8,6 +8,98 @@
 ---
 ##<a name='Features'></a>Features
 
+### Propagation Model
+
+Pathloss within the Universal PHY Layer is based on location or pathloss events. Pathloss is dynamically calculated based on location events when the [*propagationmodel*](#propagationmodel) configuration parameter is set to either *2ray* or *freespace* , which selects between the 2-ray flat earth or free space propagation models, respectively.
+
+Pathloss can be provided in realtime based on external propagation calculations using pathloss events. The
+[*propagationmodel*](#propagationmodel) configuration parameter should be set to *precomputed* in order to process inbound pathloss events.
+
+### Receive Power Calculation
+
+For each received packet, the physical layer computes the receiver power associated with that packet using the following calculation:
+
+*rxPower* = *txPower* + *txAntennaGain* + *rxAntennaGain* − *pathloss*
+
+Where,
+
+*txPower* is provided by the transmitter via the Common PHY Header  
+*txAntennaGain* is provided by the transmitter via the Common PHY Header or via an Antenna Profile event  
+*rxAntennaGain* is provided via the [*fixedantennagain*](#fixedantennagain) and [*fixedantennagainenable*](#fixedantennagainenable) configuration parameters or via an Antenna Profile event  
+*pathloss* is the pathloss between transmitter and receiver determined based on the [*propagationmodel*](#propagationmodel) configuration parameter
+
+If the *rxPower* is less than the *rxSensitivity*, the packet is silently discarded.
+
+*rxSensitivity* = −174 + *noiseFigure* + 10log(*bandWidth*)
+
+Where,
+
+*bandWidth* is defined by the configuration parameter [*bandwidth*](#bandwidth)  
+*noiseFigure* is defined by the configuration parameter [*systemnoisefigure*](#systemnoisefigure)
+
+### Antenna Gain Support
+
+For the emulator physical layer, antenna gain for a given NEM is defined via configuration using one of two methods: fixed gain or antenna profile.
+
+#### Fixed Antenna Gain
+
+The fixed antenna gain option provides the ability to specify the antenna gain for a given NEM to be utilized for all transmissions and receptions. To use a fixed antenna gain the  [*fixedantennagainenable*](#fixedantennagainenable) configuration parameter must be set to *on* and the  [*fixedantennagain*](#fixedantennagain) configuration parameter must be set to the floating point antenna gain in dBi. Both of these parameters are optional and the default configuration is to use a fixed antenna gain of 0 dBi. An NEM configured to use a fixed antenna gain utilizes the configured gain as the *rxAntennaGain* for all OTA received packets when computing *rxPower*. For all OTA transmissions, the NEM indicates the use of fixed antenna gain and the gain value within the Common PHY Header which in turn is used as the *txAntennaGain* by all NEMs receiving the OTA packets.
+
+#### Antenna Profile
+
+The antenna profile option provides the ability to utilize gain patterns, defined via XML, as a function of elevation and azimuth based on the transmitting and receiving NEM location and orientation (pitch, roll, yaw). Both EMANE antenna profile events and EMANE location events are required when using antenna patterns. To use antenna patterns the [*fixedantennagainenable*](#fixedantennagainenable) configuration parameter must be set to *off* and the emulator's [[antennaprofilemanifesturi|Configuring the Emulator#antennaprofilemanifesturi]] configuration parameter must be set accordingly.
+
+If antenna profiles are being utilized by one or more NEMs within the emulation experiment, the [[antennaprofilemanifesturi|Configuring the Emulator#antennaprofilemanifesturi]] configuration parameter must be configured for all emulator instances (including those instances hosting NEMs configured to use a fixed antenna gain). This is required to allow an NEM to determine the *txAntennaGain* when receiving an OTA packet from an NEM using an antenna profile.
+
+Similarly, each NEM must be aware of the antenna profile and pointing information of all NEMs using antenna profiles. EMANE antenna profile events are used to sync the information across the emulation.
+
+Radio Models can send the physical layer an antenna profile control message to change the antenna profile or to re-point the antenna. This control message can even be specified on a packet by packet basis in the downstream direction. When the physical layer receives an antenna profile control message from a radio model, it will create an antenna profile event and transmit the event in one of two ways:
+
+  1. If the antenna profile control message was sent as part of a downstream packet processing request, the antenna profile event will be attached to the OTA packet and transmitted as rider with the OTA message. All NEMs will process the antenna profile event prior to processing the OTA packet.
+
+  2. If the antenna profile control message was sent as part of a downstream control processing request, the antenna profile event will be sent using the event multicast channel.
+
+#### Noise Processing
+
+The physical layer provides the ability to assess the impact of intentional and unintentional noise
+sources within the emulation by adjusting the noise floor. This is achieved by summing the energy of
+signals within the appropriate frequency of interest over a given time interval and reporting a spectrum window containing received signal energy to a requesting radio model. A radio model should wait until the transmission end-of-reception time before requesting a spectrum window over a desired time period.
+
+The physical layer has the ability to record all signal energy, out-of-band signal energy, or no signal energy based on the [*noisemode*](#noisemode) configuration parameter. When no signal energy is being recorded or no signal energy occurred over a given request interval, the receiver sensitivity is used as the noise floor.
+
+When recording all signal energy, it is the radio model's responsibility to remove the in-band signal from the spectrum window prior to computing the SINR.
+
+#### Frequency Diversity
+
+The physical layer provides the ability to send multiple signals (of constant bandwidth) in frequency and/or time within a single OTA message. A radio model can utilize this feature by populating the frequency control message which accompanies a downstream packet processing request, with information for multiple frequency segments. Frequency segment information includes the segment center frequency, total time duration, and the offset from the transmission time stamp.
+
+Depending on the current noise mode one of four actions will be taken for all segments where the *rxPower* > *rxSensitivity*:
+
+  1. If [*noisemode*](#noisemode) is *all*, the signal energy for each frequency segment will be applied to the spectrum monitor based on frequency of interest bandwidth overlap.
+
+  2. If [*noisemode*](#noisemode) is *outofband* and this is an out-of-band packet, the signal energy for each frequency segment will be applied to the spectrum monitor based on frequency of interest bandwidth overlap.
+
+  3. If [*noisemode*](#noisemode) is *outofband* and this is an in-band packet, no energy will be applied to the spectrum monitor.
+
+  4. If [*noisemode*](#noisemode) is *none*, no energy will be applied to the spectrum monitor.
+
+A radio model will only receive those frequency segments where *rxPower* > *rxSensitivity*. Any frequency segment that has a center frequency that is not in the physical layer's frequency of interest list will cause the entire message to be treated as out-of-band.
+
+#### Collaborative Transmission
+
+The physical layer provides the ability to send a single OTA message specifying multiple transmitters to minimize OTA traffic. A radio model can utilize this feature by populating the transmitter control message which accompanies a downstream packet processing request, with information for multiple transmitters. Transmitter information includes the NEM Id of the transmitter and the transmission power.
+
+Upon the reception of an OTA packet with multiple transmitters, the physical layer will calculate the *rxPower* from each transmitter and sum up the energy. Depending on the current noise mode one of four actions will be taken provided the *summed rxPower* > *rxSensitivity*:
+
+  1. If [*noisemode*](#noisemode) is *all*, the summed energy will be applied to the spectrum monitor based on frequency of interest bandwidth overlap.
+
+  2. If [*noisemode*](#noisemode) is *outofband* and this is an out-of-band packet, the summed energy will be applied to the spectrum monitor based on frequency of interest bandwidth overlap.
+
+  3. If [*noisemode*](#noisemode) is *outofband* and this is an in-band packet, no energy will be applied to the spectrum monitor.
+
+  4. If [*noisemode*](#noisemode) is *none*, no energy will be applied to the spectrum monitor.
+
+Regardless of [*noisemode*](#noisemode), the radio model will only receive the packet when the *summed rxPower* > *rxSensitivity*. The radio model will receive no indication that this packet was a collaborative transmission.
 
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
