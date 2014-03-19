@@ -1,5 +1,5 @@
 Copyright (c) 2014 - Adjacent Link LLC, Bridgewater, New Jersey   
-This work is licensed under a [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/).
+Except where otherwise noted, content on this site is licensed under a [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/).
 
 Portions of this documentation derive from *EMANE User Manual 0.8.1* which has the following license:
 
