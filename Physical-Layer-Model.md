@@ -10,10 +10,9 @@
 
 ### Propagation Model
 
-Pathloss within the Universal PHY Layer is based on location or pathloss events. Pathloss is dynamically calculated based on location events when the [*propagationmodel*](#propagationmodel) configuration parameter is set to either *2ray* or *freespace* , which selects between the 2-ray flat earth or free space propagation models, respectively.
+Pathloss within the Universal PHY Layer is based on location or pathloss events. Pathloss is dynamically calculated based on location events when the [*propagationmodel*](#propagationmodel) configuration parameter is set to either *2ray* or *freespace* , which selects between the 2-ray flat earth or freespace propagation models, respectively.
 
-Pathloss can be provided in realtime based on external propagation calculations using pathloss events. The
-[*propagationmodel*](#propagationmodel) configuration parameter should be set to *precomputed* in order to process inbound pathloss events.
+Pathloss can be provided in realtime based on external propagation calculations using pathloss events. The [*propagationmodel*](#propagationmodel) configuration parameter should be set to *precomputed* in order to process inbound pathloss events.
 
 ### Receive Power Calculation
 
@@ -61,19 +60,19 @@ Radio Models can send the physical layer an antenna profile control message to c
 
 #### Noise Processing
 
-The physical layer provides the ability to assess the impact of intentional and unintentional noise
-sources within the emulation by adjusting the noise floor. This is achieved by summing the energy of
-signals within the appropriate frequency of interest over a given time interval and reporting a spectrum window containing received signal energy to a requesting radio model. A radio model should wait until the transmission end-of-reception time before requesting a spectrum window over a desired time period.
+The physical layer provides the ability to assess the impact of intentional and unintentional noise sources within the emulation by adjusting the noise floor. This is achieved by summing the energy of signals within the appropriate frequency of interest over a given time interval and reporting a spectrum window containing received signal energy to a requesting radio model. A radio model should wait until the transmission end-of-reception time before requesting a spectrum window over a desired time period.
 
 The physical layer has the ability to record all signal energy, out-of-band signal energy, or no signal energy based on the [*noisemode*](#noisemode) configuration parameter. When no signal energy is being recorded or no signal energy occurred over a given request interval, the receiver sensitivity is used as the noise floor.
 
 When recording all signal energy, it is the radio model's responsibility to remove the in-band signal from the spectrum window prior to computing the SINR.
 
+The spectrum service can also be utilized by a radio model to support Dynamic Spectrum Access (*DSA*) by requesting a spectrum window over a valid time interval independent of an upstream packet reception.
+
 #### Frequency Diversity
 
 The physical layer provides the ability to send multiple signals (of constant bandwidth) in frequency and/or time within a single OTA message. A radio model can utilize this feature by populating the frequency control message which accompanies a downstream packet processing request, with information for multiple frequency segments. Frequency segment information includes the segment center frequency, total time duration, and the offset from the transmission time stamp.
 
-Depending on the current noise mode one of four actions will be taken for all segments where the *rxPower* > *rxSensitivity*:
+Depending on the current noise mode, one of four actions will be taken for all segments where the *rxPower* > *rxSensitivity*:
 
   1. If [*noisemode*](#noisemode) is *all*, the signal energy for each frequency segment will be applied to the spectrum monitor based on frequency of interest bandwidth overlap.
 
@@ -87,9 +86,9 @@ A radio model will only receive those frequency segments where *rxPower* > *rxSe
 
 #### Collaborative Transmission
 
-The physical layer provides the ability to send a single OTA message specifying multiple transmitters to minimize OTA traffic. A radio model can utilize this feature by populating the transmitter control message which accompanies a downstream packet processing request, with information for multiple transmitters. Transmitter information includes the NEM Id of the transmitter and the transmission power.
+The physical layer provides the ability to send a single OTA message specifying multiple transmitters to minimize OTA traffic. A radio model can utilize this feature by populating the transmitter control message, which accompanies a downstream packet processing request, with information for multiple transmitters. Transmitter information includes the NEM Id of the transmitter and the transmission power.
 
-Upon the reception of an OTA packet with multiple transmitters, the physical layer will calculate the *rxPower* from each transmitter and sum up the energy. Depending on the current noise mode one of four actions will be taken provided the *summed rxPower* > *rxSensitivity*:
+Upon the reception of an OTA packet with multiple transmitters, the physical layer will calculate the *rxPower* from each transmitter and sum up the energy. Depending on the current noise mode, one of four actions will be taken, provided the *summed rxPower* > *rxSensitivity*:
 
   1. If [*noisemode*](#noisemode) is *all*, the summed energy will be applied to the spectrum monitor based on frequency of interest bandwidth overlap.
 
