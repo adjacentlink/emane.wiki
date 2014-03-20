@@ -24,7 +24,7 @@ Options:
 
 ===
 ###<a name='Interactive Mode'></a> Interactive Mode
-To enter interactive mode start *emanesh* with the address of the emulator instance you wish to connect to. You will see the *emanesh* prompt which will show the address and port of the connected emulator instance.
+To enter interactive mode, start *emanesh* with the address of the emulator instance you wish to connect to. You will see the *emanesh* prompt which will show the address and port of the connected emulator instance.
 
 ```shell
 $ emanesh localhost
