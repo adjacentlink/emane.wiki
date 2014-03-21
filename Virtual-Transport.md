@@ -7,7 +7,23 @@
 
 ---
 ##<a name='Features'></a>Features
+The Virtual Transport creates a virtual interface for use as the emulation/application domain boundary. IP packets routed to the virtual device are encapsulated and transmitted to their respective NEM for downstream processing. Packets received over-the-air are processed up the NEM stack and transmitted to the NEM’s respective virtual transport for injection back into the kernel IP stack.
 
+The newly created virtual interface is assigned an Ethernet address derived from the NEM Id associated with the transport using the following format: *02:02:00:00:XX:XX* , where *XX:XX* is the 16 bit NEM Id. This allows easy mapping of Ethernet MAC addresses to NEM Ids for unicast frames. Multicast and broadcast frames map to the NEM broadcast address *0xFFFF*.
+
+Virtual Transport capabilities include the following:
+
+1. IPv4 and IPv6 Capable - Supports IPv4 and IPv6 virtual interface address assignments and packet processing.
+
+2. Flow Control - Supports flow control with a corresponding flow control capable NEM layer in order to provide feedback between the emulation stack and application domain socket queues.
+
+3. Virtual Interface Management - Supports configuring virtual interface addresses or can be configured to allow virtual interfaces to be managed externally, for example via DHCP.
+
+4. Raw Transport Interoperability - Supports interoperability with [[Raw Transport]] emulation/application domain boundaries using ARP caching to learn network/NEM Id associations.
+
+5. Bitrate Enforcement - Supports bitrate enforcement for use with models that do not limit bitrate based on emulation implementation.
+
+6. Broadcast Only Mode - Supports forced NEM broadcasting of all IP packet types: unicast, broadcast and multicast.
 
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
