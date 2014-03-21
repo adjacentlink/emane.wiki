@@ -2,7 +2,7 @@ The [[Virtual Transport]] supports flow control using a token based exchange mec
 
 | Component                | Enable Configuration | Token Configuration |        
 |--------------------------|----------------------|---------------------|
-|[[Virtual transport]]     | [[flowcontrolenable|Virtual Transport#flowcontrolenable]]| |
+|[[Virtual Transport]]     | [[flowcontrolenable|Virtual Transport#flowcontrolenable]]| |
 |[[RF Pipe|RF Pipe Model]] | [[flowcontrolenable|RF Pipe Model#flowcontrolenable]] | [[flowcontroltokens|RF Pipe Model#flowcontroltokens]] |
 |[[IEEE 802.11abg|IEEE 802.11abg Model]]|[[flowcontrolenable|IEEE 802.11abg Model#flowcontrolenable]] | [[flowcontroltokens|IEEE 802.11abg Model#flowcontroltokens]] |
 
