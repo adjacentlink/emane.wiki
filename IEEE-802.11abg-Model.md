@@ -7,7 +7,203 @@
 
 ---
 ##<a name='Features'></a>Features
+The IEEE 802.11abg radio model provides the following set of features:
 
+1. Supports flow control.
+
+2. Supports the following waveform modes and data rates with the appropriate timing:
+  1. 802.11b (DSS rates: 1, 2, 5.5 and 11 Mbps)
+  2. 802.11a/g (OFDM rates: 6, 9, 12, 18, 24, 36, 48 and 54 Mbps)
+  3. 802.11b/g (DSS and OFDM rates)
+
+3. Supports only the DCF channel access function. PCF and beacon transmissions are not supported.
+
+4. Supports both unicast and broadcast transmissions. Unicast transmissions include the ability to emulate control message (RTS/CTS) behavior as well as retries without actually transmitting the control messages or the re-transmission of the data message. The emulation of unicast does not replicate exponential growth of the contention window as a result of detected failures.
+
+5. Supports Wi-Fi multimedia (WMM) capabilities. The initial implementation supports the ability to classify four different traffic classes (Background, Best Effort, Video and Voice) where the higher priority classes (voice and video) are serviced first.
+
+6. Supports user defined Packet Completion Rate curves as a function of SINR.
+
+7. Default curves are provided for each of the supported 802.11 modulation and data rate combinations. Default curves are based on theoretical equations for determining Bit Error Rate (BER) in an Additive White Gaussian Noise (AWGN) channel.
+
+8. The IEEE 802.11abg radio model does adjust the interference on a per packet basis based on detected collisions and as such supports negative SINR values as can be seen in the default curves
+
+---
+##<a name='Packet Completion Rate'></a>Packet Completion Rate
+
+The IEEE 802.11abg Packet Completion Rate is specified as curves defined via XML. The curve definitions are comprised of a series SINR values along with their corresponding probability of reception. A curve definition must contain a minimum of two points with one SINR representing *POR = 0* and one SINR representing *POR = 100*. Linear interpolation is preformed when an exact SINR match is not found.
+
+Specifying a packet size (*\<table\>* attribute *pktsize*) in the curve file will adjust the POR based on received packet size. Specifying a *pktsize* of 0 disregards received packet size when computing the POR.
+
+The POR is obtained using the following calculation when a non-zero *pktsize* is specified:
+
+*POR* = *POR0*^(*S1*/*S0*)
+
+Where,
+
+*POR0* is the POR value determined from the PCR curve for the given SINR value  
+*S0* is the packet size specified in the curve file (*pktsize*)  
+*S1* is the received packet size
+
+The emulator provides the following default RF Pipe PCR curve definition. 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pcr SYSTEM "file:///usr/share/emane/dtd/ieee80211pcr.dtd">
+<pcr>
+  <table pktsize="128">
+
+    <!-- 1Mpbs -->
+    <datarate index="1">
+      <row sinr="-9.0"  por="0.0"/>
+      <row sinr="-8.0"  por="1.4"/>
+      <row sinr="-7.0"  por="21.0"/>
+      <row sinr="-6.0"  por="63.5"/>
+      <row sinr="-5.0"  por="90.7"/>
+      <row sinr="-4.0"  por="98.6"/>
+      <row sinr="-3.0"  por="99.9"/>
+      <row sinr="-2.0"  por="100.0"/>
+    </datarate>
+
+    <!-- 2Mpbs -->
+    <datarate index="2">
+      <row sinr="-6.0"  por="0"/>
+      <row sinr="-5.0"  por="1.4"/>
+      <row sinr="-4.0"  por="20.6"/>
+      <row sinr="-3.0"  por="63.1"/>
+      <row sinr="-2.0"  por="90.5"/>
+      <row sinr="-1.0"  por="98.5"/>
+	    <row sinr="0.0"   por="99.9"/>
+      <row sinr="1.0"   por="100.0"/>
+    </datarate>
+
+    <!-- 5.5Mpbs -->
+    <datarate index="3">
+      <row sinr="-2.0"  por="0.0"/>
+      <row sinr="-1.0"  por="0.2"/>
+      <row sinr="0.0"   por="9.1"/>
+      <row sinr="1.0"   por="46.2"/>
+      <row sinr="2.0"   por="82.8"/>
+      <row sinr="3.0"   por="96.7"/>
+      <row sinr="4.0"   por="99.6"/>
+      <row sinr="5.0"   por="100.0"/>
+    </datarate>
+
+    <!-- 11Mpbs -->
+    <datarate index="4">
+      <row sinr="1.0"   por="0.0"/>
+      <row sinr="2.0"   por="0.2"/>
+      <row sinr="3.0"   por="8.9"/>
+      <row sinr="4.0"   por="45.8"/>
+      <row sinr="5.0"   por="82.5"/>
+      <row sinr="6.0"   por="96.7"/>
+      <row sinr="7.0"   por="99.6"/>
+      <row sinr="8.0"   por="100.0"/>
+    </datarate>
+
+    <!-- 6Mpbs -->
+    <datarate index="5">
+      <row sinr="-2.0"  por="0.0"/>
+      <row sinr="-1.0"  por="5.5"/>
+      <row sinr="0.0"   por="39.8"/>
+      <row sinr="1.0"   por="79.0"/>
+      <row sinr="2.0"   por="96.0"/>
+      <row sinr="3.0"   por="99.5"/>
+      <row sinr="4.0"   por="100.0"/>
+    </datarate>
+
+    <!-- 9Mpbs -->
+    <datarate index="6">
+      <row sinr="-1.0"  por="0.0"/>
+      <row sinr="0.0"   por="0.3"/>
+      <row sinr="1.0"   por="10.5"/>
+      <row sinr="2.0"   por="50.3"/>
+      <row sinr="3.0"   por="84.9"/>
+      <row sinr="4.0"   por="97.5"/>
+      <row sinr="5.0"   por="99.7"/>
+      <row sinr="6.0"   por="100.0"/>
+    </datarate>
+
+    <!-- 12Mpbs -->
+    <datarate index="7">
+      <row sinr="3.0"   por="0.0"/>
+      <row sinr="4.0"   por="14.3"/>
+      <row sinr="5.0"   por="55.2"/>
+      <row sinr="6.0"   por="87.5"/>
+      <row sinr="7.0"   por="97.8"/>
+      <row sinr="8.0"   por="99.8"/>
+      <row sinr="9.0"   por="100.0"/>
+    </datarate>
+
+    <!-- 18Mpbs -->
+    <datarate index="8">
+      <row sinr="4.0"   por="0.0"/>
+      <row sinr="5.0"   por="1.7"/>
+      <row sinr="6.0"   por="21.5"/>
+      <row sinr="7.0"   por="65.0"/>
+      <row sinr="8.0"   por="91.2"/>
+      <row sinr="9.0"   por="98.7"/>
+      <row sinr="10.0"  por="99.9"/>
+      <row sinr="11.0"  por="100.0"/>
+    </datarate>
+
+    <!-- 24Mpbs -->
+    <datarate index="9">
+      <row sinr="9.0"   por="0.0"/>
+      <row sinr="10.0"  por="2.2"/>
+      <row sinr="11.0"  por="23.8"/>
+      <row sinr="12.0"  por="64.4"/>
+      <row sinr="13.0"  por="90.4"/>
+      <row sinr="14.0"  por="98.4"/>
+      <row sinr="15.0"  por="99.8"/>
+      <row sinr="16.0"  por="100.0"/>
+    </datarate>
+
+    <!-- 36Mpbs -->
+    <datarate index="10">
+      <row sinr="10.0"  por="0.0"/>
+      <row sinr="11.0"  por="0.1"/>
+      <row sinr="12.0"  por="4.6"/>
+      <row sinr="13.0"  por="32.4"/>
+      <row sinr="14.0"  por="72.8"/>
+      <row sinr="15.0"  por="93.4"/>
+      <row sinr="16.0"  por="99.0"/>
+      <row sinr="17.0"  por="99.9"/>
+      <row sinr="18.0"  por="100.0"/>
+    </datarate>
+
+    <!-- 48Mpbs -->
+    <datarate index="11">
+      <row sinr="16.0"  por="0.0"/>
+      <row sinr="17.0"  por="1.3"/>
+      <row sinr="18.0"  por="15.8"/>
+      <row sinr="19.0"  por="53.5"/>
+      <row sinr="20.0"  por="84.9"/>
+      <row sinr="21.0"  por="96.8"/>
+      <row sinr="22.0"  por="99.6"/>
+      <row sinr="23.0"  por="100.0"/>
+    </datarate>
+
+    <!-- 54Mpbs -->
+    <datarate index="12">
+      <row sinr="17.0"  por="0.0"/>
+      <row sinr="18.0"  por="0.2"/>
+      <row sinr="19.0"  por="5.7"/>
+      <row sinr="20.0"  por="32.4"/>
+      <row sinr="21.0"  por="71.3"/>
+      <row sinr="22.0"  por="92.4"/>
+      <row sinr="23.0"  por="99.9"/>
+      <row sinr="24.0"  por="100.0"/>
+    </datarate>
+  </table> 
+</pcr>
+```
+
+The above definition produces the following PCR curves for IEEE 802.11b (DSS):
+[[images/ieee80211pcr-b.png]]
+
+The above definition produces the following PCR curves for IEEE 802.11ag (OFDM):
+[[images/ieee80211pcr-ag.png]]
 
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
@@ -175,6 +371,12 @@ Defines the minimum contention window size in slots for category 3.
 
 ###<a name='distance'></a>**distance**
 Defines the max propagation distance in meters used to compute slot size.
+
+Where,
+
+*slotTime = fixedSlotTime + propagationTime*  
+*fixedSlotTime = 9*  
+*propagationTime = distance/300*  
 
 *Type:* uint32   
 *Running-State Modifiable:* no   
