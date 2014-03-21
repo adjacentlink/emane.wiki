@@ -18,7 +18,7 @@ The following steps 1 through 12 define the process of determining the *rxAntenn
   3. Perform the following coordinate transformation
 
      *X = (N + altitude) * cos(latitude) * cos(longitude)*  
-     *Y = (N + altitude) * cos(longitude) * sin(longitude)*  
+     *Y = (N + altitude) * cos(latitude) * sin(longitude)*  
      *U = (N*(1-e2) + altitude) * sin(latitude)*  
 
   4. Perform above transformation for both the transmitter and receiver
