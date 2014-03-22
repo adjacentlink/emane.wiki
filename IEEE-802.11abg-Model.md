@@ -1,5 +1,6 @@
 ## <a name='Contents'></a>Contents
 * [Features](#Features)
+* [Packet Completion Rate](#Packet Completion Rate)
 * [Configuration Parameters](#Configuration Parameters)
 * [Example XML](#Example XML)
 * [Statistics](#Statistics)
