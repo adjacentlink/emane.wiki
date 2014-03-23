@@ -8,6 +8,17 @@
 ---
 ##<a name='Features'></a>Features
 
+The Comm Effect utility model provides the ability to define the following network impairments:
+
+ * Loss: The percentage of packets that will be dropped utilizing a uniform loss distribution model.
+
+ * Latency: The average delay for a packet to traverse the network. The total delay is composed of a fixed and variable component. The fixed amount of the delay is defined via a latency configuration parameter and the variable amount via a jitter configuration parameter The jitter is determined randomly using a uniform random distribution model around +/- jitter . The randomly generated jitter value is then added to the fixed latency to determine the total delay.
+
+ * Duplicates: The percentage of packets that will be duplicated at the receiver.
+
+ * Unicast Bitrate: The bitrate for packets destined for the NEM or handled in promiscuous mode.
+
+ * Broadcast Bitrate: The bitrate for packets destined for the NEM broadcast address.
 
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
