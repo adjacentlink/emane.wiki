@@ -48,7 +48,7 @@ In addition to the event based network impairments, the Comm Effect model provid
     4. ttl - Time to live in IPv4 header. Valid range 0 - 255, where 0 implies don’t care.
     5. tos - Type of Service/Differentiated Services in IPv4 header. Valid range 0 - 255, where 0 implies don’t care.
 
-  In addition, a filter can be defined via the IPv4 protocol field in the header. The communication protocol can be defined by a name or numerical value. Currently, udp is the only protocol that can be defined by name. All other protocols must be identified via numerical value.
+  In addition, a filter can be defined via the IPv4 protocol field in the header. The communication protocol can be defined by name or numerical value. Currently, udp is the only protocol that can be defined by name. All other protocols must be identified via numerical value.
 
   1. udp - Used to identify UDP protocol by name. When using this mechanism to define the udp
 protocol, sport and/or dport can also be identified for the udp protocol header. The valid range
@@ -95,12 +95,12 @@ from 0 to 255.
     4. jitter - The random variation applied to the packets that match the associated target.  
        sec - Seconds have a valid range 0 to 65535.  
        usec - Microseconds have a valid range 0 to 999999.
-    5. unicastbitrate - The bitrate (bps) applied to packets addressed to the NEM or received in promiscuous mode matching the associated target . The bitrate has a valid range from 0 meaning unused to max unsigned 64 bit number.
-    6. broadcastbitrate -The bitrate (bps) applied to packets addressed to the NEM broadcast address matching the associated target . The bitrate has a valid range from 0 meaning unused to max unsigned 64 bit number.
+    5. unicastbitrate - The bitrate (bps) applied to packets addressed to the NEM or received in promiscuous mode matching the associated target . The bitrate has a valid range from 0, meaning unused, to max unsigned 64 bit number.
+    6. broadcastbitrate -The bitrate (bps) applied to packets addressed to the NEM broadcast address matching the associated target . The bitrate has a valid range from 0, meaning unused, to max unsigned 64 bit number.
 
 5. The filters and their associated impairments are defined at initialization and cannot be altered during emulation.
 
-6. Filter ordering determines the network impairment and as such, more specific filters should be defined first. Each received packet is evaluated against the defined filters in order and the first match determines the impairment to be applied. In the below example, a packet as it is received by a node will be evaluated against each of the four filters (OSPF, TOS, UDP, DEFAULT) in order and the respective effect will be applied based on the first match. It should be noted that the inclusion of the DEFAULT filter should only be used when Comm Effect events are not being utilized since the filters take precedence. When filters are used in conjunction with Comm Effect events, the event driven impairments serve as the default effect for all packets that do not match a filter target.
+6. Filter ordering determines the network impairment, and as such, more specific filters should be defined first. Each received packet is evaluated against the defined filters in order and the first match determines the impairment to be applied. In the below example, a packet as it is received by a node will be evaluated against each of the four filters (OSPF, TOS, UDP, DEFAULT) in order and the respective effect will be applied based on the first match. It should be noted that the inclusion of the DEFAULT filter should only be used when Comm Effect events are not being utilized since the filters take precedence. When filters are used in conjunction with Comm Effect events, the event driven impairments serve as the default effect for all packets that do not match a filter target.
 
   ```xml
 <?xml version='1.0' encoding='UTF-8'?>
