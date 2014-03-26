@@ -1,4 +1,3 @@
-
 ### 0.9.1
 
 * Source tree layout changed to reflect namespace layout
@@ -19,10 +18,10 @@
 * Added *emaneinfo* application to generate plugin manifest XML documentation
 * Replaced Debug Port with Remote Control Port API. See [specification](https://github.com/adjacentlink/emane/blob/v0.9.1/src/libemane/remotecontrolportapi.proto).
 * Added the EMANE Shell (*emanesh*), an interactive Remote Control Port client.
-* Added Radio-to-Router Interface (R2RI) control message support to RF Pipe and IEEE 802.11abg models. Message provide a common set of radio metrics that can be used by clients supporting various radio-to-router protocols such as PPPoE, DLEP, etc.
-* Added *DownstreamPacket::attachEvent* to attach events to a packet for transmission across the OTA Channel instead of the Event Channel. When attached events are received as part of an OTA packet transmission, they are deserialized and pushed onto the Functor Queue Messaging API before the upstream packet is enqueued. Providing a guarantee of event processing  prior to packet processing.
+* Added Radio-to-Router Interface (R2RI) control message support to RF Pipe and IEEE 802.11abg models. Messages provide a common set of radio metrics that can be used by clients supporting various radio-to-router protocols such as PPPoE, DLEP, etc.
+* Added *DownstreamPacket::attachEvent* to attach events to a packet for transmission across the OTA Channel instead of the Event Channel. When attached, events are received as part of an OTA packet transmission. They are deserialized and pushed onto the Functor Queue Messaging API before the upstream packet is enqueued, providing a guarantee of event processing  prior to packet processing.
 * Universal PHY replaced by the emulator physical layer
-* New Spectrum Service provides radio models with spectrum information for use when calculating SINR and in support of Dynamic Spectrum Access (DSA) by requesting a spectrum window over a valid time interval independent of upstream packet reception.
+* New Spectrum Service provides radio models with spectrum information for use when calculating SINR and in support of Dynamic Spectrum Access (DSA)
 * Relocated  RF Pipe latency and jitter capability to downstream  processing in order to align with EoR spectrum querying
 * Log Service modified to off load logging to a low priority thread 
 * DTD modifications
