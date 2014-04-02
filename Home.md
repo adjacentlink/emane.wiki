@@ -32,6 +32,7 @@ Latest stable version: 0.9.1
    * [[emanetransportd|Man page emanetransportd]]
    * [[emaneeventservice|Man page emaneeventservice]]
    * [[emaneeventd|Man page emaneeventd]]
+* [[Building Packages from Source|Build]]
 * [[Installing from Pre-built Packages|Install]]
 * [[FAQ]]
 * [[Copyright]]
