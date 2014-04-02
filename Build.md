@@ -19,7 +19,7 @@ protobuf-python libpcap-devel pcre-devel libuuid-devel python-lxml rpm-build
 
 2. Install ACE:
   ```
-# ACE_VERSION=6.2.5-45.2; yum install \
+# ACE_VERSION=6.2.5-45.2; sudo yum install \
 http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_20/$(arch)/ace-$ACE_VERSION.$(arch).rpm \
 http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_20/$(arch)/ace-devel-$ACE_VERSION.$(arch).rpm \
 http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_20/$(arch)/mpc-$ACE_VERSION.$(arch).rpm
@@ -58,7 +58,7 @@ protobuf-python libpcap-devel pcre-devel libuuid-devel python-lxml rpm-build
 
 2. Install ACE:
   ```
-# ACE_VERSION=6.2.5-45.2; yum install \
+# ACE_VERSION=6.2.5-45.2; sudo yum install \
 http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_19/$(arch)/ace-$ACE_VERSION.$(arch).rpm \
 http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_19/$(arch)/ace-devel-$ACE_VERSION.$(arch).rpm \
 http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_19/$(arch)/mpc-$ACE_VERSION.$(arch).rpm
