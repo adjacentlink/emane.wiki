@@ -697,42 +697,6 @@ The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
 :--|:--:|:--:|:--
-|avgDownstreamPacketSizeBroadcastGenerated0|float|yes|Average layer generated downstream broadcast packet size|
-|avgDownstreamPacketSizeBroadcastGenerated1|float|yes|Average layer generated downstream broadcast packet size|
-|avgDownstreamPacketSizeBroadcastGenerated2|float|yes|Average layer generated downstream broadcast packet size|
-|avgDownstreamPacketSizeBroadcastGenerated3|float|yes|Average layer generated downstream broadcast packet size|
-|avgDownstreamPacketSizeBroadcastRx0|float|yes|Average downstream broadcast packet size received|
-|avgDownstreamPacketSizeBroadcastRx1|float|yes|Average downstream broadcast packet size received|
-|avgDownstreamPacketSizeBroadcastRx2|float|yes|Average downstream broadcast packet size received|
-|avgDownstreamPacketSizeBroadcastRx3|float|yes|Average downstream broadcast packet size received|
-|avgDownstreamPacketSizeBroadcastTx0|float|yes|Average downstream broadcast packet size transmitted|
-|avgDownstreamPacketSizeBroadcastTx1|float|yes|Average downstream broadcast packet size transmitted|
-|avgDownstreamPacketSizeBroadcastTx2|float|yes|Average downstream broadcast packet size transmitted|
-|avgDownstreamPacketSizeBroadcastTx3|float|yes|Average downstream broadcast packet size transmitted|
-|avgDownstreamPacketSizeGenerated0|float|yes|Average layer generated downstream packet size|
-|avgDownstreamPacketSizeGenerated1|float|yes|Average layer generated downstream packet size|
-|avgDownstreamPacketSizeGenerated2|float|yes|Average layer generated downstream packet size|
-|avgDownstreamPacketSizeGenerated3|float|yes|Average layer generated downstream packet size|
-|avgDownstreamPacketSizeRx0|float|yes|Average downstream packet size received|
-|avgDownstreamPacketSizeRx1|float|yes|Average downstream packet size received|
-|avgDownstreamPacketSizeRx2|float|yes|Average downstream packet size received|
-|avgDownstreamPacketSizeRx3|float|yes|Average downstream packet size received|
-|avgDownstreamPacketSizeTx0|float|yes|Average downstream packet size transmitted|
-|avgDownstreamPacketSizeTx1|float|yes|Average downstream packet size transmitted|
-|avgDownstreamPacketSizeTx2|float|yes|Average downstream packet size transmitted|
-|avgDownstreamPacketSizeTx3|float|yes|Average downstream packet size transmitted|
-|avgDownstreamPacketSizeUnicastGenerated0|float|yes|Average layer generated downstream unicast packet size|
-|avgDownstreamPacketSizeUnicastGenerated1|float|yes|Average layer generated downstream unicast packet size|
-|avgDownstreamPacketSizeUnicastGenerated2|float|yes|Average layer generated downstream unicast packet size|
-|avgDownstreamPacketSizeUnicastGenerated3|float|yes|Average layer generated downstream unicast packet size|
-|avgDownstreamPacketSizeUnicastRx0|float|yes|Average downstream unicast packet size received|
-|avgDownstreamPacketSizeUnicastRx1|float|yes|Average downstream unicast packet size received|
-|avgDownstreamPacketSizeUnicastRx2|float|yes|Average downstream unicast packet size received|
-|avgDownstreamPacketSizeUnicastRx3|float|yes|Average downstream unicast packet size received|
-|avgDownstreamPacketSizeUnicastTx0|float|yes|Average downstream unicast packet size transmitted|
-|avgDownstreamPacketSizeUnicastTx1|float|yes|Average downstream unicast packet size transmitted|
-|avgDownstreamPacketSizeUnicastTx2|float|yes|Average downstream unicast packet size transmitted|
-|avgDownstreamPacketSizeUnicastTx3|float|yes|Average downstream unicast packet size transmitted|
 |avgDownstreamProcessingDelay0|float|yes|Average downstream processing delay|
 |avgDownstreamProcessingDelay1|float|yes|Average downstream processing delay|
 |avgDownstreamProcessingDelay2|float|yes|Average downstream processing delay|
@@ -741,30 +705,6 @@ Name|Type|Clearable|Description
 |avgProcessAPIQueueWait|double|yes|Average API queue wait for a processUpstreamPacket, processUpstreamControl, processDownstreamPacket, processDownstreamControl, processEvent and processTimedEvent in microseconds.|
 |avgTimedEventLatency|double|yes||
 |avgTimedEventLatencyRatio|double|yes|Average ratio of the delta between the scheduled timer expiration and the actual firing over the requested duration. An average ratio approaching 1 indicates that timer latencies are large in comparison to the requested durations.|
-|avgUpstreamPacketSizeBroadcastRx0|float|yes|Average upstream broadcast packet size received|
-|avgUpstreamPacketSizeBroadcastRx1|float|yes|Average upstream broadcast packet size received|
-|avgUpstreamPacketSizeBroadcastRx2|float|yes|Average upstream broadcast packet size received|
-|avgUpstreamPacketSizeBroadcastRx3|float|yes|Average upstream broadcast packet size received|
-|avgUpstreamPacketSizeBroadcastTx0|float|yes|Average upstream broadcast packet size transmitted|
-|avgUpstreamPacketSizeBroadcastTx1|float|yes|Average upstream broadcast packet size transmitted|
-|avgUpstreamPacketSizeBroadcastTx2|float|yes|Average upstream broadcast packet size transmitted|
-|avgUpstreamPacketSizeBroadcastTx3|float|yes|Average upstream broadcast packet size transmitted|
-|avgUpstreamPacketSizeRx0|float|yes|Average upstream packet size received|
-|avgUpstreamPacketSizeRx1|float|yes|Average upstream packet size received|
-|avgUpstreamPacketSizeRx2|float|yes|Average upstream packet size received|
-|avgUpstreamPacketSizeRx3|float|yes|Average upstream packet size received|
-|avgUpstreamPacketSizeTx0|float|yes|Average upstream packet size|
-|avgUpstreamPacketSizeTx1|float|yes|Average upstream packet size|
-|avgUpstreamPacketSizeTx2|float|yes|Average upstream packet size|
-|avgUpstreamPacketSizeTx3|float|yes|Average upstream packet size|
-|avgUpstreamPacketSizeUnicastRx0|float|yes|Average upstream unicast packet size received|
-|avgUpstreamPacketSizeUnicastRx1|float|yes|Average upstream unicast packet size received|
-|avgUpstreamPacketSizeUnicastRx2|float|yes|Average upstream unicast packet size received|
-|avgUpstreamPacketSizeUnicastRx3|float|yes|Average upstream unicast packet size received|
-|avgUpstreamPacketSizeUnicastTx0|float|yes|Average upstream unicast packet size transmitted|
-|avgUpstreamPacketSizeUnicastTx1|float|yes|Average upstream unicast packet size transmitted|
-|avgUpstreamPacketSizeUnicastTx2|float|yes|Average upstream unicast packet size transmitted|
-|avgUpstreamPacketSizeUnicastTx3|float|yes|Average upstream unicast packet size transmitted|
 |avgUpstreamProcessingDelay0|float|yes|Average upstream processing delay|
 |avgUpstreamProcessingDelay1|float|yes|Average upstream processing delay|
 |avgUpstreamProcessingDelay2|float|yes|Average upstream processing delay|
@@ -792,18 +732,6 @@ Name|Type|Clearable|Description
 |numDownstreamBytesBroadcastTx1|uint64|yes|Number of downstream broadcast bytes transmitted|
 |numDownstreamBytesBroadcastTx2|uint64|yes|Number of downstream broadcast bytes transmitted|
 |numDownstreamBytesBroadcastTx3|uint64|yes|Number of downstream broadcast bytes transmitted|
-|numDownstreamBytesGenerated0|uint64|yes|Number of layer generated downstream bytes|
-|numDownstreamBytesGenerated1|uint64|yes|Number of layer generated downstream bytes|
-|numDownstreamBytesGenerated2|uint64|yes|Number of layer generated downstream bytes|
-|numDownstreamBytesGenerated3|uint64|yes|Number of layer generated downstream bytes|
-|numDownstreamBytesRx0|uint64|yes|Number of downstream bytes received|
-|numDownstreamBytesRx1|uint64|yes|Number of downstream bytes received|
-|numDownstreamBytesRx2|uint64|yes|Number of downstream bytes received|
-|numDownstreamBytesRx3|uint64|yes|Number of downstream bytes received|
-|numDownstreamBytesTx0|uint64|yes|Number of downstream bytes transmitted|
-|numDownstreamBytesTx1|uint64|yes|Number of downstream bytes transmitted|
-|numDownstreamBytesTx2|uint64|yes|Number of downstream bytes transmitted|
-|numDownstreamBytesTx3|uint64|yes|Number of downstream bytes transmitted|
 |numDownstreamBytesUnicastGenerated0|uint64|yes|Number of layer generated downstream unicast bytes|
 |numDownstreamBytesUnicastGenerated1|uint64|yes|Number of layer generated downstream unicast bytes|
 |numDownstreamBytesUnicastGenerated2|uint64|yes|Number of layer generated downstream unicast bytes|
@@ -832,22 +760,6 @@ Name|Type|Clearable|Description
 |numDownstreamPacketsBroadcastTx1|uint64|yes|Number of downstream broadcast packets transmitted|
 |numDownstreamPacketsBroadcastTx2|uint64|yes|Number of downstream broadcast packets transmitted|
 |numDownstreamPacketsBroadcastTx3|uint64|yes|Number of downstream broadcast packets transmitted|
-|numDownstreamPacketsDrop0|uint64|yes|number of downstream packets dropped|
-|numDownstreamPacketsDrop1|uint64|yes|number of downstream packets dropped|
-|numDownstreamPacketsDrop2|uint64|yes|number of downstream packets dropped|
-|numDownstreamPacketsDrop3|uint64|yes|number of downstream packets dropped|
-|numDownstreamPacketsGenerated0|uint64|yes|Number of layer generated downstream packets|
-|numDownstreamPacketsGenerated1|uint64|yes|Number of layer generated downstream packets|
-|numDownstreamPacketsGenerated2|uint64|yes|Number of layer generated downstream packets|
-|numDownstreamPacketsGenerated3|uint64|yes|Number of layer generated downstream packets|
-|numDownstreamPacketsRx0|uint64|yes|Number of downstream packets received|
-|numDownstreamPacketsRx1|uint64|yes|Number of downstream packets received|
-|numDownstreamPacketsRx2|uint64|yes|Number of downstream packets received|
-|numDownstreamPacketsRx3|uint64|yes|Number of downstream packets received|
-|numDownstreamPacketsTx0|uint64|yes|Number of downstream packets transmitted|
-|numDownstreamPacketsTx1|uint64|yes|Number of downstream packets transmitted|
-|numDownstreamPacketsTx2|uint64|yes|Number of downstream packets transmitted|
-|numDownstreamPacketsTx3|uint64|yes|Number of downstream packets transmitted|
 |numDownstreamPacketsUnicastDrop0|uint64|yes|Number of downstream unicast packets dropped|
 |numDownstreamPacketsUnicastDrop1|uint64|yes|Number of downstream unicast packets dropped|
 |numDownstreamPacketsUnicastDrop2|uint64|yes|Number of downstream unicast packets dropped|
@@ -864,10 +776,6 @@ Name|Type|Clearable|Description
 |numDownstreamPacketsUnicastTx1|uint64|yes|Number of downstream unicast packets transmitted|
 |numDownstreamPacketsUnicastTx2|uint64|yes|Number of downstream unicast packets transmitted|
 |numDownstreamPacketsUnicastTx3|uint64|yes|Number of downstream unicast packets transmitted|
-|numDownstreamProcessingDelay0|uint64|yes||
-|numDownstreamProcessingDelay1|uint64|yes||
-|numDownstreamProcessingDelay2|uint64|yes||
-|numDownstreamProcessingDelay3|uint64|yes||
 |numDownstreamUnicastDataDiscardDueToRetries|uint32|yes||
 |numDownstreamUnicastDataDiscardDueToTxop|uint32|yes||
 |numDownstreamUnicastRtsCtsDataDiscardDueToRetries|uint32|yes||
@@ -907,14 +815,6 @@ Name|Type|Clearable|Description
 |numUpstreamBytesBroadcastTx1|uint64|yes|Number of updtream broadcast bytes transmitted|
 |numUpstreamBytesBroadcastTx2|uint64|yes|Number of updtream broadcast bytes transmitted|
 |numUpstreamBytesBroadcastTx3|uint64|yes|Number of updtream broadcast bytes transmitted|
-|numUpstreamBytesRx0|uint64|yes|Number of upstream bytes received|
-|numUpstreamBytesRx1|uint64|yes|Number of upstream bytes received|
-|numUpstreamBytesRx2|uint64|yes|Number of upstream bytes received|
-|numUpstreamBytesRx3|uint64|yes|Number of upstream bytes received|
-|numUpstreamBytesTx0|uint64|yes|Number of upstream bytes transmitted|
-|numUpstreamBytesTx1|uint64|yes|Number of upstream bytes transmitted|
-|numUpstreamBytesTx2|uint64|yes|Number of upstream bytes transmitted|
-|numUpstreamBytesTx3|uint64|yes|Number of upstream bytes transmitted|
 |numUpstreamBytesUnicastRx0|uint64|yes|Number upstream unicast bytes received|
 |numUpstreamBytesUnicastRx1|uint64|yes|Number upstream unicast bytes received|
 |numUpstreamBytesUnicastRx2|uint64|yes|Number upstream unicast bytes received|
@@ -935,18 +835,6 @@ Name|Type|Clearable|Description
 |numUpstreamPacketsBroadcastTx1|uint64|yes|Number of upstream broadcast packets transmitted|
 |numUpstreamPacketsBroadcastTx2|uint64|yes|Number of upstream broadcast packets transmitted|
 |numUpstreamPacketsBroadcastTx3|uint64|yes|Number of upstream broadcast packets transmitted|
-|numUpstreamPacketsDrop0|uint64|yes|Number upstream packets droppped|
-|numUpstreamPacketsDrop1|uint64|yes|Number upstream packets droppped|
-|numUpstreamPacketsDrop2|uint64|yes|Number upstream packets droppped|
-|numUpstreamPacketsDrop3|uint64|yes|Number upstream packets droppped|
-|numUpstreamPacketsRx0|uint64|yes|Number of upstream packets received|
-|numUpstreamPacketsRx1|uint64|yes|Number of upstream packets received|
-|numUpstreamPacketsRx2|uint64|yes|Number of upstream packets received|
-|numUpstreamPacketsRx3|uint64|yes|Number of upstream packets received|
-|numUpstreamPacketsTx0|uint64|yes|Number of upstream packets transmitted|
-|numUpstreamPacketsTx1|uint64|yes|Number of upstream packets transmitted|
-|numUpstreamPacketsTx2|uint64|yes|Number of upstream packets transmitted|
-|numUpstreamPacketsTx3|uint64|yes|Number of upstream packets transmitted|
 |numUpstreamPacketsUnicastDrop0|uint64|yes|Number of upstream unicast packets dropped|
 |numUpstreamPacketsUnicastDrop1|uint64|yes|Number of upstream unicast packets dropped|
 |numUpstreamPacketsUnicastDrop2|uint64|yes|Number of upstream unicast packets dropped|
@@ -959,10 +847,6 @@ Name|Type|Clearable|Description
 |numUpstreamPacketsUnicastTx1|uint64|yes|Number of upstream unicast packets transmitted|
 |numUpstreamPacketsUnicastTx2|uint64|yes|Number of upstream unicast packets transmitted|
 |numUpstreamPacketsUnicastTx3|uint64|yes|Number of upstream unicast packets transmitted|
-|numUpstreamProcessingDelay0|uint64|yes||
-|numUpstreamProcessingDelay1|uint64|yes||
-|numUpstreamProcessingDelay2|uint64|yes||
-|numUpstreamProcessingDelay3|uint64|yes||
 |numUpstreamUnicastDataDiscardDueToClobberRxDuringTx|uint32|yes||
 |numUpstreamUnicastDataDiscardDueToClobberRxHiddenBusy|uint32|yes||
 |numUpstreamUnicastDataDiscardDueToSinr|uint32|yes||
@@ -993,7 +877,8 @@ BroadcastPacketDropTable1|yes|Broadcast packets dropped by reason code
 BroadcastPacketDropTable2|yes|Broadcast packets dropped by reason code
 BroadcastPacketDropTable3|yes|Broadcast packets dropped by reason code
 EventReceptionTable|yes|Received event counts
-NeighborMetricTable|yes|Neighbor Metric Table
+NeighborMetricTable|no|Neighbor Metric Table
+NeighborStatusTable|no|Neighbor Status Table
 OneHopNeighborTable|no|Current One Hop Neighbors
 TwoHopNeighborTable|no|Current Two Hop Neighbors
 UnicastPacketAcceptTable0|yes|Unicast packets accepted
@@ -1004,4 +889,5 @@ UnicastPacketDropTable0|yes|Unicast packets dropped by reason code
 UnicastPacketDropTable1|yes|Unicast packets dropped by reason code
 UnicastPacketDropTable2|yes|Unicast packets dropped by reason code
 UnicastPacketDropTable3|yes|Unicast packets dropped by reason code
+
 
