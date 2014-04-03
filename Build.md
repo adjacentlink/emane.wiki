@@ -3,10 +3,75 @@ The following instructions are for building distribution packages from EMANE sou
 See the [[Install]] page for information on installing EMANE from pre-built packages.
  
 ## <a name='Contents'></a>Contents
+* [RHEL/CentOS 6.5](#RHELCentOS 6.5)
 * [Fedora 20](#Fedora 20)
 * [Fedora 19](#Fedora 19)
 * [Ubuntu 12.04 LTS](#Ubuntu 12.04 LTS)
 * [Ubuntu 13.10](#Ubuntu 13.10)
+
+## <a name='RHELCentOS 6.5'></a>RHEL/CentOS 6.5
+
+1. Create a devtools repo (required for C++11 support). Place the following lines in /etc/yum.repos.d/devtools.repo:
+
+  ```
+[testing-devtools-$releasever]
+name=testing devtools for CentOS $releasever
+baseurl=http://people.centos.org/tru/devtools/6/$basearch/RPMS
+gpgcheck=0
+```
+
+2. Install EMANE build dependencies:
+ 
+  ```
+# sudo yum install devtoolset-1.0-gcc-c++ gcc-c++ autoconf automake libtool libxml2-devel \
+libpcap-devel pcre-devel libuuid-devel python-lxml rpm-build python-devel \
+python-setuptools
+```
+
+3. Install ACE:
+  ```
+# ACE_VERSION=6.2.5-45; sudo yum install \
+http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_CentOS-6/$(arch)/ace-$ACE_VERSION.el6.$(arch).rpm \
+http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_CentOS-6/$(arch)/ace-devel-$ACE_VERSION.el6.$(arch).rpm \
+http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_CentOS-6/$(arch)/mpc-$ACE_VERSION.el6.$(arch).rpm
+```
+
+  Note: Due to the way [ORBZone](http://orbzone.org) publishes pre-built packages you will only be able to retrieve the latest version of ACE. Modify *ACE_VERSION* in the above command accordingly.
+
+4. Build RPMs for protobuf 2.5.0 ([EPEL](https://fedoraproject.org/wiki/EPEL) version is too old):
+  
+  ```
+# cd /tmp
+# wget https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/source/SRPMS/p/protobuf-2.5.0-7.fc21.src.rpm
+# wget http://adjacentlink.com/downloads/emane/protobuf-2.5.0-7-spec_optional_emacs.patch
+# rpm -i protobuf-2.5.0-7.fc21.src.rpm
+# pushd ~/rpmbuild/SPECS && patch -p 0 < /tmp/protobuf-2.5.0-7-spec_optional_emacs.patch
+# rpmbuild -ba  protobuf.spec --without java
+# sudo yum install ../RPMS/$(arch)/protobuf{,-compiler,-devel,-python}-2.5.0-7.el6.$(arch).rpm
+# popd
+```
+
+5. Clone the EMANE repo:
+
+   ```
+# git clone https://github.com/adjacentlink/emane.git
+```
+
+6. Build RPMs:
+
+  ```
+# cd emane
+# autoreconf
+# . /opt/centos/devtoolset-1.0/enable
+# ./configure && make rpm
+```
+
+7. Install RPMs:
+
+  ```
+# cd .rpmbuild
+# sudo yum install RPMS/x86_64/*.rpm RPMS/noarch/*.rpm
+```
 
 ## <a name='Fedora 20'></a>Fedora 20
 
