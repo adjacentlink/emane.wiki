@@ -3,15 +3,56 @@ The following instructions are for building distribution packages from EMANE sou
 See the [[Install]] page for information on installing EMANE from pre-built packages.
  
 ## <a name='Contents'></a>Contents
+* [General Build Instructions](#General Build Instructions)
 * [RHEL/CentOS 6.5](#RHELCentOS 6.5)
 * [Fedora 20](#Fedora 20)
 * [Fedora 19](#Fedora 19)
 * [Ubuntu 12.04 LTS](#Ubuntu 12.04 LTS)
 * [Ubuntu 13.10](#Ubuntu 13.10)
 
+## <a name='General Build Instructions'></a>General Build Instructions
+
+The general steps to build EMANE are the same across all distributions.
+
+1. Install the required build dependencies. The following dependencies are available via your distribution package manager:
+
+  1. libxml2
+  2. libpcap
+  3. pcre
+  4. libuuid
+  5. protobuf
+  6. python-protobuf
+  7. python-lxml
+
+  Dependency package names vary slightly between distributions. Consult the below instructions for distribution specifics.
+
+2. EMANE also uses [ACE](http://www.cs.wustl.edu/~schmidt/ACE.html). On Ubuntu systems ACE is available via *apt*. Fedora/RHEL/CentOS users can obtain ACE RPMs from [ORBZone](http://orbzone.org). Consult the below instructions for distribution specifics.
+
+3. Clone the EMANE repo:
+
+   ```
+# git clone https://github.com/adjacentlink/emane.git
+```
+
+4. Build and install EMANE:
+
+  ```
+# cd emane
+# ./configure --prefix=/usr && make install
+# cd src/emanesh
+# make
+# python setup.py install
+```
+
+  If you encounter autotools version related issues, run *autoreconf* prior to *./configure*:
+
+  ```
+ # autoreconf && ./configure --prefix=/usr && make install
+```
+
 ## <a name='RHELCentOS 6.5'></a>RHEL/CentOS 6.5
 
-1. Create a devtools repo (required for C++11 support). Place the following lines in /etc/yum.repos.d/devtools.repo:
+1. Create a devtools repo (required for C++11 support). Place the following lines in */etc/yum.repos.d/devtools.repo*:
 
   ```
 [testing-devtools-$releasever]
