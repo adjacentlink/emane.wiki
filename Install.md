@@ -18,7 +18,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 | Distro        | Arch | Bundle                                        | sha1sum |
 |---------------|------|-----------------------------------------------|---------|
-|RHEL/CentOS 6.5|x86_64|[emane-0.9.1-release-1.el6_5.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.1-release-1.el6_5.x86_64.tar.gz)|94b26a4cf672b2f6103585662cd6b47125cca554|
+|RHEL/CentOS 6.5|x86_64|[emane-0.9.1-release-2.el6_5.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.1-release-2.el6_5.x86_64.tar.gz)|7d515cef0f1f9cb64a6d847170bf749ca1882df1|
 |Fedora 19      |x86_64|[emane-0.9.1-release-1.f19.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.1-release-1.f19.x86_64.tar.gz) |54ec2cc0851fde5611e244ad945229e82421b90f|
 |Fedora 20      |x86_64|[emane-0.9.1-release-1.f20.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.1-release-1.f20.x86_64.tar.gz)  |fe331b37721020d9f47406d440b46c47fe153997|
 |Ubuntu 12.04   |amd64 |[emane-0.9.1-release-1.ubuntu-12_04.amd64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.1-release-1.ubuntu-12_04.amd64.tar.gz) |af7eefe5aa8ac6aec9a526310aabbc841a1af07c|
@@ -30,7 +30,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 1. Get the last EMANE bundle:
 
  ```
-# wget http://adjacentlink.com/downloads/emane/emane-0.9.1-release-1.el6_5.x86_64.tar.gz
+# wget http://adjacentlink.com/downloads/emane/emane-0.9.1-release-2.el6_5.x86_64.tar.gz
 ```
 
 2. Install EMANE from a pre-built bundle:
