@@ -36,8 +36,8 @@ Pre-built packages for popular distributions are bundled together for convenienc
 2. Install EMANE from a pre-built bundle:
 
   ```
-# tar zxvf emane-0.9.1-release-1.el6_5.x86_64.tar.gz
-# cd emane-0.9.1-release-1/rpms/EL6_5/x86_64
+# tar zxvf emane-0.9.1-release-2.el6_5.x86_64.tar.gz
+# cd emane-0.9.1-release-2/rpms/EL6_5/x86_64
 # yum install python-lxml *.rpm
 ```
 
