@@ -2,7 +2,7 @@ Welcome to the EMANE wiki!
 
 EMANE (Extendable Mobile Ad-hoc Network Emulator) is an open source distributed emulation framework which provides wireless network experimenters with a highly flexible modular environment for use during the design, development and testing of simple and complex network architectures.
 
-Latest stable version: 0.9.1  
+Latest stable version: 0.9.2  
 [[Release Notes]]
 
 ===
