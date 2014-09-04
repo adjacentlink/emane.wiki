@@ -27,7 +27,7 @@ We use the term *downstream* for all messages headed towards the OTA multicast c
 
 The application/emulation transport boundary is the emulation component responsible for delivering messages between an emulator instance and one or more application space processes. We call this component a *transport*. Transports provide the entry and exit point for emulator and application space messages.
 
-The [[Transport Daemon| Man Page emanetransportd]] EMANE application processes configuration XML in order to determine the types of transport plugins to instantiate, how the plugins should be configured and what general application level settings to apply.
+Transport plugins can either be instantiated internally as part of the emulator process or externally as part of some other application. The [[Transport Daemon| Man Page emanetransportd]] EMANE application processes configuration XML in order to determine the types of external transport plugins to instantiate, how the plugins should be configured and what general application level settings to apply.
 
 The EMANE distribution contains two transports: 
  * [[Raw Transport]]
@@ -39,7 +39,7 @@ As application space messages travel through a transport they lose their form an
 
 The [[Virtual Transport]] for example, uses the [TUN/TAP](https://www.kernel.org/doc/Documentation/networking/tuntap.txt) interface to create a *virtual interface* (vif) as the application/emulation boundary entry/exit point. In the downstream direction, ethernet frames routed to the vif by the kernel are packaged into messages and sent to the appropriate NEM for processing. In the upstream direction, NEM messages are unpackaged and written to the TUN/TAP interface as ethernet frames.
 
-Application/emulation boundaries are not limited to plugins loaded by the Transport Daemon. When connecting *Software Defined Radio* (SDR) waveforms to EMANE, custom transports should be developed and embedded within the SDR at the *Modem Hardware Abstraction Layer* (MHAL). EMANE provides application level APIs to make developing a custom transport very easy.
+Application/emulation boundaries are not limited to plugins loaded internally by the emulator or externally by the Transport Daemon. When connecting *Software Defined Radio* (SDR) waveforms to EMANE, custom transports should be developed and embedded within the SDR at the *Modem Hardware Abstraction Layer* (MHAL). EMANE provides application level APIs to make developing a custom transport very easy.
 
 ###<a name='Event Processing'></a>Event Processing 
 
