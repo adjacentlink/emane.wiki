@@ -167,7 +167,7 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_20
   ```
 # sudo apt-get install gcc-4.7 g++-4.7 autoconf automake libtool libxml2-dev libprotobuf-dev \
 python-protobuf libpcap-dev libpcre3-dev uuid-dev libace-dev python-stdeb debhelper \
-pkg-config python-lxml python-setuptools protobuf-compile
+pkg-config python-lxml python-setuptools protobuf-compiler
 ```
 
 3. Clone the EMANE repo:
@@ -199,7 +199,7 @@ pkg-config python-lxml python-setuptools protobuf-compile
   ```
 # sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-dev \
 python-protobuf libpcap-dev libpcre3-dev uuid-dev libace-dev python-stdeb debhelper \
-pkg-config python-lxml python-setuptools protobuf-compile
+pkg-config python-lxml python-setuptools protobuf-compiler
 ```
 
 3. Clone the EMANE repo:
