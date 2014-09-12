@@ -1,6 +1,5 @@
 ## <a name='Contents'></a>Contents
 * [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
 
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
@@ -97,8 +96,6 @@ OTA channel multicast message TTL.
 *Default Value(s):* 1   
 
 
----
-##<a name='Example XML'></a>Example XML
 
 
 
