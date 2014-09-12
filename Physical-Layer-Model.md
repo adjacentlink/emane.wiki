@@ -273,6 +273,7 @@ Emulator physical layer configuration can be embedded directly in your NEM defin
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nem SYSTEM "file:///usr/share/emane/dtd/nem.dtd">
 <nem>
+  <transport definition="transvirtual.xml"/>
   <mac definition="rfpipemac.xml"/>
   <phy>
     <param name="fixedantennagain"         value="0.0"/>
@@ -284,7 +285,6 @@ Emulator physical layer configuration can be embedded directly in your NEM defin
     <param name="subid"                    value="2"/>
     <param name="txpower"                  value="0.0"/>
   </phy>
-  <transport definition="transvirtual.xml"/>
 </nem>
 ```
 You can also specify physical layer configuration indirectly by pointing to a phy XML file.
@@ -292,9 +292,9 @@ You can also specify physical layer configuration indirectly by pointing to a ph
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nem SYSTEM "file:///usr/share/emane/dtd/nem.dtd">
 <nem>
+  <transport definition="transvirtual.xml"/>
   <mac definition="rfpipemac.xml"/>
   <phy definition="emanephy.xml"/>
-  <transport definition="transvirtual.xml"/>
 </nem>
 ```
 This indirection allows you to reuse the bulk of your physical layer definition and override certain values where appropriate.
@@ -317,11 +317,11 @@ For example if you want another NEM defintion with a different *systemnoisefigur
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nem SYSTEM "file:///usr/share/emane/dtd/nem.dtd">
 <nem>
+  <transport definition="transvirtual.xml"/>
   <mac definition="rfpipemac.xml"/>
   <phy definition="emanephy.xml">
     <param name="systemnoisefigure"        value="4.9"/>
   </phy>
-  <transport definition="transvirtual.xml"/>
 </nem>
 ```
 
