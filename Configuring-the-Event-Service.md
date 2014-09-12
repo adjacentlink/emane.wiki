@@ -1,6 +1,5 @@
 ## <a name='Contents'></a>Contents
 * [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
 
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
@@ -34,5 +33,3 @@ Device to associate with the Event Service channel multicast endpoint.
 *Default Value(s):* 1   
 
 
----
-##<a name='Example XML'></a>Example XML
