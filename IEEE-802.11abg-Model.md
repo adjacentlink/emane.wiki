@@ -46,7 +46,7 @@ Where,
 *S0* is the packet size specified in the curve file (*pktsize*)  
 *S1* is the received packet size
 
-The emulator provides the following default RF Pipe PCR curve definition. 
+The emulator provides the following default PCR curve definition. 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
