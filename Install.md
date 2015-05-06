@@ -6,6 +6,7 @@ See the [[Build]] page for information on building EMANE from source.
 * [Bundles](#Bundles)
 * [RHEL/CentOS 6.5 (x86_64)](#RHEL/CentOS 6.5 (x86_64))
 * [Fedora 20 (x86_64)](#Fedora 20 (x86_64))
+* [Fedora 21 (x86_64)](#Fedora 21 (x86_64))
 * [Ubuntu 12.04 LTS (amd64)](#Ubuntu 12.04 LTS (amd64))
 * [Ubuntu 14.04 LTS (amd64)](#Ubuntu 14.04 LTS (amd64))
 * [Package Signature](#Package Signature)
@@ -18,6 +19,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 |---------------|------|-----------------------------------------------|---------|
 |RHEL/CentOS 6.5|x86_64|[emane-0.9.2-release-1.el6_5.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.el6_5.x86_64.tar.gz)|e306cd60d5a5739cd88d1c5eb43b3c1a2d47b143|
 |Fedora 20      |x86_64|[emane-0.9.2-release-1.f20.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.f20.x86_64.tar.gz)  |083ee407272c17ec2cae88226d180d64740c1126|
+|Fedora 21      |x86_64|[emane-0.9.2-release-2.f21.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-2.f21.x86_64.tar.gz)  |d110caabf7c5d61c335e1904aa70360b82bcb72f|
 |Ubuntu 12.04   |amd64 |[emane-0.9.2-release-1.ubuntu-12_04.amd64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.ubuntu-12_04.amd64.tar.gz) |5bbd65f39b946b669affce98634696541fef9090|
 |Ubuntu 14.04   |amd64 |[emane-0.9.2-release-1.ubuntu-14_04.amd64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.ubuntu-14_04.amd64.tar.gz) |2fede0d9ee250247ae8439227478e7ca8aea4e9f|
 
@@ -50,6 +52,22 @@ Pre-built packages for popular distributions are bundled together for convenienc
   ```
 # tar zxvf emane-0.9.2-release-1.f20.x86_64.tar.gz 
 # cd emane-0.9.2-release-1/rpms/F20/x86_64
+# yum install python-lxml *.rpm
+```
+
+## <a name='Fedora 21 (x86_64)'></a>Fedora 21 (x86_64)
+
+1. Get the last EMANE bundle:
+
+ ```
+# wget http://adjacentlink.com/downloads/emane/emane-0.9.2-release-2.f21.x86_64.tar.gz
+```
+
+2. Install EMANE from a pre-built bundle:
+
+  ```
+# tar zxvf emane-0.9.2-release-2.f21.x86_64.tar.gz 
+# cd emane-0.9.2-release-2/rpms/F21/x86_64
 # yum install python-lxml *.rpm
 ```
 
