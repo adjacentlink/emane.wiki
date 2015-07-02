@@ -79,7 +79,7 @@ There are four EEL sentence parsing plugins:
 
   *\<time\> nem:\<Id\> commeffect nem:\<Id\>,\<CommEffectEntryList\> \[nem:\<Id\>,\<CommEffectEntryList\>\]...*
 
-  *CommEffectEntryList := \<latencySeconds\> \<jitterSeconds\> \<probabilityLoss\> \<probabilityDuplication\> \<unicastBitRate\> \<multicastBitRate\>*
+  *CommEffectEntryList := \<latencySeconds\>,\<jitterSeconds\>,\<probabilityLoss\>,\<probabilityDuplication\>,\<unicastBitRate\>,\<multicastBitRate\>*
 
   Where,
 
@@ -104,6 +104,11 @@ There are four EEL sentence parsing plugins:
 0.0  nem:2 antennaprofile 1,0,270
 0.0  nem:3 antennaprofile 1,0,90
 0.0  nem:4 antennaprofile 1,0,270
+0.0  nem:1 commeffect nem:2,1.050000,2.000300,10.000000,12.000000,45,54 nem:3,0.050000,0.025000,0.000000,0.000000,0,0 nem:4,0.000000,0.000000,50.000000,0.000000,0,0 
+0.0  nem:2 commeffect nem:1,11.055000,22.000330,11.000000,13.000000,46,55 nem:3,0.000000,0.000000,0.000000,0.000000,10000,10000 nem:4,0.000000,0.000000,0.000000,0.000000,5000,5000 
+0.0  nem:3 commeffect nem:1,0.050000,0.025000,0.000000,0.000000,0,0 nem:2,0.000000,0.000000,0.000000,0.000000,10000,10000 nem:4,0.000000,0.000000,0.000000,10.000000,0,0 
+0.0  nem:4 commeffect nem:1,0.000000,0.000000,50.000000,0.000000,0,0 nem:2,0.000000,0.000000,0.000000,0.000000,5000,5000 nem:3,0.000000,0.000000,0.000000,10.000000,0,0 
+
 ```
 
 ---
