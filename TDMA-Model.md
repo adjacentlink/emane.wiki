@@ -7,8 +7,18 @@
 
 ---
 ##<a name='Features'></a>Features
+* [Queuing](#Queuing)
+* [Fragmentation](#Fragmentation)
+* [Aggregation](#Aggregation)
+* [Fragment Reassembly](#Fragment Reassembly)
+* [Statistics Packets vs Bytes](#Statistics Packets vs Bytes)
+* [Timing and Slot Size](#Timing and Slot Size)
+* [TDMA Schedule](#TDMA Schedule)
+* [Defining a TDMA Schedule](#Defining a TDMA Schedule)
+* [Sending a TDMA Schedule](#Sending a TDMA Schedule)
+* [Verifying a TDMA Schedule](#Verifying a TDMA Schedule)
 
-### Queuing
+### <a name='Queuing'></a>Queuing
 
 The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for each queue. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. The packet selected for discard will be the oldest packet where no portion of the packet has been transmitted due to [fragmentation](#Fragmentation). If all packets in the queue have had a portion transmitted, then the oldest packet is discarded regardless of fragmentation state. 
 
@@ -32,27 +42,27 @@ Each slot has the same size and overhead, which is assigned using a TDMA Schedul
 
 If fragmentation is enabled with the [queue.fragmentationenable](\#queue.fragmentationenable) configuration parameter, a large packet that is too big to fit in a given transmit slot is fragmented into two or more message components. The actual number of message components required cannot be determined before hand since each slot may vary in allowable size and destination assignment. If fragmentation is disabled, packets that are too large to fit in a transmit slot are discarded until one is found that fits. If none are found in the slot class matching queue and [queue.stricttxdequeue](\#queue.stricttxdequeue) is disabled, other queues will be searched but no packets will be discarded due to length. In this case, as soon as a packet is found to be too large for a given slot, the search ends in that queue and continues in the next lowest priority queue.
 
-### Aggregation
+### <a name='Aggregation'></a>Aggregation
 
 If aggregation is enabled with the [queue.aggregationenable](\#queue.aggregationenable) configuration parameter, one or more message components for the same or different destinations (unicast or broadcast) can be transmitted in a single slot. If all the message components contained in a single slot transmission are for the same NEM destination, that destination is used as the downstream (outbound) packet destination. Otherwise, the NEM broadcast address is used as the downstream packet destination. The latter case does not imply the TDMA model treats these messages as broadcast. The TDMA model handles each message component contained in a single transmission as a separate message. However, when examining physical layer statistics, the notion of unicast and broadcast transmission is a bit fuzzy.
 
 If fragmentation is enabled, one or more message components in an aggregate transmission may be a fragment. The [queue.aggregationslotthreshold](\#queue.aggregationslotthreshold) configuration parameter controls the percentage of a slot that must be filled in order to satisfy the aggregation function and prevent further searching and/or fragmenting of packets to fill the slot. 
 
-### Fragment Reassembly
+### <a name='Fragment Reassembly'></a>Fragment Reassembly
 
 If fragmentation and/or aggregation are disabled, the TDMA model will still process upstream (inbound) aggregate messages and resemble packet fragments. The TDMA model will attempt fragment reassembly on one or more packets from one or more  sources at the same time. Two configuration parameters are used to control when individual fragment reassembly efforts should be abandoned: [fragmentcheckthreshold](\#fragmentcheckthreshold) and [fragmenttimeoutthreshold](\#fragmenttimeoutthreshold). The [fragmentcheckthreshold](\#fragmentcheckthreshold) configuration parameter controls how often the model checks to see if any active reassembly efforts should be abandoned. The [fragmenttimeoutthreshold](\#fragmenttimeoutthreshold) configuration parameter is the amount of time that must pass since receiving a fragment for a specific reassembly effort in order for that effort to be considered timed out and subsequently abandoned.
 
 The radio model does not handle out of order fragments. As soon as a non-consecutive fragment is received the reassembly effort for that packet is abandoned.
 
-### Statistics Packets vs Bytes
+### <a name='Statistics Packets vs Bytes'></a>Statistics Packets vs Bytes
 
 Aggregation and fragmentation make it difficult to convey packet based statistic information. The TDMA model addresses this by keeping track of byte statistics where message components are used and packet statistics where queue information in conveyed. This is different from other radio models. 
 
-### Timing and Slot Size
+### <a name='Timing and Slot Size'></a>Timing and Slot Size
 
 Proper time synchronization is required for the TDMA model. The required tightness of the time synchronization is a function of the slot size configured using TDMA Schedule events.  System configuration, number of emulated nodes, traffic scenario and general resource availability, are all factors in determining achievable slot sizes.
 
-### TDMA Schedule
+### <a name='TDMA Schedule'></a>TDMA Schedule
 
 The TDMA model uses three units to describe time allocation: *slot*, *frame* and *multiframe*.  A slot  is the smallest unit of time and is defined in microseconds. A slot supports the transmission of a single burst of a maximum length accounting for payload and overhead (preamble, headers, guard times, propagation delay, etc.).  A frame contains an number of slots.  A multiframe contains a number of frames.
 
@@ -70,7 +80,7 @@ TDMA slots can be assigned as transmit, receive and idle. A transmit slot is ass
 
 When a TDMA model instance receives its schedule it will take affect at the start of the next multiframe boundary which is referenced from the epoch: 00:00:00 UTC January 1, 1970.
 
-### Defining a TDMA Schedule
+### <a name='Defining a TDMA Schedule'></a>Defining a TDMA Schedule
 
 A TDMA Schedule is defined using XML. The XML schema documents the details involved in authoring a schedule. Some important items to consider:
 
@@ -141,7 +151,7 @@ Sample XML Schedule:
   </multiframe>
 </emane-tdma-schedule>
 ```
-### Sending a TDMA Schedule
+### <a name='Sending a TDMA Schedule'/></a>Sending a TDMA Schedule
 
 A TDMA schedule is sent to a TDMA model instance using a TDMA Schedule event. The `emaneevent-tdmaschedule` script can be used to process a TDMA Schedule XML file. A schedule event is sent to each NEM referenced in the schedule XML. Each event contains only schedule information for the recipient NEM.
 
@@ -149,7 +159,7 @@ A TDMA schedule is sent to a TDMA model instance using a TDMA Schedule event. Th
 [me@host ~]$# emaneevent-tdmaschedule schedule-sample.xml -i lo
 ```
 
-### Verifying Schedule
+### <a name='Verifying a TDMA Schedule'></a>Verifying TDMA Schedule
 
 TDMA model instances contain statistics to indicate the number of full and update schedules accepted and rejected.
 
