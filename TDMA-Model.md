@@ -74,11 +74,11 @@ When a TDMA model instance receives its schedule it will take affect at the star
 
 A TDMA Schedule is defined using XML. The XML schema documents the details involved in authoring a schedule. Some important items to consider:
 
- 1. A schedule that contains a \<structure\> element is a full schedule and a one without is an update schedule.
+ 1. A schedule that contains a \<structure\> element is a full schedule and one without is an update schedule.
  2. A multiframe can define a default frequency, power, datarate and class. A frame can define the same defaults, overriding all or some of those defined in the multiframe. A transmit slot can override all or some frame or multiframe defaults, plus add an optional destination NEM. A receive slot can only override frequency.
  1. For a full schedule, any frame not defined will be idle for all NEMs referenced in the schedule.
  2. For a full schedule, any slot not defined in a frame will be a receive slot for all NEMs referenced in the schedule.  The frame default frequency will be used, if specified. Otherwise, the multiframe default frequency will be used.
- 3. For an update schedule, only those slots assigned for specified NEMs are modified.
+ 3. For an update schedule, only those slots assigned for specified NEMs are modified. No receive slot or idle frame auto-fill occurs.
  4. For a full schedule, the set of frequencies used by an NEM are sent to the physical layer to configure the frequency of interest list monitored by the spectrum monitor.
  5. For an update schedule, any additional frequencies used by an NEM are added to the FOI frequency set cached since the last full schedule and sent to the physical layer.
  6. Reception of a full schedule resets all TDMA schedule information.
@@ -88,6 +88,7 @@ A TDMA Schedule is defined using XML. The XML schema documents the details invol
   * scheduler.scheduleRejectFrameIndexRange
   * scheduler.scheduleRejectSlotIndexRange
   * scheduler.scheduleRejectUpdateBeforeFull
+ 8. Only NEMs referenced within a schedule XML file receive events when using `emaneevent-tdmaschedule`.
 
 Sample XML Schedule:
 
