@@ -10,7 +10,7 @@
 
 ### Queuing
 
-The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for each queue. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. 
+The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for each queue. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. The packet selected for discard will be the oldest packet where no portion of the packet has been transmitted due to [fragmentation](#Fragmentation). If all packets in the queue have had a portion transmitted, then the oldest packet is discarded regardless of fragmentation state. 
 
 The Virtual Transport and Raw Transport use DSCP as downstream packet priority.
 
@@ -28,7 +28,7 @@ Queues can be dequeued in one of two ways depending on whether the current trans
 
 Each slot has the same size and overhead, which is assigned using a TDMA Schedule event. Transmit slots may be assigned different datarates, making it possible for slots to have different maximum byte limits. The TDMA model supports both fragmentation and aggregation; and allows either to be enabled or disabled independently.
 
-### Fragmentation
+### <a name='Fragmentation'></a>Fragmentation
 
 If fragmentation is enabled with the [queue.fragmentationenable](\#queue.fragmentationenable) configuration parameter, a large packet that is too big to fit in a given transmit slot is fragmented into two or more message components. The actual number of message components required cannot be determined before hand since each slot may vary in allowable size and destination assignment. If fragmentation is disabled, packets that are too large to fit in a transmit slot are discarded until one is found that fits. If none are found in the slot class matching queue and [queue.stricttxdequeue](\#queue.stricttxdequeue) is disabled, other queues will be searched but no packets will be discarded due to length. In this case, as soon as a packet is found to be too large for a given slot, the search ends in that queue and continues in the next lowest priority queue.
 
