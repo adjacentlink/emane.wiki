@@ -529,6 +529,46 @@ Defines whether packets will be dequeued from a queue other than what has been s
 ---
 ##<a name='Example XML'></a>Example XML
 
+TDMA Model configuration is specified using two files:
+   1. NEM definition file
+   2. MAC definition file
+
+The NEM definition file groups the mac definition file along with emulator physical layer configuration and the transport definition file.
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nem SYSTEM "file:///usr/share/emane/dtd/nem.dtd">
+<nem>
+  <transport definition="transvirtual.xml"/>
+  <mac definition="tdmaradiomodel.xml"/>
+  <phy>
+    <param name="fixedantennagain"         value="0.0"/>
+    <param name="fixedantennagainenable"   value="on"/>
+    <param name="bandwidth"                value="1M"/>
+    <param name="noisemode"                value="all"/>
+    <param name="propagationmodel"         value="precomputed"/>
+    <param name="systemnoisefigure"        value="4.0"/>
+    <param name="subid"                    value="7"/>
+  </phy>
+</nem>
+```
+
+The mac definition file specifies the model DLL the emulator will load and the desired model configuration.
+```xml
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE mac SYSTEM 'file:///usr/share/emane/dtd/mac.dtd'>
+<mac library='tdmaeventschedulerradiomodel'>
+  <param name='fragmentcheckthreshold' value='2'/>
+  <param name='fragmenttimeoutthreshold' value='5'/>
+  <param name='neighbormetricdeletetime' value='60.0'/>
+  <param name='neighbormetricupdateinterval' value='1.0'/>
+  <param name='pcrcurveuri' value='tdmabasemodelpcr.xml'/>
+  <param name='queue.aggregationenable' value='on'/>
+  <param name='queue.aggregationslotthreshold' value='90.0'/>
+  <param name='queue.depth' value='255'/>
+  <param name='queue.fragmentationenable' value='on'/>
+  <param name='queue.strictdequeueenable' value='off'/>
+</mac>
+```
 
 ---
 ##<a name='Statistics'></a>Available Statistics
