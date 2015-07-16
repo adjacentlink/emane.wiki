@@ -1,5 +1,6 @@
 ## <a name='Contents'></a>Contents
 * [Features](#Features)
+* [Packet Completion Rate](#Packet Completion Rate)
 * [Configuration Parameters](#Configuration Parameters)
 * [Example XML](#Example XML)
 * [Statistics](#Statistics)
@@ -7,16 +8,20 @@
 
 ---
 ##<a name='Features'></a>Features
-* [Queuing](#Queuing)
-* [Fragmentation](#Fragmentation)
-* [Aggregation](#Aggregation)
-* [Fragment Reassembly](#Fragment Reassembly)
-* [Statistics Packets vs Bytes](#Statistics Packets vs Bytes)
-* [Timing and Slot Size](#Timing and Slot Size)
-* [TDMA Schedule](#TDMA Schedule)
-* [Defining a TDMA Schedule](#Defining a TDMA Schedule)
-* [Sending a TDMA Schedule](#Sending a TDMA Schedule)
-* [Verifying a TDMA Schedule](#Verifying a TDMA Schedule)
+
+The TDMA radio model implements a generic TDMA scheme that supports [TDMA schedule](#TDMA Schedule) distribution and updates in realtime using [events](#Sending a TDMA Schedule). The TDMA radio model supports the following features:
+
+1. Supports TDMA schedule [definition](#Defining a TDMA Schedule) including [slot size](#Timing and Slot Size), slot overhead, frame size; and per slot: datarate, frequency, power, service class and optional destination. 
+
+2. Supports [priority queues](#Queuing) which map user traffic based on DSCP. Outbound messages are dequeued FIFO based on slot service class queue mapping and a highest to lowest priority queue search, if necessary.
+
+3. Supports [fragmentation](#Fragmentation) and [reassembly](#Fragment Reassembly) of large outbound messages based on per slot datarates.
+
+4. Supports [aggregation](#Aggregation) of smaller outbound messages into larger over-the-air messages.
+
+5. Supports [[flow control|Flow Control]].
+
+6. Supports user defined [Packet Completion Rate](#Packet Completion Rate) curves as a function of SINR.
 
 ### <a name='Queuing'></a>Queuing
 
@@ -227,6 +232,165 @@ nem 1   mac scheduler.StructureInfoTable
 | slotoverhead | 0       |
 | slots        | 10      |
 ```
+
+##<a name='Packet Completion Rate'></a>Packet Completion Rate
+
+The TDMA Modle Packet Completion Rate is specified as curves defined via XML. The curve definitions are comprised of a series SINR values along with their corresponding probability of reception for a given datarate specified in *bps*. A curve definition must contain a minimum of two points with one SINR representing *POR = 0* and one SINR representing *POR = 100*. Linear interpolation is preformed when an exact SINR match is not found. If the a POR is requested for a datarate whose curve was not defined, the first curve in the file is used regardless of its associated datarate.
+
+Specifying a packet size (*\<tdmabasemodel-pcr\>* attribute *packetsize*) in the curve file will adjust the POR based on received packet size. Specifying a *packetsize* of 0 disregards received packet size when computing the POR.
+
+The POR is obtained using the following calculation when a non-zero *packetsize* is specified:
+
+*POR* = *POR0*^(*S1*/*S0*)
+
+Where,
+
+*POR0* is the POR value determined from the PCR curve for the given SINR value  
+*S0* is the packet size specified in the curve file (*packetsize*)  
+*S1* is the received packet size
+
+The emulator provides the following default PCR curve definition based on 802.11 modulation and data rate combinations. Default curves are based on theoretical equations for determining Bit Error Rate (BER) in an Additive White Gaussian Noise (AWGN) channel.
+
+```xml
+<tdmabasemodel-pcr packetsize="128">
+  <datarate bps="1M">
+    <entry sinr="-9.0"  por="0.0"/>
+    <entry sinr="-8.0"  por="1.4"/>
+    <entry sinr="-7.0"  por="21.0"/>
+    <entry sinr="-6.0"  por="63.5"/>
+    <entry sinr="-5.0"  por="90.7"/>
+    <entry sinr="-4.0"  por="98.6"/>
+    <entry sinr="-3.0"  por="99.9"/>
+    <entry sinr="-2.0"  por="100.0"/>
+  </datarate>
+
+  <datarate bps="2M">
+    <entry sinr="-6.0"  por="0"/>
+    <entry sinr="-5.0"  por="1.4"/>
+    <entry sinr="-4.0"  por="20.6"/>
+    <entry sinr="-3.0"  por="63.1"/>
+    <entry sinr="-2.0"  por="90.5"/>
+    <entry sinr="-1.0"  por="98.5"/>
+	<entry sinr="0.0"   por="99.9"/>
+    <entry sinr="1.0"   por="100.0"/>
+  </datarate>
+
+  <datarate bps="5.5M">
+    <entry sinr="-2.0"  por="0.0"/>
+    <entry sinr="-1.0"  por="0.2"/>
+    <entry sinr="0.0"   por="9.1"/>
+    <entry sinr="1.0"   por="46.2"/>
+    <entry sinr="2.0"   por="82.8"/>
+    <entry sinr="3.0"   por="96.7"/>
+    <entry sinr="4.0"   por="99.6"/>
+    <entry sinr="5.0"   por="100.0"/>
+  </datarate>
+
+  <datarate bps="11M">
+    <entry sinr="1.0"   por="0.0"/>
+    <entry sinr="2.0"   por="0.2"/>
+    <entry sinr="3.0"   por="8.9"/>
+    <entry sinr="4.0"   por="45.8"/>
+    <entry sinr="5.0"   por="82.5"/>
+    <entry sinr="6.0"   por="96.7"/>
+    <entry sinr="7.0"   por="99.6"/>
+    <entry sinr="8.0"   por="100.0"/>
+  </datarate>
+
+  <datarate bps="6M">
+    <entry sinr="-2.0"  por="0.0"/>
+    <entry sinr="-1.0"  por="5.5"/>
+    <entry sinr="0.0"   por="39.8"/>
+    <entry sinr="1.0"   por="79.0"/>
+    <entry sinr="2.0"   por="96.0"/>
+    <entry sinr="3.0"   por="99.5"/>
+    <entry sinr="4.0"   por="100.0"/>
+  </datarate>
+
+  <datarate bps="9M">
+    <entry sinr="-1.0"  por="0.0"/>
+    <entry sinr="0.0"   por="0.3"/>
+    <entry sinr="1.0"   por="10.5"/>
+    <entry sinr="2.0"   por="50.3"/>
+    <entry sinr="3.0"   por="84.9"/>
+    <entry sinr="4.0"   por="97.5"/>
+    <entry sinr="5.0"   por="99.7"/>
+    <entry sinr="6.0"   por="100.0"/>
+  </datarate>
+
+  <datarate bps="12M">
+    <entry sinr="3.0"   por="0.0"/>
+    <entry sinr="4.0"   por="14.3"/>
+    <entry sinr="5.0"   por="55.2"/>
+    <entry sinr="6.0"   por="87.5"/>
+    <entry sinr="7.0"   por="97.8"/>
+    <entry sinr="8.0"   por="99.8"/>
+    <entry sinr="9.0"   por="100.0"/>
+  </datarate>
+
+  <datarate bps="18M">
+    <entry sinr="4.0"   por="0.0"/>
+    <entry sinr="5.0"   por="1.7"/>
+    <entry sinr="6.0"   por="21.5"/>
+    <entry sinr="7.0"   por="65.0"/>
+    <entry sinr="8.0"   por="91.2"/>
+    <entry sinr="9.0"   por="98.7"/>
+    <entry sinr="10.0"  por="99.9"/>
+    <entry sinr="11.0"  por="100.0"/>
+  </datarate>
+
+  <datarate bps="24M">
+    <entry sinr="9.0"   por="0.0"/>
+    <entry sinr="10.0"  por="2.2"/>
+    <entry sinr="11.0"  por="23.8"/>
+    <entry sinr="12.0"  por="64.4"/>
+    <entry sinr="13.0"  por="90.4"/>
+    <entry sinr="14.0"  por="98.4"/>
+    <entry sinr="15.0"  por="99.8"/>
+    <entry sinr="16.0"  por="100.0"/>
+  </datarate>
+
+  <datarate bps="36M">
+    <entry sinr="10.0"  por="0.0"/>
+    <entry sinr="11.0"  por="0.1"/>
+    <entry sinr="12.0"  por="4.6"/>
+    <entry sinr="13.0"  por="32.4"/>
+    <entry sinr="14.0"  por="72.8"/>
+    <entry sinr="15.0"  por="93.4"/>
+    <entry sinr="16.0"  por="99.0"/>
+    <entry sinr="17.0"  por="99.9"/>
+    <entry sinr="18.0"  por="100.0"/>
+  </datarate>
+
+  <datarate bps="48M">
+    <entry sinr="16.0"  por="0.0"/>
+    <entry sinr="17.0"  por="1.3"/>
+    <entry sinr="18.0"  por="15.8"/>
+    <entry sinr="19.0"  por="53.5"/>
+    <entry sinr="20.0"  por="84.9"/>
+    <entry sinr="21.0"  por="96.8"/>
+    <entry sinr="22.0"  por="99.6"/>
+    <entry sinr="23.0"  por="100.0"/>
+  </datarate>
+
+  <datarate bps="54M">
+    <entry sinr="17.0"  por="0.0"/>
+    <entry sinr="18.0"  por="0.2"/>
+    <entry sinr="19.0"  por="5.7"/>
+    <entry sinr="20.0"  por="32.4"/>
+    <entry sinr="21.0"  por="71.3"/>
+    <entry sinr="22.0"  por="92.4"/>
+    <entry sinr="23.0"  por="99.9"/>
+    <entry sinr="24.0"  por="100.0"/>
+  </datarate>
+</tdmabasemodel-pcr>
+```
+
+The above definition produces the following PCR curves corresponding to IEEE 802.11b (DSS):
+[[images/ieee80211pcr-b.png]]
+
+The above definition produces the following PCR curves corresponding to IEEE 802.11ag (OFDM):
+[[images/ieee80211pcr-ag.png]]
 
 ---
 ##<a name='Configuration Parameters'></a>Configuration Parameters
