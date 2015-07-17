@@ -11,7 +11,7 @@
 
 The TDMA radio model implements a generic TDMA scheme that supports [TDMA schedule](#TDMA Schedule) distribution and updates in realtime using [events](#Sending a TDMA Schedule). The TDMA radio model supports the following features:
 
-1. Supports TDMA schedule [definition](#Defining a TDMA Schedule) including [slot size](#Timing and Slot Size), slot overhead, frame size; and per slot: datarate, frequency, power, service class and optional destination. 
+1. Supports TDMA schedule [definition](#Defining a TDMA Schedule) including [slot size](#Timing and Slot Size), slot overhead, frame size as well as per slot datarate, frequency, power, service class and optional destination.
 
 2. Supports [priority queues](#Queuing) which map user traffic based on DSCP. Outbound messages are dequeued FIFO based on slot service class queue mapping and a highest to lowest priority queue search, if necessary.
 
@@ -25,23 +25,23 @@ The TDMA radio model implements a generic TDMA scheme that supports [TDMA schedu
 
 ### <a name='Queuing'></a>Queuing
 
-The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for each queue. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. The packet selected for discard will be the oldest packet where no portion of the packet has been transmitted due to [fragmentation](#Fragmentation). If all packets in the queue have had a portion transmitted, then the oldest packet is discarded regardless of fragmentation state. 
+The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for all queues. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. The packet selected for discard will be the oldest packet where no portion of the packet has been transmitted due to [fragmentation](#Fragmentation). If all packets in the queue have had a portion transmitted, then the oldest packet is discarded regardless of fragmentation state. 
 
 The Virtual Transport and Raw Transport use DSCP as downstream packet priority.
 
 |Queue ID| DSCP (6 MSBs of IP TOS Field)| Queue Priority|
 |--------|------------------------------|---------------|
-|0       | 0 -7,24 - 31                 |0  (*lowest*)  |
+|0       | 0 - 7, 24 - 31               |0  (*lowest*)  |
 |1       | 8 - 23                       |1              |
-|2       | 32 -47                       |2              |
-|3       | 48 to 63                     |3              |
+|2       | 32 - 47                      |2              |
+|3       | 48 - 63                      |3              |
 |4       | Reserved Control             |4  (*highest*) |
 
 All transmit slots have a class or service assigned. This class represents one of the four traffic queues or a fifth reserved scheduler control queue. If the [queue.stricttxdequeue](\#queue.stricttxdequeue) configuration parameter is enabled, only the queue matching the transmit slot class is used to dequeue traffic. If [queue.stricttxdequeue](\#queue.stricttxdequeue) is disabled, an attempt is made to dequeue traffic from the slot class matching queue, followed by all other queues in highest to lowest priority order.
 
 Queues can be dequeued in one of two ways depending on whether the current transmit slot has a destination NEM assigned. If a destination is assigned, only packets matching the destination are dequeued (FIFO). If no destination match is found, no transmission occurs. If a destination is not assigned, packets are dequeued (FIFO) regardless of their destination.
 
-Each slot has the same size and overhead, which is assigned using a TDMA Schedule event. Transmit slots may be assigned different datarates, making it possible for slots to have different maximum byte limits. The TDMA model supports both fragmentation and aggregation; and allows either to be enabled or disabled independently.
+Each slot has the same size and overhead, which is assigned using a TDMA Schedule event. Transmit slots may be assigned different datarates, making it possible for slots to have different maximum byte limits. The TDMA model supports both fragmentation and aggregation and allows either to be enabled or disabled independently.
 
 ### <a name='Fragmentation'></a>Fragmentation
 
@@ -61,7 +61,7 @@ The radio model does not handle out of order fragments. As soon as a non-consecu
 
 ### <a name='Statistics Packets vs Bytes'></a>Statistics Packets vs Bytes
 
-Aggregation and fragmentation make it difficult to convey packet based statistic information. The TDMA model addresses this by keeping track of byte statistics where message components are used and packet statistics where queue information in conveyed. This is different from other radio models. 
+Aggregation and fragmentation make it difficult to convey packet based statistic information. The TDMA model addresses this by keeping track of byte statistics where message components are used and packet statistics where queue information is conveyed. This is different from other radio models. 
 
 ### <a name='Timing and Slot Size'></a>Timing and Slot Size
 
@@ -69,7 +69,7 @@ Proper time synchronization is required for the TDMA model. The required tightne
 
 ### <a name='TDMA Schedule'></a>TDMA Schedule
 
-The TDMA model uses three units to describe time allocation: *slot*, *frame* and *multiframe*.  A slot  is the smallest unit of time and is defined in microseconds. A slot supports the transmission of a single burst of a maximum length accounting for payload and overhead (preamble, headers, guard times, propagation delay, etc.).  A frame contains an number of slots.  A multiframe contains a number of frames.
+The TDMA model uses three units to describe time allocation: *slot*, *frame* and *multiframe*.  A slot  is the smallest unit of time and is defined in microseconds. A slot supports the transmission of a single burst of a maximum length accounting for payload and overhead (preamble, headers, guard times, propagation delay, etc.).  A frame contains a number of slots.  A multiframe contains a number of frames.
 
 The TDMA model receives a schedule via TDMA Schedule events. There are two types of TDMA schedules: *full* and *update*. A full TDMA schedule defines the TDMA structure in use along with assigning per NEM transmit, receive and idle slots. The TDMA structure defines:
 
@@ -83,7 +83,7 @@ An update TDMA schedule changes slot assignment information for an NEM but does 
 
 TDMA slots can be assigned as transmit, receive and idle. A transmit slot is assigned a frequency (Hz), power (dBm), class ([0,4]), datarate (bps) and an optional destination NEM. A receive slot is assigned a frequency (Hz). An idle slot has no assignments and indicates an NEM is neither transmitting nor receiving.
 
-When a TDMA model instance receives its schedule it will take affect at the start of the next multiframe boundary which is referenced from the epoch: 00:00:00 UTC January 1, 1970.
+When a TDMA model instance receives its schedule, it will take affect at the start of the next multiframe boundary which is referenced from the epoch: 00:00:00 UTC January 1, 1970.
 
 ### <a name='Defining a TDMA Schedule'></a>Defining a TDMA Schedule
 
@@ -103,7 +103,8 @@ A TDMA Schedule is defined using XML. The XML schema documents the details invol
   * scheduler.scheduleRejectFrameIndexRange
   * scheduler.scheduleRejectSlotIndexRange
   * scheduler.scheduleRejectUpdateBeforeFull
- 8. Only NEMs referenced within a schedule XML file receive events when using `emaneevent-tdmaschedule`.
+ 8. Only NEMs referenced within a schedule XML file receive events when using `emaneevent-tdmaschedule`. As such, all NEMs within the scenario utilizing the TDMA model must be referenced within a full schedule.
+ 9. Reception of a full or update schedule containing one or more errors will cause a TDMA model instance to flush all schedule information, resetting to its initial state of having no schedule.
 
 Sample XML Schedule:
 
@@ -235,7 +236,7 @@ nem 1   mac scheduler.StructureInfoTable
 
 ##<a name='Packet Completion Rate'></a>Packet Completion Rate
 
-The TDMA Modle Packet Completion Rate is specified as curves defined via XML. The curve definitions are comprised of a series SINR values along with their corresponding probability of reception for a given datarate specified in *bps*. A curve definition must contain a minimum of two points with one SINR representing *POR = 0* and one SINR representing *POR = 100*. Linear interpolation is preformed when an exact SINR match is not found. If the a POR is requested for a datarate whose curve was not defined, the first curve in the file is used regardless of its associated datarate.
+The TDMA Model Packet Completion Rate is specified as curves defined via XML. The curve definitions are composed of a series of SINR values along with their corresponding probability of reception for a given datarate specified in *bps*. A curve definition must contain a minimum of two points with one SINR representing *POR = 0* and one SINR representing *POR = 100*. Linear interpolation is preformed when an exact SINR match is not found. If a POR is requested for a datarate whose curve was not defined, the first curve in the file is used regardless of its associated datarate.
 
 Specifying a packet size (*\<tdmabasemodel-pcr\>* attribute *packetsize*) in the curve file will adjust the POR based on received packet size. Specifying a *packetsize* of 0 disregards received packet size when computing the POR.
 
