@@ -20,6 +20,7 @@ Latest stable version: 0.9.2
 * Radio Models  
    * [[RF Pipe Model]]
    * [[IEEE 802.11abg Model]]
+   * [[TDMA Model]]
 * Utility Models  
    * [[Comm Effect Model]]
 * Transports  
