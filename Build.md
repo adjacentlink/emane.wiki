@@ -51,21 +51,21 @@ The general steps to build EMANE are the same across all distributions.
 
 ## <a name='RHELCentOS 6.5'></a>RHEL/CentOS 6.5
 
-1. Create a devtools repo (required for C++11 support). Place the following lines in */etc/yum.repos.d/devtools.repo*:
+1. Create a devtools-2 repo (required for C++11 support). Place the following lines in */etc/yum.repos.d/devtools-2.repo*:
 
   ```
-[testing-devtools-$releasever]
-name=testing devtools for CentOS $releasever
-baseurl=http://people.centos.org/tru/devtools/6/$basearch/RPMS
+[testing-devtools-2-$releasever]
+name=testing devtools-2 for CentOS $releasever
+baseurl=http://people.centos.org/tru/devtools-2/6/$basearch/RPMS
 gpgcheck=0
 ```
 
 2. Install EMANE build dependencies:
  
   ```
-# sudo yum install devtoolset-1.0-gcc-c++ gcc-c++ autoconf automake libtool libxml2-devel \
-libpcap-devel pcre-devel libuuid-devel python-lxml rpm-build python-devel \
-python-setuptools
+# sudo yum install devtoolset-2.0-gcc-c++ devtoolset-2-binutils gcc-c++ autoconf automake \
+libtool libxml2-devel libpcap-devel pcre-devel libuuid-devel python-lxml rpm-build \
+python-devel python-setuptools
 ```
 
 3. Install ACE:
@@ -102,7 +102,7 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_Ce
   ```
 # cd emane
 # autoreconf
-# . /opt/centos/devtoolset-1.0/enable
+# . /opt/rh/devtoolset-2/enable
 # ./configure && make rpm
 ```
 
@@ -155,7 +155,7 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_20
 
 ## <a name='Ubuntu 12.04 LTS'></a>Ubuntu 12.04 LTS
 
-1. Add the ppa:ubuntu-toolchain-r/test repository for gcc 4.7 (required for C++11 support):
+1. Add the ppa:ubuntu-toolchain-r/test repository for gcc 4.9 (required for C++11 support):
 
   ```
 # sudo add-apt-repository ppa:ubuntu-toolchain-r/test
@@ -165,7 +165,7 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_20
 2. Install EMANE build dependencies:
  
   ```
-# sudo apt-get install gcc-4.7 g++-4.7 autoconf automake libtool libxml2-dev libprotobuf-dev \
+# sudo apt-get install gcc-4.9 g++-4.9 autoconf automake libtool libxml2-dev libprotobuf-dev \
 python-protobuf libpcap-dev libpcre3-dev uuid-dev libace-dev python-stdeb debhelper \
 pkg-config python-lxml python-setuptools protobuf-compiler
 ```
@@ -181,7 +181,7 @@ pkg-config python-lxml python-setuptools protobuf-compiler
   ```
 # cd emane
 # autoreconf
-# export CXX=g++-4.7
+# export CXX=g++-4.9
 # ./configure && make deb
 ```
 
