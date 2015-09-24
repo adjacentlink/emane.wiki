@@ -47,15 +47,15 @@ The following steps 1 through 12 define the process of determining the *rxAntenn
  
    1. Define the transformation matrix
 
-      *a11 = cos(pitch)*cos(yaw)*  
-      *a12 = cos(pitch)*sin(yaw)*  
+      *a11 = cos(pitch)cos(yaw)*  
+      *a12 = cos(pitch)sin(yaw)*  
       *a13 = sin(pitch)*  
-      *a21 = sin(pitch)*cos(yaw)*sin(roll) - cos(roll)*sin(yaw)*  
-      *a22 = cos(roll)*cos(yaw) + sin(pitch)*sin(roll)*sin(yaw)*  
-      *a23 = -cos(pitch)*sin(roll)*  
-      *a31 = -(cos(yaw)*sin(pitch)*cos(roll) - sin(yaw)*sin(roll))*  
-      *a32 = -sin(yaw)*sin(pitch)*cos(roll) + sin(roll)*cos(yaw)*  
-      *a33 = cos(pitch)*cos(roll)*  
+      *a21 = -sin(pitch)cos(yaw)sin(roll) - cos(roll)sin(yaw)*  
+      *a22 = cos(roll)cos(yaw) + sin(pitch)sin(roll)sin(yaw)*  
+      *a23 = -cos(pitch)sin(roll)*  
+      *a31 = -cos(yaw)sin(pitch)cos(roll) - sin(yaw)sin(roll)*  
+      *a32 = -sin(yaw)sin(pitch)cos(roll) + sin(roll)cos(yaw)*  
+      *a33 = cos(pitch)cos(roll)*  
 
       | *a11 a12 a13* |  
       | *a21 a22 a23* | = *A*  
@@ -63,9 +63,9 @@ The following steps 1 through 12 define the process of determining the *rxAntenn
 
    2. Perform the transformation
 
-     *N = N1*a11 + E1*a12 + U1*a13*  
-     *E = N1*a21 + E1*a22 + U1*a23*  
-     *U = N1*a31 + E1*a32 + U1*a33*
+     *N* = *N1* * *a11* + *E1* * *a12* + *U1* * *a13*  
+     *E* = *N1* * *a21* + *E1* * *a22* + *U1* * *a23*  
+     *U* = *N1* * *a31* + *E1* * *a32* + *U1* * *a33*
 
 5. Update NEU to include receiving node's location on the platform
 
