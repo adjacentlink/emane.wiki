@@ -6,6 +6,7 @@
 * [[Emulator Physical Layer|Physical Layer Model]]
    * [[Platform Orientation]]
    * [[Antenna Profile]]
+   * [[Computing Antenna Gain]]
 * Radio Models  
    * [[RF Pipe|RF Pipe Model]]
    * [[IEEE802.11abg|IEEE 802.11abg Model]]
