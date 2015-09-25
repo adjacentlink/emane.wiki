@@ -119,8 +119,8 @@ The following steps 1 through 12 define the process of determining the *rxAntenn
 10. Adjust bearing and elevation to account for receiving NEM's antenna pointing (if provided)
 
    ```
-   bearing = bearing + AzPointing  
-   elevation = elevation + ElPointing  
+   bearing = bearing - AzPointing  
+   elevation = elevation - ElPointing  
    ```
 
 11. Look up antenna gain value for the receiver based on the antenna pattern associated with the receiver's antenna profile Id and the bearing and elevation values from Step 10.
