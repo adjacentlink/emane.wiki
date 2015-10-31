@@ -133,26 +133,20 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/
 
   Note: Due to the way [ORBZone](http://orbzone.org) publishes pre-built packages you will only be able to retrieve the latest version of ACE. Modify *ACE_VERSION* in the above command accordingly.
 
-4. Build RPMs for protobuf 2.5.0:
+3. Enable the [EPEL](https://fedoraproject.org/wiki/EPEL) package repository and install Google Protocol Buffer dependencies:
   
   ```
-# cd /tmp
-# wget https://dl.fedoraproject.org/pub/epel/7/SRPMS/p/protobuf-2.5.0-7.el7.src.rpm
-# wget http://adjacentlink.com/downloads/emane/protobuf-2.5.0-7-spec_optional_emacs.patch
-# rpm -i protobuf-2.5.0-7.el7.src.rpm
-# pushd ~/rpmbuild/SPECS && patch -p 0 < /tmp/protobuf-2.5.0-7-spec_optional_emacs.patch
-# rpmbuild -ba  protobuf.spec --without java
-# sudo yum install ../RPMS/$(arch)/protobuf{,-compiler,-devel,-python}-2.5.0-7.el7.centos.$(arch).rpm
-# popd
+# sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+# sudo yum install protobuf protobuf-devel protobuf-compiler protobuf-python
 ```
 
-5. Clone the EMANE repo:
+4. Clone the EMANE repo:
 
    ```
 # git clone https://github.com/adjacentlink/emane.git
 ```
 
-6. Build RPMs:
+5. Build RPMs:
 
   ```
 # cd emane
@@ -160,7 +154,7 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/
 # ./configure && make rpm
 ```
 
-7. Install RPMs:
+6. Install RPMs:
 
   ```
 # cd .rpmbuild
