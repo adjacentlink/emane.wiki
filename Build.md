@@ -1,10 +1,11 @@
 The following instructions are for building distribution packages from EMANE source. The emane git repository *master* branch always contains the latest EMANE release.  Older versions are available as tags. Use the *develop* branch for access to the latest non-stable source.
 
 See the [[Install]] page for information on installing EMANE from pre-built packages.
- 
+
 ## <a name='Contents'></a>Contents
 * [General Build Instructions](#General Build Instructions)
 * [RHEL/CentOS 6.5](#RHELCentOS 6.5)
+* [RHEL/CentOS 7](#RHELCentOS 7)
 * [Fedora 20](#Fedora 20)
 * [Ubuntu 12.04 LTS](#Ubuntu 12.04 LTS)
 * [Ubuntu 14.04 LTS](#Ubuntu 14.04 LTS)
@@ -103,6 +104,59 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_Ce
 # cd emane
 # autoreconf
 # . /opt/rh/devtoolset-2/enable
+# ./configure && make rpm
+```
+
+7. Install RPMs:
+
+  ```
+# cd .rpmbuild
+# sudo yum install RPMS/x86_64/*.rpm RPMS/noarch/*.rpm
+```
+
+## <a name='RHELCentOS 7'></a>RHEL/CentOS 7
+
+1. Install EMANE build dependencies and tools:
+ 
+  ```
+# sudo yum install autoconf automake git libtool libxml2-devel libpcap-devel \
+pcre-devel libuuid-devel python-devel python-lxml python-setuptools rpm-build wget
+```
+
+2. Install ACE:
+  ```
+# ACE_VERSION=6.3.3-55.1; sudo yum install \
+http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/$(arch)/ace-$ACE_VERSION.$(arch).rpm \
+http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/$(arch)/ace-devel-$ACE_VERSION.$(arch).rpm \
+http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/$(arch)/mpc-$ACE_VERSION.$(arch).rpm
+```
+
+  Note: Due to the way [ORBZone](http://orbzone.org) publishes pre-built packages you will only be able to retrieve the latest version of ACE. Modify *ACE_VERSION* in the above command accordingly.
+
+4. Build RPMs for protobuf 2.5.0:
+  
+  ```
+# cd /tmp
+# wget https://dl.fedoraproject.org/pub/epel/7/SRPMS/p/protobuf-2.5.0-7.el7.src.rpm
+# wget http://adjacentlink.com/downloads/emane/protobuf-2.5.0-7-spec_optional_emacs.patch
+# rpm -i protobuf-2.5.0-7.el7.src.rpm
+# pushd ~/rpmbuild/SPECS && patch -p 0 < /tmp/protobuf-2.5.0-7-spec_optional_emacs.patch
+# rpmbuild -ba  protobuf.spec --without java
+# sudo yum install ../RPMS/$(arch)/protobuf{,-compiler,-devel,-python}-2.5.0-7.el7.centos.$(arch).rpm
+# popd
+```
+
+5. Clone the EMANE repo:
+
+   ```
+# git clone https://github.com/adjacentlink/emane.git
+```
+
+6. Build RPMs:
+
+  ```
+# cd emane
+# autoreconf
 # ./configure && make rpm
 ```
 
