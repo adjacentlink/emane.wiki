@@ -49,7 +49,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
   ```
 # tar zxvf emane-0.9.3-release-1.f23.x86_64.tar.gz 
 # cd emane-0.9.3-release-1/rpms/F23/x86_64
-# yum install python-lxml *.rpm
+# dnf install python-lxml *.rpm
 ```
 
 ## <a name='Ubuntu 14.04 LTS (amd64)'></a>Ubuntu 14.04 LTS (amd64)
