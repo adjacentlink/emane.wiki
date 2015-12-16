@@ -4,10 +4,8 @@ See the [[Build]] page for information on building EMANE from source.
 
 ## <a name='Contents'></a>Contents
 * [Bundles](#Bundles)
-* [RHEL/CentOS 6.5 (x86_64)](#RHEL/CentOS 6.5 (x86_64))
-* [Fedora 20 (x86_64)](#Fedora 20 (x86_64))
-* [Fedora 21 (x86_64)](#Fedora 21 (x86_64))
-* [Ubuntu 12.04 LTS (amd64)](#Ubuntu 12.04 LTS (amd64))
+* [RHEL/CentOS 7 (x86_64)](#RHEL/CentOS 7 (x86_64))
+* [Fedora 23 (x86_64)](#Fedora 23 (x86_64))
 * [Ubuntu 14.04 LTS (amd64)](#Ubuntu 14.04 LTS (amd64))
 * [Package Signature](#Package Signature)
 
@@ -17,80 +15,41 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 | Distro        | Arch | Bundle                                        | sha1sum |
 |---------------|------|-----------------------------------------------|---------|
-|RHEL/CentOS 6.5|x86_64|[emane-0.9.2-release-1.el6_5.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.el6_5.x86_64.tar.gz)|e306cd60d5a5739cd88d1c5eb43b3c1a2d47b143|
-|Fedora 20      |x86_64|[emane-0.9.2-release-1.f20.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.f20.x86_64.tar.gz)  |083ee407272c17ec2cae88226d180d64740c1126|
-|Fedora 21      |x86_64|[emane-0.9.2-release-2.f21.x86_64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-2.f21.x86_64.tar.gz)  |d110caabf7c5d61c335e1904aa70360b82bcb72f|
-|Ubuntu 12.04   |amd64 |[emane-0.9.2-release-1.ubuntu-12_04.amd64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.ubuntu-12_04.amd64.tar.gz) |5bbd65f39b946b669affce98634696541fef9090|
-|Ubuntu 14.04   |amd64 |[emane-0.9.2-release-1.ubuntu-14_04.amd64.tar.gz](http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.ubuntu-14_04.amd64.tar.gz) |2fede0d9ee250247ae8439227478e7ca8aea4e9f|
+|RHEL/CentOS 7|x86_64|[emane-0.9.3-release-1.el7.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.el7.x86_64.tar.gz)|a24c543a4557a9d74c7dc22e1964d55da83fc993|
+|Fedora 23      |x86_64|[emane-0.9.3-release-1.f23.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.f23.x86_64.tar.gz)  |174415da6ce11a4f6f9ec7ed03cab66037a37327|
+|Ubuntu 14.04   |amd64 |[emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz](https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz) |161da215968050c66d2b33c84f5a4b98d385d94b|
 
-## <a name='RHEL/CentOS 6.5 (x86_64)'></a>RHEL/CentOS 6.5 (x86_64)
+## <a name='RHEL/CentOS 7 (x86_64)'></a>RHEL/CentOS 7 (x86_64)
 
 1. Get the last EMANE bundle:
 
  ```
-# wget http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.el6_5.x86_64.tar.gz
+# wget https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.el7.x86_64.tar.gz
 ```
 
 2. Install EMANE from a pre-built bundle:
 
   ```
-# tar zxvf emane-0.9.2-release-1.el6_5.x86_64.tar.gz
-# cd emane-0.9.2-release-1/rpms/EL6_5/x86_64
+# tar zxvf emane-0.9.3-release-1.el6_5.x86_64.tar.gz
+# cd emane-0.9.3-release-1/rpms/EL7/x86_64
 # yum install python-lxml *.rpm
 ```
 
-## <a name='Fedora 20 (x86_64)'></a>Fedora 20 (x86_64)
+
+## <a name='Fedora 23 (x86_64)'></a>Fedora 23 (x86_64)
 
 1. Get the last EMANE bundle:
 
  ```
-# wget http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.f20.x86_64.tar.gz
+# wget https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.f23.x86_64.tar.gz
 ```
 
 2. Install EMANE from a pre-built bundle:
 
   ```
-# tar zxvf emane-0.9.2-release-1.f20.x86_64.tar.gz 
-# cd emane-0.9.2-release-1/rpms/F20/x86_64
+# tar zxvf emane-0.9.3-release-1.f23.x86_64.tar.gz 
+# cd emane-0.9.3-release-1/rpms/F23/x86_64
 # yum install python-lxml *.rpm
-```
-
-## <a name='Fedora 21 (x86_64)'></a>Fedora 21 (x86_64)
-
-1. Get the last EMANE bundle:
-
- ```
-# wget http://adjacentlink.com/downloads/emane/emane-0.9.2-release-2.f21.x86_64.tar.gz
-```
-
-2. Install EMANE from a pre-built bundle:
-
-  ```
-# tar zxvf emane-0.9.2-release-2.f21.x86_64.tar.gz 
-# cd emane-0.9.2-release-2/rpms/F21/x86_64
-# yum install python-lxml *.rpm
-```
-
-## <a name='Ubuntu 12.04 LTS (amd64)'></a>Ubuntu 12.04 LTS (amd64)
-
-1. Install the required EMANE dependencies:
-  ```
-# sudo apt-get install libxml2 libprotobuf7 python-protobuf libpcap0.8 libpcre3 \
-libuuid1 libace-6.0.1 python-lxml python-setuptools
-```
-
-2. Get the last EMANE bundle:
-
- ```
-# wget http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.ubuntu-12_04.amd64.tar.gz
-```
-
-3. Install EMANE from a pre-built bundle:
-
-  ```
-# tar zxvf emane-0.9.2-release-1.ubuntu-12_04.amd64.tar.gz 
-# cd emane-0.9.2-release-1/debs/ubuntu-12_04/amd64
-# dpkg -i emane*.deb
 ```
 
 ## <a name='Ubuntu 14.04 LTS (amd64)'></a>Ubuntu 14.04 LTS (amd64)
@@ -104,51 +63,72 @@ libuuid1 libace-6.0.3 python-lxml python-setuptools
 2. Get the last EMANE bundle:
 
  ```
-# wget http://adjacentlink.com/downloads/emane/emane-0.9.2-release-1.ubuntu-14_04.amd64.tar.gz
+# wget https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz
 ```
 
 3. Install EMANE from a pre-built bundle:
 
   ```
-# tar zxvf emane-0.9.2-release-1.ubuntu-14_04.amd64.tar.gz 
-# cd emane-0.9.2-release-1/debs/ubuntu-14_04/amd64
+# tar zxvf emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz 
+# cd emane-0.9.3-release-1/debs/ubuntu-14_04/amd64
 # dpkg -i emane*.deb
 ```
 
 ## <a name='Package Signature'>Package Signature
 
-All packages built by Adjacent Link LLC are signed with the following key:
+All packages built by Adjacent Link LLC are signed with the following [key](https://adjacentlink.com/downloads/emane/RPM-GPG-KEY-adjacentlink):
 
 ```
 -----BEGIN PGP PUBLIC KEY BLOCK-----
-Version: GnuPG v2.0.19 (GNU/Linux)
+Version: GnuPG v2
 
-mQINBFI3saQBEADPaTjKWDNQfDjbqFNC/qql6jog9fp0APXRIQHO/CAmuHJk89D4
-xXiFLvqIs+/894fb5Md2Mbr456PBaqeZ5XdZunLNwX3nc7btDu3XhWs8qWMcnOj8
-vLG2HGWs7c8huPNd41bQp/NBbv9PLwc0nE/UeCYcQTXyP3mvyKQ6ALP7TfZ89pY0
-naWK1Rmy2HtnnGCHi3fXl3VV6Dy3q/pjBxHkYk1DW60/GhvPW6ifI7Vqzv+PfaEa
-9UmCXZiDJODBVLSRCWzbz91qVHWxwQbCVMLqk5bnsSwn7BFDD/gP+oj0nxfeLPjg
-atqZ/NwA+sTboTl4F8VyJcdOq1dmFlucUYhO9Ve1y7GGBVlyESQMBn8rcKx8Z2b6
-IH2Kvnv3fk/p1m/+K1Bqx5JVEFPSQgpyFFJTW0hbP/xERk2mWmBbhAsyKzN8z5qy
-BYcsFwltb6ryEY4TnYXfLylQXMg1C+JKm/3SmWaW7leNd/tneT9RsjcXzb9GoXiJ
-kJ/u8ToXVOupd7cHN5SvOEDt2HMaZmS1Qt0z3ZW5YFuhCBCBJ9/8dFr+f+ZUGvFa
-4z4RqScxVT1TMX2PFFdy/kj+jDR/nD6SaH1mTQn+iHyLVbKR7Vmwe/SQ5Vhsblt/
-+KJ7+Qecg5yUashyWTXH2A4vEI6n0u/ZDPtMAEhJeEWd2y1wjhgbSCj4uwARAQAB
+mQINBFYAVoQBEADbHzJyiPvhT8/JG5ynXF+IYi9OYWx4/ZU7uyA6AgZY4jEvyfZg
+7HSdC3mP6X/RaemvfQRKkIgE365MNmQd5OnsBtsx+ZU3sqoXa7X8YjrXQ9VGsBou
+yZ1XMRUiFppMUrqEktYXaIFoRFS6+dkZqLtWlb5H38bS5XZJbXzka4ewWgbycKJr
+jlP9LDQvM3aQivKNzrlw8evst/BN6ycadvpsWLAKydPNamjRgnWlbXLN5HK6yKq+
+jAYuD2ZM54TMrbW5iAa44hwg2cXWozrXcciPl8UFcE81lKPj4G0XdakYMpKpsRtw
+0MiSfJ0YDq7aWeHUuIMz7YvN81MHf1kO5wND1C3I16bxmaRvetYrraWeISzxJeK6
+55n2JGWFCqPIhXqyPR7iAYmvy8kfMXYgtvCSquZVaSV7SgjsU91rGYDmeZE1jQ/c
+dan1mqrFr2kbYlBgIhyV/DPu1dLBOn/hBUXHWlkXKKc6/uD0tKSZu+RGBdalTIVh
+xxEFxKF9O1FyRQFXMr2SpgotW3bgmyBYgj0bDwNMUk9x6ivQTOsqjms0FJ3ydyab
+fsz20alpC2Bi64Z5kegzIEOZks+0d7DfviTUbiKOcIm7N/jsSntTREUFCd6+UTDv
+y3iW8O8At2v1P33/dXprNtQwU/eGkO4BIiuMwnDaQBOrEr7ONYQdTTik9QARAQAB
 tDVBZGphY2VudCBMaW5rIExMQyAoQ29kZSBTaWduKSA8bGFic0BhZGphY2VudGxp
-bmsuY29tPokCPwQTAQIAKQUCUjexpAIbAwUJA8JnAAcLCQgHAwIBBhUIAgkKCwQW
-AgMBAh4BAheAAAoJELOMFYkDI9lHfEsP/0b7W2XjC3VIFjvzx+OhCgKCsyWK0NNF
-K/EkfVj9hqjmsTdpP+tMZMA6qy0nAZ+CPkLLCKzonQA9kkyhY/dTlcGy16vhz6RB
-C39YHDLmCkymQjIKXseOyuI2Bc41h3nQYI+wjl5RiJtNip69cAcfCFOv56ZIF8ZX
-X+KvP8h2BwXkc3IoA9hC8U1DrtpFV0ZK6l6eax0vfFWRL3Iop/uFmXZpZW4e4TsN
-Y+C3YDOyDQTvLggMtzh+W0h1qhMkvDeLGa3LJOMWJP9n0EhGRCZpDxnO8YKMmv82
-p6BydsK4w6zrmPoNfi/HgxZsNH8U6/WNSH2700OuFTnm2iVqzY0cw40a2/zzMCC1
-NYd7KWn6Etxxlrpolz6Y8IMeCoCWFNf1IM9I1XuC8A+bKmpMeoRCbCh1dCoFGSt7
-FP+C39dx+I82ronq23kGUE8g+9jRsDMsyNIo2/SQrVpnxlQxStQzTwBeiFOBhPqo
-VaBiCylWctziYuATS6spGxWySssVOymlW+QcIBIXEKISYcO6ddtv1hlbS8T3XXAc
-Bx6e/K2Dxg/3gXnNYh+emznZaREv9EKTYXFPXriGb94dr7VMzIIn2iCxIRCj150B
-bqXdHC82VFTwrsum1ZiOQ1kR4rSyGObk9M1/AvE/MbFI3Kyz6FCAzzA7Jy5PLyWE
-949wc9wz1var
-=nAMP
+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
+=tQn7
 -----END PGP PUBLIC KEY BLOCK-----
-
 ```
