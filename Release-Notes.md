@@ -1,3 +1,105 @@
+### 0.9.3
+
+##### New Features
+* [Pull 15](https://github.com/adjacentlink/emane/pull/15): Additional emulator physical layer statistic table was added to show per NEM receive power information. The table includes NEM Id, frequency, receive power and time of the last receive packet.
+
+  ```
+  nem 1   phy ReceivePowerTable
+  | NEM | Frequency  | Rx Power | Last Packet Time |
+  | 2   | 2000000000 | -85.0    | 1449703481.66    |
+  | 3   | 2000000000 | -80.0    | 1449703481.73    |
+  | 4   | 2000000000 | -120.0   | 1449703482.06    |
+  | 5   | 2000000000 | -115.0   | 1449703482.19    |
+  | 6   | 2000000000 | -110.0   | 1449703481.33    |
+  | 7   | 2400000000 | -90.0    | 1449703481.85    |
+  | 8   | 2400000000 | -85.0    | 1449703481.68    |
+  | 9   | 2400000000 | -80.0    | 1449703481.48    |
+  | 10  | 2400000000 | -90.0    | 1449703482.12    |
+  | 11  | 2400000000 | -85.0    | 1449703481.73    |
+  | 12  | 2400000000 | -80.0    | 1449703481.33    |
+  ```
+
+* [Pull 18](https://github.com/adjacentlink/emane/pull/18): As part of existing ACE migration activities, the plugin DLL management code was refactored to use native system calls.
+
+* [Pull 22](https://github.com/adjacentlink/emane/pull/22): A new [[TDMA|TDMA-Model]] radio model was developed. The radio model implements a generic TDMA scheme that supports TDMA schedule distribution and updates in realtime using events. The TDMA radio model supports the following features:
+
+    1. Supports TDMA schedule definition including slot size, slot overhead, frame size as well as per slot datarate, frequency, power, service class and optional destination.
+
+    2. Supports priority queues which map user traffic based on DSCP. Outbound messages are dequeued FIFO based on slot service class queue mapping and a highest to lowest priority queue search, if necessary.
+
+    3. Supports fragmentation and reassembly of large outbound messages based on per slot datarates.
+
+    4. Supports aggregation of smaller outbound messages into larger over-the-air messages.
+
+    5. Supports flow control.
+
+    6. Supports user defined Packet Completion Rate curves as a function of SINR.
+
+
+* [Pull 34](https://github.com/adjacentlink/emane/pull/34), [Issue 40](https://github.com/adjacentlink/emane/issues/40): Modifications were made to RF Pipe and IEEE 802.11abg logic to short circuit timer use for transmission delay during periods of high downstream traffic. Instead of waiting for the transmit duration timer to fire in order to send the next downstream packet, a check is performed during processDownstreamPacket() to see if transmission delay time has passed with timer callback execution still pending. Under this condition, the next downstream packet will be sent, the associated timer callback will either perform no operation when executed or transmit the next available packet if the new end-of-transmission has expired.
+
+* [Pull 41](https://github.com/adjacentlink/emane/pull/41): Additional controls were added to allow per frequency segment transmit power specification by a radio model in the downstream direction. When specified, the frequency segment power level takes precedent over the transmitter power level specified in the transmitter control message.
+
+  **Due to a subtle change in the FrequencySegment API, this modification will require radio models to be recompiled prior to use in 0.9.3.**
+
+  Prior to this change the [FrequencySegment API](https://github.com/adjacentlink/emane/blob/v0.9.2/include/emane/frequencysegment.h#L60) used a default value and a comment to indicate that *dRxPowerdBm* parameter was meant for upstream use only. If a radio model instantiated a FrequencySegment instance in the **downstream direction** and set the *dRxPowerdBm* parameter, it will need to be modified for use in 0.9.3.
+
+  ```
+  /**
+     * Create a FrequencySegment instance 
+     *
+     * @param u64FrequencyHz Frequency in Hz
+     * @param durationMicroseconds Segment duration in microseconds
+     * @param offsetMicroseconds Segment offset relative to the start not the previous segment
+     * @param dRxPowerdBm Receive power of the segment in dBm (upstream only)
+     */
+    FrequencySegment(std::uint64_t u64FrequencyHz,
+                     const Microseconds & durationMicroseconds,
+                     const Microseconds & offsetMicroseconds = Microseconds::zero(),
+                     double dRxPowerdBm = 0);
+
+  ```
+
+  The [new interface](https://github.com/adjacentlink/emane/blob/v0.9.3/include/emane/frequencysegment.h#L59) removes the *dRxPowerdBm* parameter in the downstream direction for those radio models not setting per frequency segment power levels.
+
+  ```
+   /**
+     * Create a FrequencySegment instance 
+     *
+     * @param u64FrequencyHz Frequency in Hz
+     * @param durationMicroseconds Segment duration in microseconds
+     * @param offsetMicroseconds Segment offset relative to the start not the previous segment
+     */
+    FrequencySegment(std::uint64_t u64FrequencyHz,
+                     const Microseconds & durationMicroseconds,
+                     const Microseconds & offsetMicroseconds = Microseconds::zero());
+   ```
+
+
+*  The '.' character was added to the allowable set of configuration, statistic and statistic table
+name characters. The first use of this can be seen with the TDMA model, where certain configuration and statistics are grouped into subsystem hierarchies.
+
+* Modified the emane project to use an autogen.sh script to generate autotools output files. Building emane from source now requires an additional step:
+
+  ```./autgen.sh && ./configure && make```
+
+  See [[Building|Build]] EMANE.
+
+
+##### Bugs
+
+ * [Issue 17](https://github.com/adjacentlink/emane/pull/17): Missing include compile fixes
+ * [Issue 19](https://github.com/adjacentlink/emane/issues/19): Virtual Transport unknown protocol destination mapping always broadcast
+ * [Issue 21](https://github.com/adjacentlink/emane/issues/21): IEEE802.11 packet use after move RTS/CTS mode logic error
+ * [Issue 25](https://github.com/adjacentlink/emane/issues/25): Queue latency reset in queuemetricmanager.cc not working properly
+ * [Pull 29](https://github.com/adjacentlink/emane/pull/29): Sample NEM configuration and RPM packaging fixes
+ * [Issue 26](https://github.com/adjacentlink/emane/issues/26): Incorrect min value for the noisemaxclampenable FrameworkPHY configuration item
+ * [Issue 30](https://github.com/adjacentlink/emane/issues/30): EventService.nextEvent() doesn't break when EventService.breakloop() is called
+ * [Issue 32](https://github.com/adjacentlink/emane/issues/32): Antenna pointing issue with roll rotation along z-axis up direction
+ * [Issue 35](https://github.com/adjacentlink/emane/issues/35): SpectrumMonitor time sync threshold not applied to future time check
+ * [Pull 37](https://github.com/adjacentlink/emane/pull/37): Use constexpr specifier for endianness conversion functions
+
+---
 ### 0.9.2
 
 ##### New Features
