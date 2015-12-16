@@ -81,7 +81,7 @@ name characters. The first use of this can be seen with the TDMA model, where ce
 
 * Modified the emane project to use an autogen.sh script to generate autotools output files. Building emane from source now requires an additional step:
 
-  ```./autgen.sh && ./configure && make```
+  ```./autogen.sh && ./configure && make```
 
   See [[Building|Build]] EMANE.
 
