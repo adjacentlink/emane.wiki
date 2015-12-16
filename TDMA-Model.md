@@ -1,6 +1,3 @@
-
-## Note: This model is currently available on the ```develop``` branch.
-
 ## <a name='Contents'></a>Contents
 * [Features](#Features)
 * [Packet Completion Rate](#Packet Completion Rate)
