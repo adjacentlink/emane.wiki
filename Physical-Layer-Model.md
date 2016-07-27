@@ -10,7 +10,7 @@
 
 ### Propagation Model
 
-Pathloss within the Universal PHY Layer is based on location or pathloss events. Pathloss is dynamically calculated based on location events when the [*propagationmodel*](#propagationmodel) configuration parameter is set to either *2ray* or *freespace* , which selects between the 2-ray flat earth or freespace propagation models, respectively.
+Pathloss within the physical layer model is based on location or pathloss events. Pathloss is dynamically calculated based on location events when the [*propagationmodel*](#propagationmodel) configuration parameter is set to either *2ray* or *freespace* , which selects between the 2-ray flat earth or freespace propagation models, respectively.
 
 Pathloss can be provided in realtime based on external propagation calculations using pathloss events. The [*propagationmodel*](#propagationmodel) configuration parameter should be set to *precomputed* in order to process inbound pathloss events.
 
