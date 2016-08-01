@@ -4,9 +4,10 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 
 ## <a name='Contents'></a>Contents
 * [General Build Instructions](#General Build Instructions)
+* [RHEL/CentOS 6](#RHELCentOS 6)
 * [RHEL/CentOS 7](#RHELCentOS 7)
-* [Fedora 23](#Fedora 23)
-* [Ubuntu 14.04 LTS](#Ubuntu 14.04 LTS)
+* [Fedora 23/24](#Fedora 23/24)
+* [Ubuntu 14.04/16.04 LTS](#Ubuntu 14.04/16.04 LTS)
 
 ## <a name='General Build Instructions'></a>General Build Instructions
 
@@ -24,22 +25,64 @@ The general steps to build EMANE are the same across all distributions.
 
   Dependency package names vary slightly between distributions. Consult the below instructions for distribution specifics.
 
-2. EMANE also uses [ACE](http://www.cs.wustl.edu/~schmidt/ACE.html). On Ubuntu systems ACE is available via *apt*. Fedora/RHEL/CentOS users can obtain ACE RPMs from [ORBZone](http://orbzone.org). Consult the below instructions for distribution specifics.
-
-3. Clone the EMANE repo:
+2. Clone the EMANE repo:
 
    ```
 # git clone https://github.com/adjacentlink/emane.git
 ```
 
-4. Build and install EMANE:
+3. Build and install EMANE:
 
   ```
 # cd emane
 # ./autogen.sh && ./configure --prefix=/usr && make install
-# cd src/emanesh
-# make
-# python setup.py install
+```
+
+## <a name='RHELCentOS 6'></a>RHEL/CentOS 6
+
+1. Create a devtools-2 repo (required for C++11 support). Place the following lines in */etc/yum.repos.d/devtools-2.repo*:
+
+  ```
+[testing-devtools-2-$releasever]
+name=testing devtools-2 for CentOS $releasever
+baseurl=http://people.centos.org/tru/devtools-2/6/$basearch/RPMS
+gpgcheck=0
+```
+
+1. Install EMANE build dependencies and tools:
+ 
+  ```
+# sudo yum install devtoolset-2-gcc-c++ devtoolset-2-binutils gcc-c++  autoconf \
+automake git libtool libxml2-devel libpcap-devel pcre-devel libuuid-devel \
+python-devel python-lxml python-setuptools rpm-build make
+```
+
+3. Enable the [EPEL](https://fedoraproject.org/wiki/EPEL) package repository and install Google Protocol Buffer dependencies:
+  
+  ```
+# sudo yum install epel-release
+# sudo yum install protobuf protobuf-devel protobuf-compiler protobuf-python
+```
+
+4. Clone the EMANE repo:
+
+   ```
+# git clone https://github.com/adjacentlink/emane.git
+```
+
+5. Build RPMs:
+
+  ```
+# cd emane
+# . /opt/rh/devtoolset-2/enable
+# ./autogen.sh && ./configure && make rpm
+```
+
+6. Install RPMs:
+
+  ```
+# cd .rpmbuild
+# sudo yum install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
 ```
 
 ## <a name='RHELCentOS 7'></a>RHEL/CentOS 7
@@ -48,23 +91,14 @@ The general steps to build EMANE are the same across all distributions.
  
   ```
 # sudo yum install autoconf automake git libtool libxml2-devel libpcap-devel \
-pcre-devel libuuid-devel python-devel python-lxml python-setuptools rpm-build wget
+pcre-devel libuuid-devel python-devel python-lxml python-setuptools rpm-build \
+make gcc-c++ 
 ```
-
-2. Install ACE:
-  ```
-# ACE_VERSION=6.3.3-55.1; sudo yum install \
-http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/$(arch)/ace-$ACE_VERSION.$(arch).rpm \
-http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/$(arch)/ace-devel-$ACE_VERSION.$(arch).rpm \
-http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/$(arch)/mpc-$ACE_VERSION.$(arch).rpm
-```
-
-  Note: Due to the way [ORBZone](http://orbzone.org) publishes pre-built packages you will only be able to retrieve the latest version of ACE. Modify *ACE_VERSION* in the above command accordingly.
 
 3. Enable the [EPEL](https://fedoraproject.org/wiki/EPEL) package repository and install Google Protocol Buffer dependencies:
   
   ```
-# sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+# sudo yum install epel-release
 # sudo yum install protobuf protobuf-devel protobuf-compiler protobuf-python
 ```
 
@@ -85,30 +119,21 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/CentOS_7/
 
   ```
 # cd .rpmbuild
-# sudo yum install RPMS/x86_64/*.rpm RPMS/noarch/*.rpm
+# sudo yum install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
 ```
 
-## <a name='Fedora 23'></a>Fedora 23
+
+## <a name='Fedora 23/24'></a>Fedora 23/24
 
 1. Install EMANE build dependencies:
  
   ```
 # sudo dnf install gcc-c++ autoconf automake libtool libxml2-devel protobuf-devel \
 protobuf-python libpcap-devel pcre-devel libuuid-devel python-lxml rpm-build \
-python-setuptools
+python-setuptools git make
 ```
 
-2. Install ACE:
-  ```
-# ACE_VERSION=6.3.3-55.1; sudo dnf install \
-http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_23/$(arch)/ace-$ACE_VERSION.$(arch).rpm \
-http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_23/$(arch)/ace-devel-$ACE_VERSION.$(arch).rpm \
-http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_23/$(arch)/mpc-$ACE_VERSION.$(arch).rpm
-```
-
-  Note: Due to the way [ORBZone](http://orbzone.org) publishes pre-built packages you will only be able to retrieve the latest version of ACE. Modify *ACE_VERSION* in the above command accordingly.
-
-3. Clone the EMANE repo:
+2. Clone the EMANE repo:
 
    ```
 # git clone https://github.com/adjacentlink/emane.git
@@ -125,18 +150,18 @@ http://download.opensuse.org/repositories/devel:/libraries:/ACE:/micro/Fedora_23
 
   ```
 # cd .rpmbuild
-# sudo dnf install RPMS/x86_64/*.rpm RPMS/noarch/*.rpm
+# sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
 ```
 
 
-## <a name='Ubuntu 14.04 LTS'></a>Ubuntu 14.04 LTS
+## <a name='Ubuntu 14.04/16.04 LTS'></a>Ubuntu 14.04/16.04 LTS
 
 1. Install EMANE build dependencies:
  
   ```
 # sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-dev \
-python-protobuf libpcap-dev libpcre3-dev uuid-dev libace-dev python-stdeb debhelper \
-pkg-config python-lxml python-setuptools protobuf-compiler
+python-protobuf libpcap-dev libpcre3-dev uuid-dev debhelper pkg-config python-lxml \
+python-setuptools protobuf-compiler git dh-python
 ```
 
 3. Clone the EMANE repo:
@@ -156,5 +181,5 @@ pkg-config python-lxml python-setuptools protobuf-compiler
 
   ```
 # cd .debbuild
-# sudo dpkg -i emane*.deb
+# sudo dpkg -i *.deb
 ```
