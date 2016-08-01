@@ -39,7 +39,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 # tar zxvf emane-1.0.1-release-1.el6.x86_64.tar.gz
 # cd emane-1.0.1-release-1/rpms/el6/x86_64
 # yum install epel-release
-# yum install $(ls | egrep -v '(src|debuginfo|devel)')
+# yum install $(ls | grep -v debuginfo)
 ```
 
 ## <a name='RHEL/CentOS 7 (x86_64)'></a>RHEL/CentOS 7 (x86_64)
@@ -56,7 +56,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 # tar zxvf emane-1.0.1-release-1.el7.x86_64.tar.gz
 # cd emane-1.0.1-release-1/rpms/el7/x86_64
 # yum install epel-release
-# yum install $(ls | egrep -v '(src|debuginfo|devel)')
+# yum install $(ls | grep -v debuginfo)
 ```
 
 ## <a name='Fedora 23 (x86_64)'></a>Fedora 23 (x86_64)
@@ -72,7 +72,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
   ```
 # tar zxvf emane-1.0.1-release-1.f23.x86_64.tar.gz 
 # cd emane-1.0.1-release-1/rpms/f23/x86_64
-# dnf install $(ls | egrep -v '(src|debuginfo|devel)')
+# dnf install $(ls | grep -v debuginfo)
 ```
 
 ## <a name='Fedora 24 (x86_64)'></a>Fedora 24 (x86_64)
@@ -88,7 +88,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
   ```
 # tar zxvf emane-1.0.1-release-1.f24.x86_64.tar.gz 
 # cd emane-1.0.1-release-1/rpms/f24/x86_64
-# dnf install $(ls | egrep -v '(src|debuginfo|devel)')
+# dnf install $(ls | grep -v debuginfo)
 ```
 
 ## <a name='Ubuntu 14.04 LTS (amd64)'></a>Ubuntu 14.04 LTS (amd64)
@@ -104,7 +104,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
   ```
 # tar zxvf emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz 
 # cd emane-1.0.1-release-1/debs/ubuntu-14_04/amd64
-# dpkg -i $(ls | grep -v dev)
+# dpkg -i *.deb
 # apt-get install -f
 ```
 
@@ -121,7 +121,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
   ```
 # tar zxvf emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz 
 # cd emane-1.0.1-release-1/debs/ubuntu-16_04/amd64
-# dpkg -i $(ls | grep -v dev)
+# dpkg -i *.deb
 # apt-get install -f
 ```
 
