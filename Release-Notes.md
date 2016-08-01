@@ -1,3 +1,86 @@
+### 1.0.1
+
+##### New Features
+
+* [Pull 44](https://github.com/adjacentlink/emane/issues/44): Removed remaining ACE framework code and replaced with C++11 or native Linux equivalent.
+* [Issue 48](https://github.com/adjacentlink/emane/issues/48): Added emulator level statistics and statistic tables to track the number of sent and received OTA and Event channel messages. Modifications were made to the emanesh command line to allow targeting of emulator level statistics, tables and configuration.
+
+  The target `emulator` can be used to query emulator level items, the target `*` now means all NEMS and the emulator, and a new target `nems` means all NEMs:
+
+ Get the mac config from all nems
+  ```
+  [emanesh (host:47000)] ## get config nems mac
+  ```
+
+ Get the stats from all nem components and the emulator:
+  ```
+  [emanesh (localhost:47000)] ## get stat * all
+  ```
+
+  Added OTA Channel upstream (rx) and downstream (tx) statistics counters:
+   * numOTAChannelUpstreamPackets
+   * numOTAChannelDownstreamPackets
+
+  Added OTA Channel attached event rx and tx statistic counters. It is possible to have more than one attached event in a single OTA packet:
+  * numOTAChannelEventsRx
+  * numOTAChannelEventsTx
+
+  Added OTA Channel packet and event count statistic tables to track the number of rx and tx packets and events per emulator instance (using emulator UUID). The event count table tracks attached OTA events.
+  * OTAChannelEventCountTable
+  * OTAChannelPacketCountTable
+
+  The number of allowed rows in the `OTAChannelEventCountTable` and `OTAChannelPacketCountTable` are controlled by two new emulator (platform xml) configuration items which default to 0, meaning do not populate the tables:
+  * stats.ota.maxeventcountrows
+  * stats.ota.maxpacketcountrows
+
+  Added Event Channel event rx and tx statistic counters. It is possible to have more than one event contained in an Event Channel message, these counters correspond to the number of events:
+  * numEventChannelEventsRx
+  * numEventChannelEventsTx
+
+  Added an Event Channel event count statistic table to track the number of rx and tx events per emulator/generator instance (using emulator/generator UUID). The event count table tracks events, where it is possible to have more than one event in a single event channel message:
+  * EventChannelEventCountTable
+
+ The number of allowed rows in the `EventChannelEventCountTable` is controlled by a new emulator (platform xml) configuration item which defaults to 0, meaning do not populate the table:
+  * stats.event.maxeventcountrows
+* [Issue 49](https://github.com/adjacentlink/emane/issues/49): Modified *UpstreamPacket* and *DownstreamPacket* implementation to use reference counted shared data store for packet data.
+* [Issue 50](https://github.com/adjacentlink/emane/issues/50): Added a new *FileDescriptorServiceProvider* API that allows for adding arbitrary file descriptors for functor queue processing.
+
+  New API example:
+
+  ```C++
+  pPlatformService_->fileDescriptorService().addFileDescriptor(iFd,
+                                                               FileDescriptorServiceProvider::DescriptorType::READ,
+                                                               std::bind(&MyRadioModel::readDevice,
+                                                                         this,
+                                                                         std::placeholders::_1));
+  ```
+* [Issue 51](https://github.com/adjacentlink/emane/issues/51):  Modified the timer service to allow scheduling callables. The existing 0.9 API is still available.
+
+  New API example:
+
+  ```C++
+  downstreamQueueTimedEventId_ =
+              pPlatformService_->timerService().
+              schedule(std::bind(&MACLayer::handleDownstreamQueueEntry,
+                                 this,
+                                 currentEndOfTransmissionTime_,
+                                 u64TxSequenceNumber_),
+                       currentEndOfTransmissionTime_);
+  ```
+* [Pull 54](https://github.com/adjacentlink/emane/pull/54): Multiple fixes for timers, timer scheduling, and related types. Modified to reschedule interval timers based on their scheduled expiration time to prevent drifting. Expiration time is given as an *EMANE::TimePoint*, a type alias for *EMANE::Clock::time_point*. *EMANE::Duration* is now a type alias for *EMANE::Clock::duration* and should be used when specifying timer intervals.
+
+* [Issue 58](https://github.com/adjacentlink/emane/issues/58): Improved memory utilization under heavy load.
+* [Issue 60](https://github.com/adjacentlink/emane/issues/60): Modified TDMA model upstream processing to drop packets when the start-of-transmission slot does not match the end-of-reception slot.
+* [Issue 53](https://github.com/adjacentlink/emane/issues/53), [Issue 57](https://github.com/adjacentlink/emane/pull/57), [Pull 59](https://github.com/adjacentlink/emane/pull/59), [Pull 63](https://github.com/adjacentlink/emane/pull/63): Build and packaging improvements. Modifications include *emanesh* rpm/deb package rename to *python-emane*.
+
+##### Bugs
+* [Issue 45](https://github.com/adjacentlink/emane/issues/45): Problem with leading zero on certain radio frequency values
+* [Issue 47](https://github.com/adjacentlink/emane/issues/47): emanesh not allowing set config for parameters with period in name
+* [Issue 52](https://github.com/adjacentlink/emane/issues/52): IPv6 address manipulation buffer overflow
+* [Issue 56](https://github.com/adjacentlink/emane/issues/56): Remove unneeded google::protobuf::FatalException * try/catch and google::protobuf::RepeatedPtrField<T> usage.
+* [Issue 61](https://github.com/adjacentlink/emane/issues/61): autogen.sh overwriting INSTALL
+
+---
 ### 0.9.3
 
 ##### New Features
