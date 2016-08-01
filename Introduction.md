@@ -46,11 +46,12 @@ Application/emulation boundaries are not limited to plugins loaded internally by
 
 In order to be interesting, a running emulation requires a scenario. A scenario is a set of *events* that are sent to one or more NEMs in order to change environmental characteristics. Events are delivered opaquely to registered radio model instances so individual radio models may require their own specialized events. Whenever possible we advocate reusing EMANE standard events over creating new events that do the same thing.
 
-The EMANE distribution contains four events:
+The EMANE distribution contains five events:
  * Antenna Profile Event
  * Comm Effect Event
  * Location Event
  * Pathloss Event
+ * TDMA Schedule Event
 
 Events are created by an event generator. The [[Event Service|Man Page emaneeventservice]] EMANE application processes [[configuration XML|Configuring the Event Service]] in order to determine the types of event generator plugins to instantiate, how the plugins should be configured and what general application level settings to apply.
 
