@@ -1,6 +1,6 @@
 The EMANE shell (*emanesh*) is a Python CLI which provides access to emulator configuration, statistics, statistic tables and log control using the EMANE Remote Control Port API.
 
-```shell
+```
 $ emanesh -h
 Usage: emanesh [OPTION].. hostname [command]
 
@@ -26,14 +26,14 @@ Options:
 ###<a name='Interactive Mode'></a> Interactive Mode
 To enter interactive mode, start *emanesh* with the address of the emulator instance you wish to connect to. You will see the *emanesh* prompt which will show the address and port of the connected emulator instance.
 
-```shell
+```
 $ emanesh localhost
 [emanesh (localhost:47000)] ## 
 ```
 ===
 ###<a name='help Command'></a> help Command
 You can get a list of available commands by typing **help**:
-```shell
+```
 [emanesh (localhost:47000)] ## help
 
 Documented commands (type help <topic>):
@@ -42,7 +42,7 @@ EOF  clear  exit  get  help  info  loglevel  set  show
 ```
 
 You can get command specific help by specifying the command name:
-```shell
+```
 [emanesh (localhost:47000)] ## help show
 
         The show command is used to display manifest information provided
@@ -59,7 +59,7 @@ You can get command specific help by specifying the command name:
 ===
 ###<a name='show Command'></a> show Command
 You can use the **show** command to see the list of NEMs running in the emulator instance.
-```shell
+```
 [emanesh (localhost:47000)] ## show
 nem 1   mac(rfpipemaclayer) phy(emanephy)
 nem 2   mac(rfpipemaclayer) phy(emanephy)
@@ -67,8 +67,8 @@ nem 2   mac(rfpipemaclayer) phy(emanephy)
 ===
 ###<a name='get Command'></a> get Command
 The **get** command is used to request configuration, statistic and statistic table information from one or more components.
-```shell
-[emanesh (localhost:47000)] ## help get
+```
+[emanesh (node-1:47000)] ## help get
 
         The get command is used to get configuration, statistic and
         statistic table values.
@@ -82,27 +82,28 @@ The **get** command is used to request configuration, statistic and statistic ta
 
         usage: get <type> <targets> <layer> [<target-specific>]
                <type>            ::=  'config' | 'stat' | 'table'
-               <targets>         ::=  <nem> | <nem> <nem> | '*'
+               <targets>         ::=  <nem> | <nem> <target> | 'emulator' |
+                                      'nems'| '*'
                <layer>           ::=  'all' | 'mac' | 'phy' | <shim>
                <nem>             ::=  [1-9] | [1-9][0-9]+
                <shim>            ::=  'shim'[0-9]+
                <target-specific> ::= <names> | ''
-               <names>           ::= <name> | <name> <names> 
+               <names>           ::= <name> | <name> <names>
                <name>            ::= [A-Za-z0-9]+
 
         example:
-        
-          Get all configuration info from all NEM layers
+
+          Get all configuration info from all NEM layers and the emulator
           ## get config * all
-          
+
           Get all statistic tables from all NEM mac layers
-          ## get table * mac
+          ## get table nems mac
 
           Get two statistic items from the mac layers of NEM 1 and 2
           ## get stat 1 2 mac processedEvents processedDownstreamControl
 ```
 All the get *types* work the same way. To get the configuration from NEM 1's physical layer:
-```shell
+```
 [emanesh (localhost:47000)] ## get config 1 phy
 nem 1   phy  bandwidth = 1000000
 nem 1   phy  fixedantennagain = 0.0
@@ -123,14 +124,14 @@ nem 1   phy  txpower = 0.0
 ```
 
 To get the configuration from all NEM physical layers you can list each NEM Id:
-```shell
+```
 [emanesh (localhost:47000)] ## get config 1 2 phy
 ```
 
-or use the \*:
+or use *nems*:
 
-```shell
-[emanesh (localhost:47000)] ## get config * phy
+```
+[emanesh (localhost:47000)] ## get config nems phy
 nem 1   phy  bandwidth = 1000000
 nem 1   phy  fixedantennagain = 0.0
 nem 1   phy  fixedantennagainenable = True
@@ -166,7 +167,7 @@ nem 2   phy  txpower = 0.0
 ```
 To get statistics from all of NEM 1's components use the *all* keyword:
 ```
-emanesh (localhost:47000)] ## get stat 1 all
+[emanesh (localhost:47000)] ## get stat 1 all
 nem 1   mac  avgDownstreamPacketSizeBroadcastGenerated0 = 0.0
 nem 1   mac  avgDownstreamPacketSizeBroadcastRx0 = 0.0
 nem 1   mac  avgDownstreamPacketSizeBroadcastTx0 = 0.0
@@ -191,8 +192,8 @@ nem 1   phy  avgDownstreamProcessingDelay0 = 0.0
 ... lots more
 ```
 To get a specific item such as one or more statistic tables, list each table at the end of the get command:
-```shell
-emanesh (localhost:47000)] ## get table 1 phy EventReceptionTable PathlossEventInfoTable
+```
+[emanesh (localhost:47000)] ## get table 1 phy EventReceptionTable PathlossEventInfoTable
 nem 1   phy EventReceptionTable
 | Event | Total Rx |
 | 101   | 1        |
@@ -207,63 +208,64 @@ nem 1   phy PathlossEventInfoTable
 ###<a name='set Command'></a> set Command
 The **set** command is used to set one or more configuration item values for one or more components provided the specified configuration items permit *running-state* modification.
 
-```shell
-[emanesh (localhost:47000)] ## help set
+```
+[emanesh (node-1:47000)] ## help set
 
         The set command is used to set configuration elements that have
         been designated as modifiable.
-        
+
         One or more configuration parameter value expressions can be
         specified.
-        
+
         usage: set config <targets> <layer> <expressions>
-               <targets>     ::=  <nem> | <nem> <nem> | '*'
+               <targets>     ::=  <nem> | <nem> <target> | 'nems' |
+                                  '*'
                <layer>       ::=  'all' | 'mac' | 'phy' | <shim>
                <nem>         ::=  [1-9] | [1-9][0-9]+
                <shim>        ::=  'shim'[0-9]+
                <nem>         ::=  [1-9] | [1-9][0-9]+
                <expressions> ::=  <expression> | <expression> <expressions>
                <expression>  ::= <name>'='<values>
-               <name>        ::= [A-Za-z0-9]+
+               <name>        ::= [.A-Za-z0-9]+
                <values>      ::= <value> | <value>','<values>
                <value>       ::= value-string
 
         example:
           Set the txpower parameter for all NEM phy layers
-          ## set config * phy txpower=20
+          ## set config nems phy txpower=20
 
-          Set the cwmin0 and cwmax0 parameters for NEM 1, 2 and 3 mac layers 
+          Set the cwmin0 and cwmax0 parameters for NEM 1, 2 and 3 mac layers
           ## set config 1 2 3 mac cwmin0=100 cwmax0=200
 ```
 To set the *txpower* of all physical layer instances to 30dBm with before and after configuration item gets for illustrative purposes:
-```shell
-[emanesh (localhost:47000)] ## get config * phy txpower
+```
+[emanesh (localhost:47000)] ## get config nems phy txpower
 nem 1   phy  txpower = 0.0
 nem 2   phy  txpower = 0.0
-[emanesh (localhost:47000)] ## set config * phy txpower=30
+[emanesh (localhost:47000)] ## set config nems phy txpower=30
 nem 1   phy  configuration udpated
 nem 2   phy  configuration udpated
-[emanesh (localhost:47000)] ## get config * phy txpower
+[emanesh (localhost:47000)] ## get config nems phy txpower
 nem 1   phy  txpower = 30.0
 nem 2   phy  txpower = 30.0
 ```
 Don't worry if you make a mistake. Depending on the type of error, either *emanesh* or the Remote Control Port will catch it.
-```shell
-[emanesh (localhost:47000)] ## get config * mac txpower
+```
+[emanesh (localhost:47000)] ## get config nems mac txpower
 nem 1   mac  Unknown configuration parameter: txpower
 nem 2   mac  Unknown configuration parameter: txpower
 nem 3   mac  Unknown configuration parameter: txpower
 nem 4   mac  Unknown configuration parameter: txpower
 ```
-```shell
-emanesh (localhost:47000)] ## show
+```
+[emanesh (localhost:47000)] ## show
 nem 1   mac(ieee80211abgmaclayer) phy(emanephy)
 nem 2   mac(ieee80211abgmaclayer) phy(emanephy)
 [emanesh (localhost:47000)] ## set config * mac cwmin0=1025
 nem 1   mac  Validator failure: cwmin0 must be less than cwmax0
 nem 2   mac  Validator failure: cwmin0 must be less than cwmax0
 ```
-```shell
+```
 [emanesh (localhost:47000)] ## set config 1 2 phy systemnoisefigure=4.1
 nem 1   phy  Parameter not running state modifiable systemnoisefigure
 nem 2   phy  Parameter not running state modifiable systemnoisefigure
@@ -272,39 +274,41 @@ nem 2   phy  Parameter not running state modifiable systemnoisefigure
 ###<a name='clear Command'></a> clear Command
 The **clear** command is used to clear statistics and statistic tables that allow external clearing.
 
-```shell
-[emanesh (localhost:47000)] ## help clear
+```
+[emanesh (node-1:47000)] ## help clear
 
         The clear command is used to clear statistic elements that have
         been designated as clearable.
 
-        Optional target-specfic statistic element names can be specified.
+        Optional target-specific statistic element names can be specified.
         When no names are specified all clearable statistic elements will
         be cleared.
 
         usage: clear stat <targets> <layer> [<target-specific>]
                <type>            ::=  'stat' | 'table'
-               <targets>         ::=  <nem> | <nem> <target> | '*'
+               <targets>         ::=  <nem> | <nem> <target> | 'emulator' |
+                                      'nems'| '*'
                <layer>           ::=  'all' | 'mac' | 'phy' | <shim>
                <nem>             ::=  [1-9] | [1-9][0-9]+
                <shim>            ::=  'shim'[0-9]+
                <target-specific> ::= <names> | ''
-               <names>           ::= <name> | <name> <names> 
+               <names>           ::= <name> | <name> <names>
                <name>            ::= [A-Za-z0-9]+
 
         example:
-          Clear all statistics from all NEM layers
+          Clear all statistics from all NEM layers and the emulator
           ## clear stat * all
 
           Clear all statistics from all NEM mac layers
-          ## clear stat * mac
+          ## clear stat nems mac
 
           Clear two statistic items from the phy layers of NEM 1 and 2
           ## clear stat 1 2 phy processedEvents processedDownstreamControl
 ```
+
 The **clear** command is similar in usage to the **get** command. You can only clear statistics and statistic tables.
 
-```shell
+```
 [emanesh (localhost:47000)] ## get stat 1 2 phy processedEvents
 nem 1   phy  processedEvents = 1
 nem 2   phy  processedEvents = 1
@@ -319,7 +323,7 @@ nem 2   phy  processedEvents = 0
 ###<a name='loglevel Command'></a> loglevel Command
 The **loglevel** command is used to dynamically change the emulator's log level. If you are running a daemonized instance of the emulator and not logging to file, loglevel changes will have no affect.
 
-```shell
+```
 emanesh (localhost:47000)] ## help loglevel
 
         The loglevel command is used to set the emulator loglevel.
@@ -339,7 +343,7 @@ emanesh (localhost:47000)] ## help loglevel
 ###<a name='info Command'></a> info Command
 The **info** command is used to display descriptive information about component configuration items, statistics and statistic tables. The information displayed comes from *plugin manifests* which are XML files generated from plugin DLLs and loaded on *emanesh* startup.
 
-```shell
+```
 [emanesh (localhost:47000)] ## help info
 
         The info command is used to display information loaded from plugin
@@ -370,7 +374,7 @@ The **info** command is used to display descriptive information about component 
           ## info manifest
           ## info config rfpipemaclayer
           ## info config rfpipemaclayer neighbormetricdeletetime
-          ## info stat universalphylayer processedEvents
+          ## info stat emanephy processedEvents
 ```
 Use **info manifest** to list the currently loaded plugin manifests:
 ```
@@ -387,13 +391,14 @@ Use **info manifest** to list the currently loaded plugin manifests:
      ieee80211abgmaclayer
      phyapitestshim
      rfpipemaclayer
+     tdmaeventschedulerradiomodel
      timinganalysisshim
      transraw
      transvirtual
 ```
 You can get a listing of available configuration, statistics or static tables for a given plugin:
 ```
-emanesh (localhost:47000)] ## info config rfpipemaclayer
+[emanesh (localhost:47000)] ## info config rfpipemaclayer
 
    Available configuration parameters for rfpipemaclayer
 
@@ -410,7 +415,7 @@ emanesh (localhost:47000)] ## info config rfpipemaclayer
 ```
 
 You can get specific configuration, statistics or static tables descriptions as well:
-```shell
+```
 [emanesh (localhost:47000)] ## info config emanephy noisemode
 
     Configuration parameter information for emanephy noisemode
@@ -432,7 +437,7 @@ You can get specific configuration, statistics or static tables descriptions as 
 You can run *emanesh* commands from the command line in a manner similar to *ssh*:
 
 ```shell
-$ emanesh localhost get stat '*' all processedEvents processedTimedEvents processedDownstreamPackets processedUpstreamPackets
+$ emanesh localhost get stat nems all processedEvents processedTimedEvents processedDownstreamPackets processedUpstreamPackets
 nem 1   mac  processedDownstreamPackets = 0
 nem 1   mac  processedEvents = 0
 nem 1   mac  processedTimedEvents = 58916
