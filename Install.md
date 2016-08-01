@@ -4,9 +4,12 @@ See the [[Build]] page for information on building EMANE from source.
 
 ## <a name='Contents'></a>Contents
 * [Bundles](#Bundles)
+* [RHEL/CentOS 6 (x86_64)](#RHEL/CentOS 6 (x86_64))
 * [RHEL/CentOS 7 (x86_64)](#RHEL/CentOS 7 (x86_64))
 * [Fedora 23 (x86_64)](#Fedora 23 (x86_64))
+* [Fedora 24 (x86_64)](#Fedora 24 (x86_64))
 * [Ubuntu 14.04 LTS (amd64)](#Ubuntu 14.04 LTS (amd64))
+* [Ubuntu 16.04 LTS (amd64)](#Ubuntu 16.04 LTS (amd64))
 * [Package Signature](#Package Signature)
 
 ## <a name='Bundles'></a>Bundles
@@ -15,64 +18,113 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 | Distro        | Arch | Bundle                                        | sha1sum |
 |---------------|------|-----------------------------------------------|---------|
-|RHEL/CentOS 7|x86_64|[emane-0.9.3-release-1.el7.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.el7.x86_64.tar.gz)|a24c543a4557a9d74c7dc22e1964d55da83fc993|
-|Fedora 23      |x86_64|[emane-0.9.3-release-1.f23.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.f23.x86_64.tar.gz)  |174415da6ce11a4f6f9ec7ed03cab66037a37327|
-|Ubuntu 14.04   |amd64 |[emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz](https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz) |161da215968050c66d2b33c84f5a4b98d385d94b|
+|RHEL/CentOS 6|x86_64|[emane-1.0.1-release-1.el6.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el6.x86_64.tar.gz)|b9a83935069c8d82987edb61abf9868da32f8b4a|
+|RHEL/CentOS 7|x86_64|[emane-1.0.1-release-1.el7.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el7.x86_64.tar.gz)|e07bcf1fd70c1d3eb7cc466368c135d3d7ca48a2|
+|Fedora 23      |x86_64|[emane-1.0.1-release-1.f23.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f23.x86_64.tar.gz)|b1e59105be491dc919af04e9e0756ac64bd02b98|
+|Fedora 24      |x86_64|[emane-1.0.1-release-1.f24.x86_64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f24.x86_64.tar.gz)|67e7f7175ac21e78d2e79d908a3803856f4892b9|
+|Ubuntu 14.04   |amd64 |[emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz)|8cf5586f117d3d225d928f694688c34de1103877|
+|Ubuntu 16.04   |amd64 |[emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz)|26189db45377fb52100d02658388c084c8a2b0e7|
+
+## <a name='RHEL/CentOS 6 (x86_64)'></a>RHEL/CentOS 6 (x86_64)
+
+1. Get the latest EMANE bundle:
+
+ ```
+# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el6.x86_64.tar.gz
+```
+
+2. Install EMANE from a pre-built bundle:
+
+  ```
+# tar zxvf emane-1.0.1-release-1.el6.x86_64.tar.gz
+# cd emane-1.0.1-release-1/rpms/el6/x86_64
+# yum install epel-release
+# yum install $(ls | egrep -v '(src|debuginfo|devel)')
+```
 
 ## <a name='RHEL/CentOS 7 (x86_64)'></a>RHEL/CentOS 7 (x86_64)
 
-1. Get the last EMANE bundle:
+1. Get the latest EMANE bundle:
 
  ```
-# wget https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.el7.x86_64.tar.gz
+# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el7.x86_64.tar.gz
 ```
 
 2. Install EMANE from a pre-built bundle:
 
   ```
-# tar zxvf emane-0.9.3-release-1.el6_5.x86_64.tar.gz
-# cd emane-0.9.3-release-1/rpms/EL7/x86_64
-# yum install python-lxml *.rpm
+# tar zxvf emane-1.0.1-release-1.el7.x86_64.tar.gz
+# cd emane-1.0.1-release-1/rpms/el7/x86_64
+# yum install epel-release
+# yum install $(ls | egrep -v '(src|debuginfo|devel)')
 ```
-
 
 ## <a name='Fedora 23 (x86_64)'></a>Fedora 23 (x86_64)
 
-1. Get the last EMANE bundle:
+1. Get the latest EMANE bundle:
 
  ```
-# wget https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.f23.x86_64.tar.gz
+# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f23.x86_64.tar.gz
 ```
 
 2. Install EMANE from a pre-built bundle:
 
   ```
-# tar zxvf emane-0.9.3-release-1.f23.x86_64.tar.gz 
-# cd emane-0.9.3-release-1/rpms/F23/x86_64
-# dnf install python-lxml *.rpm
+# tar zxvf emane-1.0.1-release-1.f23.x86_64.tar.gz 
+# cd emane-1.0.1-release-1/rpms/f23/x86_64
+# dnf install $(ls | egrep -v '(src|debuginfo|devel)')
+```
+
+## <a name='Fedora 24 (x86_64)'></a>Fedora 24 (x86_64)
+
+1. Get the latest EMANE bundle:
+
+ ```
+# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f24.x86_64.tar.gz
+```
+
+2. Install EMANE from a pre-built bundle:
+
+  ```
+# tar zxvf emane-1.0.1-release-1.f24.x86_64.tar.gz 
+# cd emane-1.0.1-release-1/rpms/f24/x86_64
+# dnf install $(ls | egrep -v '(src|debuginfo|devel)')
 ```
 
 ## <a name='Ubuntu 14.04 LTS (amd64)'></a>Ubuntu 14.04 LTS (amd64)
 
-1. Install the required EMANE dependencies:
-  ```
-# sudo apt-get install libxml2 libprotobuf8 python-protobuf libpcap0.8 libpcre3 \
-libuuid1 libace-6.0.3 python-lxml python-setuptools
-```
-
-2. Get the last EMANE bundle:
+1. Get the last EMANE bundle:
 
  ```
-# wget https://adjacentlink.com/downloads/emane/emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz
+# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz
 ```
 
-3. Install EMANE from a pre-built bundle:
+2. Install EMANE from a pre-built bundle:
 
   ```
-# tar zxvf emane-0.9.3-release-1.ubuntu-14_04.amd64.tar.gz 
-# cd emane-0.9.3-release-1/debs/ubuntu-14_04/amd64
-# dpkg -i emane*.deb
+# tar zxvf emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz 
+# cd emane-1.0.1-release-1/debs/ubuntu-14_04/amd64
+# dpkg -i $(ls | grep -v dev)
+# apt-get install -f
 ```
+
+## <a name='Ubuntu 16.04 LTS (amd64)'></a>Ubuntu 16.04 LTS (amd64)
+
+1. Get the last EMANE bundle:
+
+ ```
+# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz
+```
+
+2. Install EMANE from a pre-built bundle:
+
+  ```
+# tar zxvf emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz 
+# cd emane-1.0.1-release-1/debs/ubuntu-16_04/amd64
+# dpkg -i $(ls | grep -v dev)
+# apt-get install -f
+```
+
 
 ## <a name='Package Signature'>Package Signature
 
