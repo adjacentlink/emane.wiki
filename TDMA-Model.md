@@ -103,6 +103,7 @@ A TDMA Schedule is defined using XML. The XML [schema](https://github.com/adjace
   * scheduler.scheduleRejectFrameIndexRange
   * scheduler.scheduleRejectSlotIndexRange
   * scheduler.scheduleRejectUpdateBeforeFull
+  * scheduler.scheduleRejectOther
  8. Only NEMs referenced within a schedule XML file receive events when using `emaneevent-tdmaschedule`. As such, all NEMs within the scenario utilizing the TDMA model must be referenced within a full schedule.
  9. Reception of a full or update schedule containing one or more errors will cause a TDMA model instance to flush all schedule information, resetting to its initial state of having no schedule.
 
@@ -591,6 +592,7 @@ Name|Type|Clearable|Description
 |scheduler.scheduleAcceptFull|uint64|yes|Number of full schedules accepted.|
 |scheduler.scheduleAcceptUpdate|uint64|yes|Number of update schedules accepted.|
 |scheduler.scheduleRejectFrameIndexRange|uint64|yes|Number of schedules rejected due to out of range frame index.|
+|scheduler.scheduleRejectOther|uint64|yes|Number of schedules rejected due to other reasons.|
 |scheduler.scheduleRejectSlotIndexRange|uint64|yes|Number of schedules rejected due to out of range slot index.|
 |scheduler.scheduleRejectUpdateBeforeFull|uint64|yes|Number of schedules rejected due to an update before full schedule.|
 
