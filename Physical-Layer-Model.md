@@ -351,6 +351,7 @@ Name|Type|Clearable|Description
 |numDownstreamPacketsUnicastGenerated0|uint64|yes|Number of layer generated downstream unicast packets|
 |numDownstreamPacketsUnicastRx0|uint64|yes|Number of downstream unicast packets received|
 |numDownstreamPacketsUnicastTx0|uint64|yes|Number of downstream unicast packets transmitted|
+|numTimeSyncThresholdRewrite|uint64|yes|Number of times Common PHY Header timestamp is overwritten with receive time due to timesyncthreshold setting.|
 |numUpstreamBytesBroadcastRx0|uint64|yes|Number of upstream broadcast bytes received|
 |numUpstreamBytesBroadcastTx0|uint64|yes|Number of updtream broadcast bytes transmitted|
 |numUpstreamBytesUnicastRx0|uint64|yes|Number upstream unicast bytes received|
