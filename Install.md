@@ -93,7 +93,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 ## <a name='Ubuntu 14.04 LTS (amd64)'></a>Ubuntu 14.04 LTS (amd64)
 
-1. Get the last EMANE bundle:
+1. Get the latest EMANE bundle:
 
  ```
 # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz
@@ -110,7 +110,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 ## <a name='Ubuntu 16.04 LTS (amd64)'></a>Ubuntu 16.04 LTS (amd64)
 
-1. Get the last EMANE bundle:
+1. Get the latest EMANE bundle:
 
  ```
 # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz
