@@ -104,7 +104,7 @@ from 0 to 255.
 
   ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<!DOCTYPE commeffect system "file:///usr/share/emane/commefect/dtd/commeffectfilters.dtd">
+<!DOCTYPE commeffect SYSTEM "file:///usr/share/emane/dtd/commeffectfilters.dtd">
 <commeffect>
 <filter>
   <description>OSPF Packets</description>
@@ -155,7 +155,7 @@ from 0 to 255.
     <duplicate>30</duplicate>
     <latency sec='0' usec='600000'/>
     <jitter sec='0' usec='100000'/>
-    <broadcastcastbitrate>8096</broadcastcastbitrate>
+    <broadcastbitrate>8096</broadcastbitrate>
     <unicastbitrate>8096</unicastbitrate>
   </effect>
 </filter>
