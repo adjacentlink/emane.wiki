@@ -4,12 +4,12 @@ See the [[Build]] page for information on building EMANE from source.
 
 ## Contents
 * [Bundles](#bundles)
-* [RHEL/CentOS 6 (x86_64)](#rhelcentos-6-(x86_64))
-* [RHEL/CentOS 7 (x86_64)](#rhelcentos-7-(x86_64))
-* [Fedora 23 (x86_64)](#fedora-23-(x86_64))
-* [Fedora 24 (x86_64)](#fedora-24-(x86_64))
-* [Ubuntu 14.04 LTS (amd64)](#ubuntu-14.04-lts-(amd64))
-* [Ubuntu 16.04 LTS (amd64)](#ubuntu-16.04-lts-(amd64))
+* [RHEL/CentOS 6 (x86_64)](#rhelcentos-6-x86_64)
+* [RHEL/CentOS 7 (x86_64)](#rhelcentos-7-x86_64)
+* [Fedora 23 (x86_64)](#fedora-23-x86_64)
+* [Fedora 24 (x86_64)](#fedora-24-x86_64)
+* [Ubuntu 14.04 LTS (amd64)](#ubuntu-1404-lts-amd64)
+* [Ubuntu 16.04 LTS (amd64)](#ubuntu-1604-lts-amd64)
 * [Package Signature](#package-signature)
 
 ## Bundles
