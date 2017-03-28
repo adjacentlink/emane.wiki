@@ -1,11 +1,11 @@
 EMANE *(Extendable Mobile Ad-hoc Network Emulator)* is an open source distributed emulation framework which provides wireless network experimenters with a highly flexible modular environment for use during the design, development and testing of simple and complex network architectures. EMANE uses a physical layer model to account for signal propagation, antenna profile effects and interference sources in order to provide a realistic environment for wireless experimentation. Individual radio model plugins are used to emulate the lowest layers of a waveform and can be combined with existing Software Defined Radio (SDR) implementations to enable shared code emulation.
 
 The EMANE emulator consists of three major subsystems:
- * [Emulation Processing](#Emulation Processing)
- * [Application/Emulation Transport Boundary Processing](#Application/Emulation Transport Boundary Processing)
- * [Event Processing] (#Event Processing)
+ * [Emulation Processing](#emulation-processing)
+ * [Application/Emulation Transport Boundary Processing](#applicationemulation-transport-boundary-processing)
+ * [Event Processing](#event-processing)
 
-###<a name='Emulation Processing'></a>Emulation Processing
+### Emulation Processing
 EMANE emulation processing consists of *physical layer model* instances paired with instances of one or more *radio (waveform) models*. The [[emulator|Man Page emane]] processes [[configuration XML|Configuring the Emulator]] in order to determine the type of radio model plugins to instantiate, how the models and [[physical layer|Physical Layer Model]] instances should be configured and what general application level settings to apply.
 
 The EMANE distribution contains three radio models: 
@@ -24,7 +24,7 @@ The term *application space process* should not be confused with the notion of k
 
 We use the term *downstream* for all messages headed towards the OTA multicast channel and the term *upstream* for all messages headed towards delivery to application space processes. This does not mean that the OTA multicast channel or an application space process must be the final message destination. When a radio model sends a control message to it's corresponding physical layer instance we call that a *downstream control message* and when a physical layer instance sends a packet message to a radio model we call that an *upstream packet message*. Once you start analyzing radio model performance statistics, you'll appreciate understanding the distinction.  
  
-###<a name='Application/Emulation Transport Boundary Processing'></a>Application/Emulation Transport Boundary Processing
+### Application/Emulation Transport Boundary Processing
 
 The application/emulation transport boundary is the emulation component responsible for delivering messages between an emulator instance and one or more application space processes. We call this component a *transport*. Transports provide the entry and exit point for emulator and application space messages.
 
@@ -42,7 +42,7 @@ The [[Virtual Transport]] for example, uses the [TUN/TAP](https://www.kernel.org
 
 Application/emulation boundaries are not limited to plugins loaded internally by the emulator or externally by the Transport Daemon. When connecting *Software Defined Radio* (SDR) waveforms to EMANE, custom transports should be developed and embedded within the SDR at the *Modem Hardware Abstraction Layer* (MHAL). EMANE provides application level APIs to make developing a custom transport very easy.
 
-###<a name='Event Processing'></a>Event Processing 
+### Event Processing
 
 In order to be interesting, a running emulation requires a scenario. A scenario is a set of *events* that are sent to one or more NEMs in order to change environmental characteristics. Events are delivered opaquely to registered radio model instances so individual radio models may require their own specialized events. Whenever possible we advocate reusing EMANE standard events over creating new events that do the same thing.
 
