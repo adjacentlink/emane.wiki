@@ -1,8 +1,8 @@
 ### Contents
- - [What log level should you use when running emane?](#what-log-level-should-you-use-when-running emane)
+ - [What log level should you use when running emane?](#what-log-level-should-you-use-when-running-emane)
  - [Does EMANE require virtualization?](#does-emane-require-virtualization)
  - [What operating systems does EMANE run on?](#what-operating-systems-does-emane-run-on)
- - [Why would an event be attached to an OTA transmission?](#why-would-an-event-be-attached-to-an ota-transmission)
+ - [Why would an event be attached to an OTA transmission?](#why-would-an-event-be-attached-to-an-ota-transmission)
 
 ### What log level should you use when running emane?
 Log output can have a significant impact on the fidelity of your emulation. It is recommended that you run all of the emane family of applications using log level 3. This will result in the output of all log messages *INFO* level and lower which will show you the current running configuration as well as any detected errors.
