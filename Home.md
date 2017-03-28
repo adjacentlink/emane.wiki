@@ -5,7 +5,8 @@ EMANE (Extendable Mobile Ad-hoc Network Emulator) is an open source distributed 
 Latest stable version: 1.0.1  
 [[Release Notes]]
 
-===
+---
+
 *New to EMANE?* Start with an [[introduction|Introduction]] and then check out the [EMANE Tutorial](https://github.com/adjacentlink/emane-tutorial/wiki).
 
 ### Contents
