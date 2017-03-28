@@ -1,12 +1,12 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 
 ### Propagation Model
 
@@ -101,7 +101,7 @@ Upon the reception of an OTA packet with multiple transmitters, the physical lay
 Regardless of [*noisemode*](#noisemode), the radio model will only receive the packet when the *summed rxPower* > *rxSensitivity*. The radio model will receive no indication that this packet was a collaborative transmission.
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [bandwidth](\#bandwidth)
 * [fixedantennagain](\#fixedantennagain)
@@ -120,7 +120,7 @@ The following configuration parameters are available to tailor layer functionali
 * [timesyncthreshold](\#timesyncthreshold)
 * [txpower](\#txpower)
 
-###<a name='bandwidth'></a>**bandwidth**
+### **bandwidth**
 Defines receiver bandwidth in Hz and also serves as the default bandwidth for OTA transmissions when not provided by the MAC.
 
 *Type:* uint64   
@@ -129,7 +129,7 @@ Defines receiver bandwidth in Hz and also serves as the default bandwidth for OT
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 1000000   
 
-###<a name='fixedantennagain'></a>**fixedantennagain**
+### **fixedantennagain**
 Defines the antenna gain in dBi and is valid only when fixedantennagainenable is enabled.
 
 *Type:* double   
@@ -138,7 +138,7 @@ Defines the antenna gain in dBi and is valid only when fixedantennagainenable is
 *Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
 *Default Value(s):* 0.000000   
 
-###<a name='fixedantennagainenable'></a>**fixedantennagainenable**
+### **fixedantennagainenable**
 Defines whether fixed antenna gain is used or whether antenna profiles are in use.
 
 *Type:* bool   
@@ -147,7 +147,7 @@ Defines whether fixed antenna gain is used or whether antenna profiles are in us
 *Value Range:* [no,yes]   
 *Default Value(s):* yes   
 
-###<a name='frequency'></a>**frequency**
+### **frequency**
 Defines the default transmit center frequency in Hz when not provided by the MAC. This value is included in the Common PHY Header of all transmitted OTA packets.
 
 *Type:* uint64   
@@ -156,7 +156,7 @@ Defines the default transmit center frequency in Hz when not provided by the MAC
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 2347000000   
 
-###<a name='frequencyofinterest'></a>**frequencyofinterest**
+### **frequencyofinterest**
 Defines a set of center frequencies in Hz that are monitored for reception as either in-band or out-of-band.
 
 *Type:* uint64   
@@ -165,7 +165,7 @@ Defines a set of center frequencies in Hz that are monitored for reception as ei
 *Value Range:* [0,18446744073709551615]   
 *Default Value(s):* 2347000000   
 
-###<a name='noisebinsize'></a>**noisebinsize**
+### **noisebinsize**
 Defines the noise bin size in microseconds and translates into timing accuracy associated with aligning the start and end of reception times of multiple packets for modeling of interference effects.
 
 *Type:* uint64   
@@ -174,7 +174,7 @@ Defines the noise bin size in microseconds and translates into timing accuracy a
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 20   
 
-###<a name='noisemaxclampenable'></a>**noisemaxclampenable**
+### **noisemaxclampenable**
 Defines whether segment offset, segment duration and message propagation associated with a received packet will be clamped to their respective maximums defined by noisemaxsegmentoffset, noisemaxsegmentduration and noisemaxmessagepropagation. When disabled, any packet with an above max value will be dropped.
 
 *Type:* bool   
@@ -183,7 +183,7 @@ Defines whether segment offset, segment duration and message propagation associa
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='noisemaxmessagepropagation'></a>**noisemaxmessagepropagation**
+### **noisemaxmessagepropagation**
 Noise maximum message propagation in microseconds.
 
 *Type:* uint64   
@@ -192,7 +192,7 @@ Noise maximum message propagation in microseconds.
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 200000   
 
-###<a name='noisemaxsegmentduration'></a>**noisemaxsegmentduration**
+### **noisemaxsegmentduration**
 Noise maximum segment duration in microseconds.
 
 *Type:* uint64   
@@ -201,7 +201,7 @@ Noise maximum segment duration in microseconds.
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 1000000   
 
-###<a name='noisemaxsegmentoffset'></a>**noisemaxsegmentoffset**
+### **noisemaxsegmentoffset**
 Noise maximum segment offset in microseconds.
 
 *Type:* uint64   
@@ -210,7 +210,7 @@ Noise maximum segment offset in microseconds.
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 300000   
 
-###<a name='noisemode'></a>**noisemode**
+### **noisemode**
 Defines the noise processing mode of operation: none, all or outofband.
 
 *Type:* string   
@@ -219,7 +219,7 @@ Defines the noise processing mode of operation: none, all or outofband.
 *Default Value(s):* all   
 *Regex:* ^(none|all|outofband)$   
 
-###<a name='propagationmodel'></a>**propagationmodel**
+### **propagationmodel**
 Defines the pathloss mode of operation: precomputed, 2ray or freespace.
 
 *Type:* string   
@@ -228,7 +228,7 @@ Defines the pathloss mode of operation: precomputed, 2ray or freespace.
 *Default Value(s):* precomputed   
 *Regex:* ^(precomputed|2ray|freespace)$   
 
-###<a name='subid'></a>**subid**
+### **subid**
 Defines the emulator PHY subid used by multiple NEM definitions. Once instantiated, these NEMs may be using the same frequency. In order to differentiate between emulator PHY instances for different waveforms, the subid is used as part of the unique waveform identifying tuple: PHY Layer Registration Id, emulator PHY subid and packet center frequency.
 
 *Type:* uint16   
@@ -237,7 +237,7 @@ Defines the emulator PHY subid used by multiple NEM definitions. Once instantiat
 *Occurrence Range:* [1,1]   
 *Value Range:* [1,65535]   
 
-###<a name='systemnoisefigure'></a>**systemnoisefigure**
+### **systemnoisefigure**
 Defines the system noise figure in dB and is used to determine the receiver sensitivity.
 
 *Type:* double   
@@ -246,7 +246,7 @@ Defines the system noise figure in dB and is used to determine the receiver sens
 *Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
 *Default Value(s):* 4.000000   
 
-###<a name='timesyncthreshold'></a>**timesyncthreshold**
+### **timesyncthreshold**
 Defines the time sync detection threshold in microseconds. If a received OTA message is more than this threshold, the message reception time will be used as the source transmission time instead of the time contained in the Common PHY Header. This allows the emulator to be used across distributed nodes without time sync.
 
 *Type:* uint64   
@@ -255,7 +255,7 @@ Defines the time sync detection threshold in microseconds. If a received OTA mes
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 10000   
 
-###<a name='txpower'></a>**txpower**
+### **txpower**
 Defines the transmit power in dBm.
 
 *Type:* double   
@@ -266,7 +266,7 @@ Defines the transmit power in dBm.
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 Emulator physical layer configuration can be embedded directly in your NEM definition. There is no need to specify a *definition* attribute in this case.
 ```xml
@@ -326,7 +326,7 @@ For example if you want another NEM defintion with a different *systemnoisefigur
 ```
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -371,7 +371,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

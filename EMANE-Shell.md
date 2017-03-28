@@ -10,20 +10,20 @@ Options:
 ``` 
 ===
 ### Contents
-* [Interactive Mode](#Interactive Mode)
-* [help Command](#help Command)
-* [show Command](#show Command)
-* [get Command](#get Command)
-* [set Command](#set Command)
-* [clear Command](#clear Command)
-* [loglevel Command](#loglevel Command)
-* [info Command](#info Command)
-* [Shell Commands from the Command Line](#Shell Commands from the Command Line)
-* [Manifest XML Search Path](#Manifest XML Search Path)
-* [emanesh Python Module](#emanesh Python Module)
+* [Interactive Mode](#interactive-mode)
+* [help Command](#help-command)
+* [show Command](#show-command)
+* [get Command](#get-command)
+* [set Command](#set-command)
+* [clear Command](#clear-command)
+* [loglevel Command](#loglevel-command)
+* [info Command](#info-command)
+* [Shell Commands from the Command Line](#shell-commands-from-the-command-line)
+* [Manifest XML Search Path](#manifest-xml-search-path)
+* [emanesh Python Module](#emanesh-python-module)
 
 ===
-###<a name='Interactive Mode'></a> Interactive Mode
+### Interactive Mode
 To enter interactive mode, start *emanesh* with the address of the emulator instance you wish to connect to. You will see the *emanesh* prompt which will show the address and port of the connected emulator instance.
 
 ```
@@ -31,7 +31,7 @@ $ emanesh localhost
 [emanesh (localhost:47000)] ## 
 ```
 ===
-###<a name='help Command'></a> help Command
+### help Command
 You can get a list of available commands by typing **help**:
 ```
 [emanesh (localhost:47000)] ## help
@@ -57,7 +57,7 @@ You can get command specific help by specifying the command name:
           ## show
 ```
 ===
-###<a name='show Command'></a> show Command
+### show Command
 You can use the **show** command to see the list of NEMs running in the emulator instance.
 ```
 [emanesh (localhost:47000)] ## show
@@ -65,7 +65,7 @@ nem 1   mac(rfpipemaclayer) phy(emanephy)
 nem 2   mac(rfpipemaclayer) phy(emanephy)
 ```
 ===
-###<a name='get Command'></a> get Command
+### get Command
 The **get** command is used to request configuration, statistic and statistic table information from one or more components.
 ```
 [emanesh (node-1:47000)] ## help get
@@ -205,7 +205,7 @@ nem 1   phy PathlossEventInfoTable
 | 4   | 90.0             | 90.0             |
 ```
 ===
-###<a name='set Command'></a> set Command
+### set Command
 The **set** command is used to set one or more configuration item values for one or more components provided the specified configuration items permit *running-state* modification.
 
 ```
@@ -271,7 +271,7 @@ nem 1   phy  Parameter not running state modifiable systemnoisefigure
 nem 2   phy  Parameter not running state modifiable systemnoisefigure
 ```
 ===
-###<a name='clear Command'></a> clear Command
+### clear Command
 The **clear** command is used to clear statistics and statistic tables that allow external clearing.
 
 ```
@@ -320,7 +320,7 @@ nem 1   phy  processedEvents = 0
 nem 2   phy  processedEvents = 0
 ```
 ===
-###<a name='loglevel Command'></a> loglevel Command
+### loglevel Command
 The **loglevel** command is used to dynamically change the emulator's log level. If you are running a daemonized instance of the emulator and not logging to file, loglevel changes will have no affect.
 
 ```
@@ -340,7 +340,7 @@ emanesh (localhost:47000)] ## help loglevel
           ## loglevel 4
 ```
 ===
-###<a name='info Command'></a> info Command
+### info Command
 The **info** command is used to display descriptive information about component configuration items, statistics and statistic tables. The information displayed comes from *plugin manifests* which are XML files generated from plugin DLLs and loaded on *emanesh* startup.
 
 ```
@@ -432,7 +432,7 @@ You can get specific configuration, statistics or static tables descriptions as 
 ```
 
 ===
-### <a name='Shell Commands from the Command Line'></a> Shell Commands from the Command Line
+### Shell Commands from the Command Line
 
 You can run *emanesh* commands from the command line in a manner similar to *ssh*:
 
@@ -457,7 +457,7 @@ nem 2   phy  processedUpstreamPackets = 0
 ```
 
 ===
-###<a name='Manifest XML Search Path'> Manifest XML Search Path
+### Manifest XML Search Path
 
 *emansh* will look for Manifest XML files in */usr/share/emane/manifest*. The **EMANEMANIFESTPATH** environment variable can be used to specify your Manifest XML search path using a colon (\:) separated directory list.
 
@@ -466,7 +466,7 @@ export EMANEMANIFESTPATH:/usr/share/emane/manifest:/path/to/your/local/model/man
 ```
 
 ===
-###<a name='emanesh Python Module'> emanesh Python Module
+### emanesh Python Module
 
 You can also reuse emanesh Python module classes in your own applications:
  * emanesh.ControlPortClient

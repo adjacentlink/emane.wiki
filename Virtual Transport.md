@@ -1,12 +1,12 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 The Virtual Transport creates a virtual interface for use as the emulation/application domain boundary. IP packets routed to the virtual device are encapsulated and transmitted to their respective NEM for downstream processing. Packets received over-the-air are processed up the NEM stack and transmitted to the NEM’s respective virtual transport for injection back into the kernel IP stack.
 
 The newly created virtual interface is assigned an Ethernet address derived from the NEM Id associated with the transport using the following format: *02:02:00:00:XX:XX* , where *XX:XX* is the 16 bit NEM Id. This allows easy mapping of Ethernet MAC addresses to NEM Ids for unicast frames. Multicast and broadcast frames map to the NEM broadcast address *0xFFFF*.
@@ -26,7 +26,7 @@ Virtual Transport capabilities include the following:
 6. Broadcast Only Mode - Supports forced NEM broadcasting of all IP packet types: unicast, broadcast and multicast.
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [address](\#address)
 * [arpcacheenable](\#arpcacheenable)
@@ -38,14 +38,14 @@ The following configuration parameters are available to tailor layer functionali
 * [flowcontrolenable](\#flowcontrolenable)
 * [mask](\#mask)
 
-###<a name='address'></a>**address**
+### **address**
 IPv4 or IPv6 virutal device address.
 
 *Type:* inetaddr   
 *Running-State Modifiable:* no   
 *Occurrence Range:* [1,1]   
 
-###<a name='arpcacheenable'></a>**arpcacheenable**
+### **arpcacheenable**
 Enable ARP request/reply monitoring to map Ethernet address to NEM.
 
 *Type:* bool   
@@ -54,7 +54,7 @@ Enable ARP request/reply monitoring to map Ethernet address to NEM.
 *Value Range:* [no,yes]   
 *Default Value(s):* yes   
 
-###<a name='arpmodeenable'></a>**arpmodeenable**
+### **arpmodeenable**
 Enable ARP on the virtual device.
 
 *Type:* bool   
@@ -63,7 +63,7 @@ Enable ARP on the virtual device.
 *Value Range:* [no,yes]   
 *Default Value(s):* yes   
 
-###<a name='bitrate'></a>**bitrate**
+### **bitrate**
 Transport bitrate in bps. This is the total allowable throughput for the transport combined in both directions (upstream and downstream). A value of 0 disables the bitrate feature.
 
 *Type:* uint64   
@@ -72,7 +72,7 @@ Transport bitrate in bps. This is the total allowable throughput for the transpo
 *Value Range:* [0,18446744073709551615]   
 *Default Value(s):* 0   
 
-###<a name='broadcastmodeenable'></a>**broadcastmodeenable**
+### **broadcastmodeenable**
 Broadcast all packets to all NEMs.
 
 *Type:* bool   
@@ -81,7 +81,7 @@ Broadcast all packets to all NEMs.
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='device'></a>**device**
+### **device**
 Virtual device name.
 
 *Type:* string   
@@ -89,7 +89,7 @@ Virtual device name.
 *Occurrence Range:* [1,1]   
 *Default Value(s):* emane0   
 
-###<a name='devicepath'></a>**devicepath**
+### **devicepath**
 Path to the tuntap device.
 
 *Type:* string   
@@ -97,7 +97,7 @@ Path to the tuntap device.
 *Occurrence Range:* [1,1]   
 *Default Value(s):* /dev/net/tun   
 
-###<a name='flowcontrolenable'></a>**flowcontrolenable**
+### **flowcontrolenable**
 Enables downstream traffic flow control with a corresponding flow control capable NEM layer.
 
 *Type:* bool   
@@ -106,7 +106,7 @@ Enables downstream traffic flow control with a corresponding flow control capabl
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='mask'></a>**mask**
+### **mask**
 IPv4 or IPv6 virutal device addres network mask.
 
 *Type:* inetaddr   
@@ -115,7 +115,7 @@ IPv4 or IPv6 virutal device addres network mask.
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 Typically the Virtual Transport definition is pretty sparse.
 ```xml
@@ -142,7 +142,7 @@ Most of the time you will need to specify a different address for each NEM and g
 </platform>
 ```
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -215,7 +215,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

@@ -1,23 +1,23 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [arpcacheenable](\#arpcacheenable)
 * [bitrate](\#bitrate)
 * [broadcastmodeenable](\#broadcastmodeenable)
 * [device](\#device)
 
-###<a name='arpcacheenable'></a>**arpcacheenable**
+### **arpcacheenable**
 Enable ARP request/reply monitoring to map Ethernet address to NEM.
 
 *Type:* bool   
@@ -26,7 +26,7 @@ Enable ARP request/reply monitoring to map Ethernet address to NEM.
 *Value Range:* [no,yes]   
 *Default Value(s):* yes   
 
-###<a name='bitrate'></a>**bitrate**
+### **bitrate**
 Transport bitrate in bps. This is the total allowable throughput for the transport combined in both directions (upstream and downstream). A value of 0 disables the bitrate feature.
 
 *Type:* uint64   
@@ -35,7 +35,7 @@ Transport bitrate in bps. This is the total allowable throughput for the transpo
 *Value Range:* [0,18446744073709551615]   
 *Default Value(s):* 0   
 
-###<a name='broadcastmodeenable'></a>**broadcastmodeenable**
+### **broadcastmodeenable**
 Broadcast all packets to all NEMs.
 
 *Type:* bool   
@@ -44,7 +44,7 @@ Broadcast all packets to all NEMs.
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='device'></a>**device**
+### **device**
 Device to use as the raw packet entry point.
 
 *Type:* string   
@@ -53,7 +53,7 @@ Device to use as the raw packet entry point.
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 Typically the Raw Transport definition is pretty sparse.
 ```xml
@@ -98,7 +98,7 @@ Most of the time you will need to specify a different *interface* for each NEM a
 ```
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -116,7 +116,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

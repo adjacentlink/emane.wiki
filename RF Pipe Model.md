@@ -1,13 +1,13 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Packet Completion Rate](#Packet Completion Rate)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Packet Completion Rate](#packet-completion-rate)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 
 The RF Pipe provides the following set of features to support emulation of a varying of radio waveforms:
 
@@ -38,7 +38,7 @@ network delay before a packet is sent to the physical layer for transmission ove
 
 4. Use of user defined Packet Completion Rate (*PCR*) curves as a function of SINR. The RF Pipe does not apply any additional inband interference effects and as such, the use of negative SINR values within the PCR curve file is valid only when the physical layer [[nodemode|Physical Layer Model#noisemode]] is set to *outofband* in order to raise the noise floor above the inherent receiver sensitivity.
 
-##<a name='Packet Completion Rate'></a> Packet Completion Rate
+## Packet Completion Rate
 
 The RF Pipe Packet Completion Rate is specified as a curve defined via XML. The curve definition is comprised of a series of SINR values along with their corresponding probability of reception. The curve definition must contain a minimum of two points with one SINR representing POR = 0 and one SINR representing POR = 100. Linear interpolation is preformed when an exact SINR match is not found.
 
@@ -109,7 +109,7 @@ The emulator provides the following default RF Pipe PCR curve definition.
 The above definition produces the following PCR curve:
 [[images/rfpipepcr.png]]
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [datarate](\#datarate)
 * [delay](\#delay)
@@ -122,7 +122,7 @@ The following configuration parameters are available to tailor layer functionali
 * [radiometricenable](\#radiometricenable)
 * [radiometricreportinterval](\#radiometricreportinterval)
 
-###<a name='datarate'></a>**datarate**
+### **datarate**
 Defines the transmit datarate in bps. The datarate is used by the transmitter to compute the transmit delay (packet size/datarate) between successive transmissions.
 
 *Type:* uint64   
@@ -131,7 +131,7 @@ Defines the transmit datarate in bps. The datarate is used by the transmitter to
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 1000000   
 
-###<a name='delay'></a>**delay**
+### **delay**
 Defines an additional fixed delay in seconds applied to each transmitted packet.
 
 *Type:* float   
@@ -140,7 +140,7 @@ Defines an additional fixed delay in seconds applied to each transmitted packet.
 *Value Range:* [0.000000,FLOAT_MAX]   
 *Default Value(s):* 0.000000   
 
-###<a name='enablepromiscuousmode'></a>**enablepromiscuousmode**
+### **enablepromiscuousmode**
 Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabled, all received packets (intended for the given node or not) that pass the probability of reception check are sent upstream to the transport.
 
 *Type:* bool   
@@ -149,7 +149,7 @@ Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabl
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='flowcontrolenable'></a>**flowcontrolenable**
+### **flowcontrolenable**
 Defines whether flow control is enabled. Flow control only works with the virtual transport and the setting must match the setting within the virtual transport configuration.
 
 *Type:* bool   
@@ -158,7 +158,7 @@ Defines whether flow control is enabled. Flow control only works with the virtua
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='flowcontroltokens'></a>**flowcontroltokens**
+### **flowcontroltokens**
 Defines the maximum number of flow control tokens (packet transmission units) that can be processed from the virtual transport without being refreshed. The number of available tokens at any given time is coordinated with the virtual transport and when the token count reaches zero, no further packets are transmitted causing application socket queues to backup.
 
 *Type:* uint16   
@@ -167,7 +167,7 @@ Defines the maximum number of flow control tokens (packet transmission units) th
 *Value Range:* [0,65535]   
 *Default Value(s):* 10   
 
-###<a name='jitter'></a>**jitter**
+### **jitter**
 Defines delay jitter in seconds applied to each transmitted packet. The jitter is added to the configured delay based on a uniform random distribution between +/- the configured jitter value.
 
 *Type:* float   
@@ -176,7 +176,7 @@ Defines delay jitter in seconds applied to each transmitted packet. The jitter i
 *Value Range:* [0.000000,FLOAT_MAX]   
 *Default Value(s):* 0.000000   
 
-###<a name='neighbormetricdeletetime'></a>**neighbormetricdeletetime**
+### **neighbormetricdeletetime**
 Defines the time in seconds of no RF receptions from a given neighbor before it is removed from the neighbor table.
 
 *Type:* float   
@@ -185,7 +185,7 @@ Defines the time in seconds of no RF receptions from a given neighbor before it 
 *Value Range:* [1.000000,3660.000000]   
 *Default Value(s):* 60.000000   
 
-###<a name='pcrcurveuri'></a>**pcrcurveuri**
+### **pcrcurveuri**
 Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR).
 
 *Type:* string   
@@ -193,7 +193,7 @@ Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR
 *Value Required:* yes   
 *Occurrence Range:* [1,1]   
 
-###<a name='radiometricenable'></a>**radiometricenable**
+### **radiometricenable**
 Defines if radio metrics will be reported up via the Radio to Router Interface (R2RI).
 
 *Type:* bool   
@@ -202,7 +202,7 @@ Defines if radio metrics will be reported up via the Radio to Router Interface (
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='radiometricreportinterval'></a>**radiometricreportinterval**
+### **radiometricreportinterval**
 Defines the metric report interval in seconds in support of the R2RI feature.
 
 *Type:* float   
@@ -213,7 +213,7 @@ Defines the metric report interval in seconds in support of the R2RI feature.
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 RF Pipe configuration is specified using two files:
    1. NEM definition file
@@ -255,7 +255,7 @@ The mac definition file specifies the model DLL the emualtor will load and the d
 ```
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -302,7 +302,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

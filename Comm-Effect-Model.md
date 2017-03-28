@@ -1,13 +1,13 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Static Filters](#Static Filters)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Static Filters](#static-filters)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 
 The Comm Effect utility model provides the ability to define the following network impairments:
 
@@ -24,7 +24,7 @@ The Comm Effect utility model provides the ability to define the following netwo
 The network impairments defined above can be controlled via two mechanisms: Comm Effect Events and [static filter](#Static Filters) based impairments.
 
 --
-##<a name='Static Filters'></a>Static Filters
+## Static Filters
 In addition to the event based network impairments, the Comm Effect model provides the ability to define static filters to control network impairments. Filters are defined via an XML configuration file and have the following characteristics:
 
 1. The filter file used by a given NEM within the emulation is identified at initialization time via the NEM’s filterfile configuration parameter. Each filter defined in the filterfile is characterized by one or more target elements and a single effect element.
@@ -163,7 +163,7 @@ from 0 to 255.
 ```
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 
 The following configuration parameters are available to tailor layer functionality:
 * [defaultconnectivitymode](\#defaultconnectivitymode)
@@ -172,7 +172,7 @@ The following configuration parameters are available to tailor layer functionali
 * [groupid](\#groupid)
 * [receivebufferperiod](\#receivebufferperiod)
 
-###<a name='defaultconnectivitymode'></a>**defaultconnectivitymode**
+### **defaultconnectivitymode**
 Defines the default connectivity mode for Comm Effects. When set to on, full connectivity will be engaged until a valid Comm Effect event is received.
 
 *Type:* bool   
@@ -181,7 +181,7 @@ Defines the default connectivity mode for Comm Effects. When set to on, full con
 *Value Range:* [no,yes]   
 *Default Value(s):* yes   
 
-###<a name='enablepromiscuousmode'></a>**enablepromiscuousmode**
+### **enablepromiscuousmode**
 Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabled, all received packets (intended for the given node or not) that pass the receive test are sent upstream to the transport.
 
 *Type:* bool   
@@ -190,14 +190,14 @@ Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabl
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='filterfile'></a>**filterfile**
+### **filterfile**
 Defines the absolute URI of the effects filter XML file which contains static filters to control network impairments.
 
 *Type:* string   
 *Running-State Modifiable:* no   
 *Occurrence Range:* [1,1]   
 
-###<a name='groupid'></a>**groupid**
+### **groupid**
 Defines the Comm Effect Group Id.  Only NEMs in the same Comm Effect Group can communicate.
 
 *Type:* uint32   
@@ -206,7 +206,7 @@ Defines the Comm Effect Group Id.  Only NEMs in the same Comm Effect Group can c
 *Value Range:* [0,4294967295]   
 *Default Value(s):* 0   
 
-###<a name='receivebufferperiod'></a>**receivebufferperiod**
+### **receivebufferperiod**
 Defines the max buffering time in seconds for packets received from an NEM. The buffering interval for a given packet is determined by the bitrate for the source NEM and the packet size. Packets are then placed in a timed queue based on this interval and all packets that would cause the receive buffer period to be exceeded are discarded. A value of 0.0 disables the limit and allows all received packets to stack up in the queue.
 
 *Type:* double   
@@ -217,7 +217,7 @@ Defines the max buffering time in seconds for packets received from an NEM. The 
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 Comm Effect configuration is specified using two files:
    1. NEM definition file
@@ -244,7 +244,7 @@ The Shim definition file specifies the model DLL the emulator will load and the 
 
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -288,7 +288,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

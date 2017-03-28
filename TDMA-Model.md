@@ -1,13 +1,13 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Packet Completion Rate](#Packet Completion Rate)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Packet Completion Rate](#packet-completion-rate)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 
 The TDMA radio model implements a generic TDMA scheme that supports [TDMA schedule](#TDMA Schedule) distribution and updates in realtime using [events](#Sending a TDMA Schedule). The TDMA radio model supports the following features:
 
@@ -23,7 +23,7 @@ The TDMA radio model implements a generic TDMA scheme that supports [TDMA schedu
 
 6. Supports user defined [Packet Completion Rate](#Packet Completion Rate) curves as a function of SINR.
 
-### <a name='Queuing'></a>Queuing
+### Queuing
 
 The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for all queues. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. The packet selected for discard will be the oldest packet where no portion of the packet has been transmitted due to [fragmentation](#Fragmentation). If all packets in the queue have had a portion transmitted, then the oldest packet is discarded regardless of fragmentation state. 
 
@@ -43,31 +43,31 @@ Queues can be dequeued in one of two ways depending on whether the current trans
 
 Each slot has the same size and overhead, which is assigned using a TDMA Schedule event. Transmit slots may be assigned different datarates, making it possible for slots to have different maximum byte limits. The TDMA model supports both fragmentation and aggregation and allows either to be enabled or disabled independently.
 
-### <a name='Fragmentation'></a>Fragmentation
+### Fragmentation
 
 If fragmentation is enabled with the [queue.fragmentationenable](\#queue.fragmentationenable) configuration parameter, a large packet that is too big to fit in a given transmit slot is fragmented into two or more message components. The actual number of message components required cannot be determined before hand since each slot may vary in allowable size and destination assignment. If fragmentation is disabled, packets that are too large to fit in a transmit slot are discarded until one is found that fits. If none are found in the slot class matching queue and [queue.stricttxdequeue](\#queue.stricttxdequeue) is disabled, other queues will be searched but no packets will be discarded due to length. In this case, as soon as a packet is found to be too large for a given slot, the search ends in that queue and continues in the next lowest priority queue.
 
-### <a name='Aggregation'></a>Aggregation
+### Aggregation
 
 If aggregation is enabled with the [queue.aggregationenable](\#queue.aggregationenable) configuration parameter, one or more message components for the same or different destinations (unicast or broadcast) can be transmitted in a single slot. If all the message components contained in a single slot transmission are for the same NEM destination, that destination is used as the downstream (outbound) packet destination. Otherwise, the NEM broadcast address is used as the downstream packet destination. The latter case does not imply the TDMA model treats these messages as broadcast. The TDMA model handles each message component contained in a single transmission as a separate message. However, when examining physical layer statistics, the notion of unicast and broadcast transmission is a bit fuzzy.
 
 If fragmentation is enabled, one or more message components in an aggregate transmission may be a fragment. The [queue.aggregationslotthreshold](\#queue.aggregationslotthreshold) configuration parameter controls the percentage of a slot that must be filled in order to satisfy the aggregation function and prevent further searching and/or fragmenting of packets to fill the slot. 
 
-### <a name='Fragment Reassembly'></a>Fragment Reassembly
+### Fragment Reassembly
 
 If fragmentation and/or aggregation are disabled, the TDMA model will still process upstream (inbound) aggregate messages and resemble packet fragments. The TDMA model will attempt fragment reassembly on one or more packets from one or more  sources at the same time. Two configuration parameters are used to control when individual fragment reassembly efforts should be abandoned: [fragmentcheckthreshold](\#fragmentcheckthreshold) and [fragmenttimeoutthreshold](\#fragmenttimeoutthreshold). The [fragmentcheckthreshold](\#fragmentcheckthreshold) configuration parameter controls how often the model checks to see if any active reassembly efforts should be abandoned. The [fragmenttimeoutthreshold](\#fragmenttimeoutthreshold) configuration parameter is the amount of time that must pass since receiving a fragment for a specific reassembly effort in order for that effort to be considered timed out and subsequently abandoned.
 
 The radio model does not handle out of order fragments. As soon as a non-consecutive fragment is received the reassembly effort for that packet is abandoned.
 
-### <a name='Statistics Packets vs Bytes'></a>Statistics Packets vs Bytes
+### Statistics Packets vs Bytes
 
 Aggregation and fragmentation make it difficult to convey packet based statistic information. The TDMA model addresses this by keeping track of byte statistics where message components are used and packet statistics where queue information is conveyed. This is different from other radio models. 
 
-### <a name='Timing and Slot Size'></a>Timing and Slot Size
+### Timing and Slot Size
 
 Proper time synchronization is required for the TDMA model. The required tightness of the time synchronization is a function of the slot size configured using TDMA Schedule events.  System configuration, number of emulated nodes, traffic scenario and general resource availability, are all factors in determining achievable slot sizes.
 
-### <a name='TDMA Schedule'></a>TDMA Schedule
+### TDMA Schedule
 
 The TDMA model uses three units to describe time allocation: *slot*, *frame* and *multiframe*.  A slot  is the smallest unit of time and is defined in microseconds. A slot supports the transmission of a single burst of a maximum length accounting for payload and overhead (preamble, headers, guard times, propagation delay, etc.).  A frame contains a number of slots.  A multiframe contains a number of frames.
 
@@ -85,7 +85,7 @@ TDMA slots can be assigned as transmit, receive and idle. A transmit slot is ass
 
 When a TDMA model instance receives its schedule, it will take affect at the start of the next multiframe boundary which is referenced from the epoch: 00:00:00 UTC January 1, 1970.
 
-### <a name='Defining a TDMA Schedule'></a>Defining a TDMA Schedule
+### Defining a TDMA Schedule
 
 A TDMA Schedule is defined using XML. The XML [schema](https://github.com/adjacentlink/emane/blob/develop/src/emanesh/emanesh/schema/tdmaschedule.xsd) documents the details involved in authoring a schedule. Some important items to consider:
 
@@ -158,7 +158,7 @@ Sample XML Schedule:
   </multiframe>
 </emane-tdma-schedule>
 ```
-### <a name='Sending a TDMA Schedule'/></a>Sending a TDMA Schedule
+### Sending a TDMA Schedule
 
 A TDMA schedule is sent to a TDMA model instance using a TDMA Schedule event. The `emaneevent-tdmaschedule` script can be used to process a TDMA Schedule XML file. A schedule event is sent to each NEM referenced in the schedule XML. Each event contains only schedule information for the recipient NEM.
 
@@ -166,7 +166,7 @@ A TDMA schedule is sent to a TDMA model instance using a TDMA Schedule event. Th
 [me@host ~]$# emaneevent-tdmaschedule schedule-sample.xml -i lo
 ```
 
-### <a name='Verifying a TDMA Schedule'></a>Verifying TDMA Schedule
+### Verifying TDMA Schedule
 
 TDMA model instances contain statistics to indicate the number of full and update schedules accepted and rejected.
 
@@ -235,7 +235,7 @@ nem 1   mac scheduler.StructureInfoTable
 | slots        | 10      |
 ```
 
-##<a name='Packet Completion Rate'></a>Packet Completion Rate
+## Packet Completion Rate
 
 The TDMA Model Packet Completion Rate is specified as curves defined via XML. The curve definitions are composed of a series of SINR values along with their corresponding probability of reception for a given datarate specified in *bps*. A curve definition must contain a minimum of two points with one SINR representing *POR = 0* and one SINR representing *POR = 100*. Linear interpolation is preformed when an exact SINR match is not found. If a POR is requested for a datarate whose curve was not defined, the first curve in the file is used regardless of its associated datarate.
 
@@ -395,7 +395,7 @@ The above definition produces the following PCR curves corresponding to IEEE 802
 [[images/ieee80211pcr-ag.png]]
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [enablepromiscuousmode](\#enablepromiscuousmode)
 * [flowcontrolenable](\#flowcontrolenable)
@@ -411,7 +411,7 @@ The following configuration parameters are available to tailor layer functionali
 * [queue.fragmentationenable](\#queue.fragmentationenable)
 * [queue.strictdequeueenable](\#queue.strictdequeueenable)
 
-###<a name='enablepromiscuousmode'></a>**enablepromiscuousmode**
+### **enablepromiscuousmode**
 Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabled, all received packets (intended for the given node or not) that pass the probability of reception check are sent upstream to the transport.
 
 *Type:* bool   
@@ -420,7 +420,7 @@ Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabl
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='flowcontrolenable'></a>**flowcontrolenable**
+### **flowcontrolenable**
 Defines whether flow control is enabled. Flow control only works with the virtual transport and the setting must match the setting within the virtual transport configuration.
 
 *Type:* bool   
@@ -429,7 +429,7 @@ Defines whether flow control is enabled. Flow control only works with the virtua
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='flowcontroltokens'></a>**flowcontroltokens**
+### **flowcontroltokens**
 Defines the maximum number of flow control tokens (packet transmission units) that can be processed from the virtual transport without being refreshed. The number of available tokens at any given time is coordinated with the virtual transport and when the token count reaches zero, no further packets are transmitted causing application socket queues to backup.
 
 *Type:* uint16   
@@ -438,7 +438,7 @@ Defines the maximum number of flow control tokens (packet transmission units) th
 *Value Range:* [0,65535]   
 *Default Value(s):* 10   
 
-###<a name='fragmentcheckthreshold'></a>**fragmentcheckthreshold**
+### **fragmentcheckthreshold**
 Defines the rate in seconds a check is performed to see if any packet fragment reassembly efforts should be abandoned.
 
 *Type:* uint16   
@@ -447,7 +447,7 @@ Defines the rate in seconds a check is performed to see if any packet fragment r
 *Value Range:* [0,65535]   
 *Default Value(s):* 2   
 
-###<a name='fragmenttimeoutthreshold'></a>**fragmenttimeoutthreshold**
+### **fragmenttimeoutthreshold**
 Defines the threshold in seconds to wait for another packet fragment for an existing reassembly effort before abandoning the effort.
 
 *Type:* uint16   
@@ -456,7 +456,7 @@ Defines the threshold in seconds to wait for another packet fragment for an exis
 *Value Range:* [0,65535]   
 *Default Value(s):* 5   
 
-###<a name='neighbormetricdeletetime'></a>**neighbormetricdeletetime**
+### **neighbormetricdeletetime**
 Defines the time in seconds of no RF receptions from a given neighbor before it is removed from the neighbor table.
 
 *Type:* float   
@@ -465,7 +465,7 @@ Defines the time in seconds of no RF receptions from a given neighbor before it 
 *Value Range:* [1.000000,3660.000000]   
 *Default Value(s):* 60.000000   
 
-###<a name='neighbormetricupdateinterval'></a>**neighbormetricupdateinterval**
+### **neighbormetricupdateinterval**
 Defines the neighbor table update interval in seconds.
 
 *Type:* float   
@@ -474,7 +474,7 @@ Defines the neighbor table update interval in seconds.
 *Value Range:* [0.100000,60.000000]   
 *Default Value(s):* 1.000000   
 
-###<a name='pcrcurveuri'></a>**pcrcurveuri**
+### **pcrcurveuri**
 Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR).
 
 *Type:* string   
@@ -482,7 +482,7 @@ Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR
 *Value Required:* yes   
 *Occurrence Range:* [1,1]   
 
-###<a name='queue.aggregationenable'></a>**queue.aggregationenable**
+### **queue.aggregationenable**
 Defines whether packet aggregation is enabled for transmission. When enabled, multiple packets can be sent in the same transmission when there is additional room within the slot.
 
 *Type:* bool   
@@ -491,7 +491,7 @@ Defines whether packet aggregation is enabled for transmission. When enabled, mu
 *Value Range:* [no,yes]   
 *Default Value(s):* yes   
 
-###<a name='queue.aggregationslotthreshold'></a>**queue.aggregationslotthreshold**
+### **queue.aggregationslotthreshold**
 Defines the percentage of a slot that must be filled in order to conclude aggregation when queue.aggregationenable is enabled.
 
 *Type:* double   
@@ -500,7 +500,7 @@ Defines the percentage of a slot that must be filled in order to conclude aggreg
 *Value Range:* [0.000000,100.000000]   
 *Default Value(s):* 90.000000   
 
-###<a name='queue.depth'></a>**queue.depth**
+### **queue.depth**
 Defines the size of the per service class downstream packet queues (in packets). Each of the 5 queues (control + 4 service classes) will be 'queuedepth' size.
 
 *Type:* uint16   
@@ -509,7 +509,7 @@ Defines the size of the per service class downstream packet queues (in packets).
 *Value Range:* [0,65535]   
 *Default Value(s):* 256   
 
-###<a name='queue.fragmentationenable'></a>**queue.fragmentationenable**
+### **queue.fragmentationenable**
 Defines whether packet fragmentation is enabled. When enabled, a single packet will be fragmented into multiple message components to be sent over multiple transmissions when the slot is too small.  When disabled and the packet matches the traffic class for the transmit slot as defined in the TDMA schedule, the packet will be discarded.
 
 *Type:* bool   
@@ -518,7 +518,7 @@ Defines whether packet fragmentation is enabled. When enabled, a single packet w
 *Value Range:* [no,yes]   
 *Default Value(s):* yes   
 
-###<a name='queue.strictdequeueenable'></a>**queue.strictdequeueenable**
+### **queue.strictdequeueenable**
 Defines whether packets will be dequeued from a queue other than what has been specified when there are no eligible packets for dequeue in the specified queue. Queues are dequeued highest priority first.
 
 *Type:* bool   
@@ -529,7 +529,7 @@ Defines whether packets will be dequeued from a queue other than what has been s
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 TDMA Model configuration is specified using two files:
    1. NEM definition file
@@ -573,7 +573,7 @@ The mac definition file specifies the model DLL the emulator will load and the d
 ```
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -597,7 +597,7 @@ Name|Type|Clearable|Description
 |scheduler.scheduleRejectUpdateBeforeFull|uint64|yes|Number of schedules rejected due to an update before full schedule.|
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

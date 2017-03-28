@@ -1,22 +1,22 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [gpsdconnectionenabled](\#gpsdconnectionenabled)
 * [gpsdcontrolsocket](\#gpsdcontrolsocket)
 * [pseudoterminalfile](\#pseudoterminalfile)
 
-###<a name='gpsdconnectionenabled'></a>**gpsdconnectionenabled**
+### **gpsdconnectionenabled**
 Enable active connection to GPSd.
 
 *Type:* bool   
@@ -25,7 +25,7 @@ Enable active connection to GPSd.
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='gpsdcontrolsocket'></a>**gpsdcontrolsocket**
+### **gpsdcontrolsocket**
 GPSd Control Socket.
 
 *Type:* string   
@@ -33,7 +33,7 @@ GPSd Control Socket.
 *Occurrence Range:* [1,1]   
 *Default Value(s):* /tmp/gpsd.control   
 
-###<a name='pseudoterminalfile'></a>**pseudoterminalfile**
+### **pseudoterminalfile**
 File to write the name of the created pseudo term.
 
 *Type:* string   
@@ -43,7 +43,7 @@ File to write the name of the created pseudo term.
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -56,7 +56,7 @@ File to write the name of the created pseudo term.
 
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -74,7 +74,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

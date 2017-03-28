@@ -1,13 +1,13 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Sentence Parser Plugins](#Sentence Parser Plugins)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Sentence Parser Plugins](#sentence-parser-plugins)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 The Emulation Event Log (EEL) Generator creates EMANE events from input files in EEL Format. EEL format was developed by the [Protean Research Group at Naval Research Laboratory](http://www.nrl.navy.mil/itd/ncs).
 
 > This (EEL) file format is a linear, text file format that can be used to convey the value of properties or  parameters identified by a keyword. This file allows for ”events” affecting modeling system components and/or their properties that occur over time to be expressed (e.g. as a file format to ”drive” event generation over time) or to be logged (e.g. as a log file format for ”capturing” run-time events for replay or post-processing analysis). The EEL file is a text format consisting of lines (a.k.a. ”sentences”) that each contain a timestamp, some ”module identifier” and an event type ”keyword” that implies the format and interpretation of the remainder of the line.The ”keyword” approach allows a mixture of event types to be included within an EEL file and expanded over time as needed. Tools that process EEL file may choose to process a subset of event types as needed. The format also lends itself to simple filtering by event type, module identifier, etc using commonly-available tools (e.g., ”grep”, etc).
@@ -26,7 +26,7 @@ The EEL Event Generator loads EEL sentence parsing plugins to parse and build EM
 Any EEL entries encountered that are not handled by a loaded parser are ignored.
 
 ---
-##<a name='Sentence Parser Plugins'></a> Sentence Parser Plugins
+## Sentence Parser Plugins
 
 There are four EEL sentence parsing plugins:
 
@@ -90,7 +90,7 @@ There are four EEL sentence parsing plugins:
   *unicastBitRate* is the unicast bit rate in bits/second (uint64)  
   *multicastBitRate* is the multicast bit rate in bits/second (uint64)
 
-### <a name='Example Sentences'></a>Example Sentences
+### Example Sentences
 
 ```
 0.0  nem:70 pathLoss nem:22,96.3 nem:23,95.0 nem:24,95.1 nem:25,95.2 nem:26,95.3 nem:27,95.4 nem:28,95.5 nem:29,95.0 nem:30,95.1 nem:31,95.2 nem:32,95
@@ -112,12 +112,12 @@ There are four EEL sentence parsing plugins:
 ```
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [inputfile](\#inputfile)
 * [loader](\#loader)
 
-###<a name='inputfile'></a>**inputfile**
+### **inputfile**
 EEL Text input file.
 
 *Type:* string   
@@ -125,7 +125,7 @@ EEL Text input file.
 *Value Required:* yes   
 *Occurrence Range:* [1,1024]   
 
-###<a name='loader'></a>**loader**
+### **loader**
 EEL Loader plugin.
 
 *Type:* string   
@@ -135,7 +135,7 @@ EEL Loader plugin.
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -155,7 +155,7 @@ EEL Loader plugin.
 ```
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -173,7 +173,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

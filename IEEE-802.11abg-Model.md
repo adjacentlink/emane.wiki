@@ -1,13 +1,13 @@
-## <a name='Contents'></a>Contents
-* [Features](#Features)
-* [Packet Completion Rate](#Packet Completion Rate)
-* [Configuration Parameters](#Configuration Parameters)
-* [Example XML](#Example XML)
-* [Statistics](#Statistics)
-* [Statistic Tables](#Statistic Tables)
+## Contents
+* [Features](#features)
+* [Packet Completion Rate](#packet-completion-rate)
+* [Configuration Parameters](#configuration-parameters)
+* [Example XML](#example-xml)
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 
 ---
-##<a name='Features'></a>Features
+## Features
 The IEEE 802.11abg radio model provides the following set of features:
 
 1. Supports flow control.
@@ -30,7 +30,7 @@ The IEEE 802.11abg radio model provides the following set of features:
 8. The IEEE 802.11abg radio model does adjust the interference on a per packet basis based on detected collisions and as such supports negative SINR values as can be seen in the default curves
 
 ---
-##<a name='Packet Completion Rate'></a>Packet Completion Rate
+## Packet Completion Rate
 
 The IEEE 802.11abg Packet Completion Rate is specified as curves defined via XML. The curve definitions are comprised of a series SINR values along with their corresponding probability of reception. A curve definition must contain a minimum of two points with one SINR representing *POR = 0* and one SINR representing *POR = 100*. Linear interpolation is preformed when an exact SINR match is not found.
 
@@ -207,7 +207,7 @@ The above definition produces the following PCR curves for IEEE 802.11ag (OFDM):
 [[images/ieee80211pcr-ag.png]]
 
 ---
-##<a name='Configuration Parameters'></a>Configuration Parameters
+## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [aifs0](\#aifs0)
 * [aifs1](\#aifs1)
@@ -253,7 +253,7 @@ The following configuration parameters are available to tailor layer functionali
 * [unicastrate](\#unicastrate)
 * [wmmenable](\#wmmenable)
 
-###<a name='aifs0'></a>**aifs0**
+### **aifs0**
 Defines the arbitration inter frame spacing time for category 0 and contributes to the calculation of channel access overhead when transmitting category 0 packets.  If WMM is disabled, aifs0 is used for all traffic.
 
 *Type:* float   
@@ -262,7 +262,7 @@ Defines the arbitration inter frame spacing time for category 0 and contributes 
 *Value Range:* [0.000000,0.000255]   
 *Default Value(s):* 0.000002   
 
-###<a name='aifs1'></a>**aifs1**
+### **aifs1**
 Defines the arbitration inter frame spacing time for category 1 and contributes to the calculation of channel access overhead when transmitting category 1 packets.
 
 *Type:* float   
@@ -271,7 +271,7 @@ Defines the arbitration inter frame spacing time for category 1 and contributes 
 *Value Range:* [0.000000,0.000255]   
 *Default Value(s):* 0.000002   
 
-###<a name='aifs2'></a>**aifs2**
+### **aifs2**
 Defines the arbitration inter frame spacing time for category 2 and contributes to the calculation of channel access overhead when transmitting category 2 packets.
 
 *Type:* float   
@@ -280,7 +280,7 @@ Defines the arbitration inter frame spacing time for category 2 and contributes 
 *Value Range:* [0.000000,0.000255]   
 *Default Value(s):* 0.000002   
 
-###<a name='aifs3'></a>**aifs3**
+### **aifs3**
 Defines the arbitration inter frame spacing time for category 3 and contributes to the calculation of channel access overhead when transmitting category 3 packets.
 
 *Type:* float   
@@ -289,7 +289,7 @@ Defines the arbitration inter frame spacing time for category 3 and contributes 
 *Value Range:* [0.000000,0.000255]   
 *Default Value(s):* 0.000001   
 
-###<a name='channelactivityestimationtimer'></a>**channelactivityestimationtimer**
+### **channelactivityestimationtimer**
 Defines the channel activity estimation timer in seconds. The timer determines the lag associated with the statistical model used to estimate number of transmitting common and hidden neighbors based on channel activity.
 
 *Type:* float   
@@ -298,7 +298,7 @@ Defines the channel activity estimation timer in seconds. The timer determines t
 *Value Range:* [0.001000,1.000000]   
 *Default Value(s):* 0.100000   
 
-###<a name='cwmax0'></a>**cwmax0**
+### **cwmax0**
 Defines the maximum contention window size in slots for category 0.
 
 *Type:* uint16   
@@ -307,7 +307,7 @@ Defines the maximum contention window size in slots for category 0.
 *Value Range:* [1,65535]   
 *Default Value(s):* 1024   
 
-###<a name='cwmax1'></a>**cwmax1**
+### **cwmax1**
 Defines the maximum contention window size in slots for category 1.
 
 *Type:* uint16   
@@ -316,7 +316,7 @@ Defines the maximum contention window size in slots for category 1.
 *Value Range:* [1,65535]   
 *Default Value(s):* 1024   
 
-###<a name='cwmax2'></a>**cwmax2**
+### **cwmax2**
 Defines the maximum contention window size in slots for category 2.
 
 *Type:* uint16   
@@ -325,7 +325,7 @@ Defines the maximum contention window size in slots for category 2.
 *Value Range:* [1,65535]   
 *Default Value(s):* 64   
 
-###<a name='cwmax3'></a>**cwmax3**
+### **cwmax3**
 Defines the maximum contention window size in slots for category 3.
 
 *Type:* uint16   
@@ -334,7 +334,7 @@ Defines the maximum contention window size in slots for category 3.
 *Value Range:* [1,65535]   
 *Default Value(s):* 16   
 
-###<a name='cwmin0'></a>**cwmin0**
+### **cwmin0**
 Defines the minimum contention window size in slots for category 0.
 
 *Type:* uint16   
@@ -343,7 +343,7 @@ Defines the minimum contention window size in slots for category 0.
 *Value Range:* [1,65535]   
 *Default Value(s):* 32   
 
-###<a name='cwmin1'></a>**cwmin1**
+### **cwmin1**
 Defines the minimum contention window size in slots for category 1.
 
 *Type:* uint16   
@@ -352,7 +352,7 @@ Defines the minimum contention window size in slots for category 1.
 *Value Range:* [1,65535]   
 *Default Value(s):* 32   
 
-###<a name='cwmin2'></a>**cwmin2**
+### **cwmin2**
 Defines the minimum contention window size in slots for category 2.
 
 *Type:* uint16   
@@ -361,7 +361,7 @@ Defines the minimum contention window size in slots for category 2.
 *Value Range:* [1,65535]   
 *Default Value(s):* 16   
 
-###<a name='cwmin3'></a>**cwmin3**
+### **cwmin3**
 Defines the minimum contention window size in slots for category 3.
 
 *Type:* uint16   
@@ -370,7 +370,7 @@ Defines the minimum contention window size in slots for category 3.
 *Value Range:* [1,65535]   
 *Default Value(s):* 8   
 
-###<a name='distance'></a>**distance**
+### **distance**
 Defines the max propagation distance in meters used to compute slot size.
 
 Where,
@@ -385,7 +385,7 @@ Where,
 *Value Range:* [0,4294967295]   
 *Default Value(s):* 1000   
 
-###<a name='enablepromiscuousmode'></a>**enablepromiscuousmode**
+### **enablepromiscuousmode**
 Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabled, all received packets (intended for the given node or not) that pass the probability of reception check are sent upstream to the transport.
 
 *Type:* bool   
@@ -394,7 +394,7 @@ Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabl
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='flowcontrolenable'></a>**flowcontrolenable**
+### **flowcontrolenable**
 Defines whether flow control is enabled. Flow control only works with the virtual transport and the setting must match the setting within the virtual transport configuration.
 
 *Type:* bool   
@@ -403,7 +403,7 @@ Defines whether flow control is enabled. Flow control only works with the virtua
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='flowcontroltokens'></a>**flowcontroltokens**
+### **flowcontroltokens**
 Defines the maximum number of flow control tokens (packet transmission units) that can be processed from the virtual transport without being refreshed. The number of available tokens at any given time is coordinated with the virtual transport and when the token count reaches zero, no further packets are transmitted causing application socket queues to backup.
 
 *Type:* uint16   
@@ -412,7 +412,7 @@ Defines the maximum number of flow control tokens (packet transmission units) th
 *Value Range:* [1,65535]   
 *Default Value(s):* 10   
 
-###<a name='mode'></a>**mode**
+### **mode**
 Defines the 802.11abg mode of operation.  0|2 = 802.11b (DSS), 1 = 802.11a/g (OFDM), and 3 = 802.11b/g (mixed mode).
 
 *Type:* uint8   
@@ -421,7 +421,7 @@ Defines the 802.11abg mode of operation.  0|2 = 802.11b (DSS), 1 = 802.11a/g (OF
 *Value Range:* [0,3]   
 *Default Value(s):* 0   
 
-###<a name='msdu0'></a>**msdu0**
+### **msdu0**
 MSDU category 0
 
 *Type:* uint16   
@@ -430,7 +430,7 @@ MSDU category 0
 *Value Range:* [0,65535]   
 *Default Value(s):* 65535   
 
-###<a name='msdu1'></a>**msdu1**
+### **msdu1**
 MSDU category 1
 
 *Type:* uint16   
@@ -439,7 +439,7 @@ MSDU category 1
 *Value Range:* [0,65535]   
 *Default Value(s):* 65535   
 
-###<a name='msdu2'></a>**msdu2**
+### **msdu2**
 MSDU category 2
 
 *Type:* uint16   
@@ -448,7 +448,7 @@ MSDU category 2
 *Value Range:* [0,65535]   
 *Default Value(s):* 65535   
 
-###<a name='msdu3'></a>**msdu3**
+### **msdu3**
 MSDU category 3
 
 *Type:* uint16   
@@ -457,7 +457,7 @@ MSDU category 3
 *Value Range:* [0,65535]   
 *Default Value(s):* 65535   
 
-###<a name='multicastrate'></a>**multicastrate**
+### **multicastrate**
 Defines the data rate to be used when transmitting broadcast/multicast packets. The index (1 through 12) to rate (Mbps) mapping is as follows: [1 2 5.5 11 6 9 12 18 24 36 48 54].  DSS rates [1 2 5.5 11] Mbps are valid when mode is set to 802.11b or 802.11b/g.  OFDM rates [6 9 12 18 24 36 48 54] Mbps are valid when mode is set to 802.11a/g or 802.11b/g.
 
 *Type:* uint8   
@@ -466,7 +466,7 @@ Defines the data rate to be used when transmitting broadcast/multicast packets. 
 *Value Range:* [1,12]   
 *Default Value(s):* 1   
 
-###<a name='neighbormetricdeletetime'></a>**neighbormetricdeletetime**
+### **neighbormetricdeletetime**
 Defines the time in seconds of no RF receptions from a given neighbor before it is removed from the neighbor table.
 
 *Type:* float   
@@ -475,7 +475,7 @@ Defines the time in seconds of no RF receptions from a given neighbor before it 
 *Value Range:* [1.000000,3660.000000]   
 *Default Value(s):* 60.000000   
 
-###<a name='neighbortimeout'></a>**neighbortimeout**
+### **neighbortimeout**
 Defines the neighbor timeout in seconds for the neighbor estimation algorithm.
 
 *Type:* float   
@@ -484,7 +484,7 @@ Defines the neighbor timeout in seconds for the neighbor estimation algorithm.
 *Value Range:* [0.000000,3600.000000]   
 *Default Value(s):* 30.000000   
 
-###<a name='pcrcurveuri'></a>**pcrcurveuri**
+### **pcrcurveuri**
 Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR) for each data rate.
 
 *Type:* string   
@@ -492,7 +492,7 @@ Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR
 *Value Required:* yes   
 *Occurrence Range:* [1,1]   
 
-###<a name='queuesize0'></a>**queuesize0**
+### **queuesize0**
 Defines the queue size for category 0.
 
 *Type:* uint8   
@@ -501,7 +501,7 @@ Defines the queue size for category 0.
 *Value Range:* [0,255]   
 *Default Value(s):* 255   
 
-###<a name='queuesize1'></a>**queuesize1**
+### **queuesize1**
 Defines the queue size for category 1.
 
 *Type:* uint8   
@@ -510,7 +510,7 @@ Defines the queue size for category 1.
 *Value Range:* [0,255]   
 *Default Value(s):* 255   
 
-###<a name='queuesize2'></a>**queuesize2**
+### **queuesize2**
 Defines the queue size for category 2.
 
 *Type:* uint8   
@@ -519,7 +519,7 @@ Defines the queue size for category 2.
 *Value Range:* [0,255]   
 *Default Value(s):* 255   
 
-###<a name='queuesize3'></a>**queuesize3**
+### **queuesize3**
 Defines the queue size for category 3.
 
 *Type:* uint8   
@@ -528,7 +528,7 @@ Defines the queue size for category 3.
 *Value Range:* [0,255]   
 *Default Value(s):* 255   
 
-###<a name='radiometricenable'></a>**radiometricenable**
+### **radiometricenable**
 Defines if radio metrics will be reported up via the Radio to Router Interface (R2RI).
 
 *Type:* bool   
@@ -537,7 +537,7 @@ Defines if radio metrics will be reported up via the Radio to Router Interface (
 *Value Range:* [no,yes]   
 *Default Value(s):* no   
 
-###<a name='radiometricreportinterval'></a>**radiometricreportinterval**
+### **radiometricreportinterval**
 Defines the  metric report interval in seconds in support of the R2RI feature.
 
 *Type:* float   
@@ -546,7 +546,7 @@ Defines the  metric report interval in seconds in support of the R2RI feature.
 *Value Range:* [0.100000,60.000000]   
 *Default Value(s):* 1.000000   
 
-###<a name='retrylimit0'></a>**retrylimit0**
+### **retrylimit0**
 Defines the maximum number of retries attempted for category 0.
 
 *Type:* uint8   
@@ -555,7 +555,7 @@ Defines the maximum number of retries attempted for category 0.
 *Value Range:* [0,255]   
 *Default Value(s):* 2   
 
-###<a name='retrylimit1'></a>**retrylimit1**
+### **retrylimit1**
 Defines the maximum number of retries attempted for category 1.
 
 *Type:* uint8   
@@ -564,7 +564,7 @@ Defines the maximum number of retries attempted for category 1.
 *Value Range:* [0,255]   
 *Default Value(s):* 2   
 
-###<a name='retrylimit2'></a>**retrylimit2**
+### **retrylimit2**
 Defines the maximum number of retries attempted for category 2.
 
 *Type:* uint8   
@@ -573,7 +573,7 @@ Defines the maximum number of retries attempted for category 2.
 *Value Range:* [0,255]   
 *Default Value(s):* 2   
 
-###<a name='retrylimit3'></a>**retrylimit3**
+### **retrylimit3**
 Defines the maximum number of retries attempted for category 3.
 
 *Type:* uint8   
@@ -582,7 +582,7 @@ Defines the maximum number of retries attempted for category 3.
 *Value Range:* [0,255]   
 *Default Value(s):* 2   
 
-###<a name='rtsthreshold'></a>**rtsthreshold**
+### **rtsthreshold**
 Defines a threshold in bytes for when RTS/CTS is used as part of the carrier sensing channel access protocol when transmitting unicast packets.
 
 *Type:* uint16   
@@ -591,7 +591,7 @@ Defines a threshold in bytes for when RTS/CTS is used as part of the carrier sen
 *Value Range:* [0,65535]   
 *Default Value(s):* 255   
 
-###<a name='txop0'></a>**txop0**
+### **txop0**
 Defines the transmit opportunity time for category 0.
 
 *Type:* float   
@@ -600,7 +600,7 @@ Defines the transmit opportunity time for category 0.
 *Value Range:* [0.000000,1.000000]   
 *Default Value(s):* 0.000000   
 
-###<a name='txop1'></a>**txop1**
+### **txop1**
 Defines the transmit opportunity time for category 1.
 
 *Type:* float   
@@ -609,7 +609,7 @@ Defines the transmit opportunity time for category 1.
 *Value Range:* [0.000000,1.000000]   
 *Default Value(s):* 0.000000   
 
-###<a name='txop2'></a>**txop2**
+### **txop2**
 Defines the transmit opportunity time for category 2.
 
 *Type:* float   
@@ -618,7 +618,7 @@ Defines the transmit opportunity time for category 2.
 *Value Range:* [0.000000,1.000000]   
 *Default Value(s):* 0.000000   
 
-###<a name='txop3'></a>**txop3**
+### **txop3**
 Defines the transmit opportunity time for category 3.
 
 *Type:* float   
@@ -627,7 +627,7 @@ Defines the transmit opportunity time for category 3.
 *Value Range:* [0.000000,1.000000]   
 *Default Value(s):* 0.000000   
 
-###<a name='unicastrate'></a>**unicastrate**
+### **unicastrate**
 Defines the data rate to be used when transmitting unicast packets. The index (1 through 12) to rate (Mbps) mapping is as follows: [1 2 5.5 11 6 9 12 18 24 36 48 54]. DSS rates [1 2 5.5 11] Mbps are valid when mode is set to 802.11b or 802.11b/g. OFDM rates [6 9 12 18 24 36 48 54] Mbps are valid when mode is set to 802.11a/g or 802.11b/g.
 
 *Type:* uint8   
@@ -636,7 +636,7 @@ Defines the data rate to be used when transmitting unicast packets. The index (1
 *Value Range:* [1,12]   
 *Default Value(s):* 4   
 
-###<a name='wmmenable'></a>**wmmenable**
+### **wmmenable**
 Defines if wireless multimedia mode (WMM) is enabled.
 
 *Type:* bool   
@@ -647,7 +647,7 @@ Defines if wireless multimedia mode (WMM) is enabled.
 
 
 ---
-##<a name='Example XML'></a>Example XML
+## Example XML
 
 IEEE 802.11abg configuration is specified using two files:
    1. NEM definition file
@@ -692,7 +692,7 @@ The mac definition file specifies the model DLL the emulator will load and the d
 ```
 
 ---
-##<a name='Statistics'></a>Available Statistics
+## Statistics
 The below statistics can be accessed using *emanesh*.
 
 Name|Type|Clearable|Description
@@ -863,7 +863,7 @@ Name|Type|Clearable|Description
 |processedUpstreamPackets|uint64|yes||
 
 ---
-##<a name='Statistic Tables'></a>Statistic Tables
+## Statistic Tables
 The below statistics can be accessed using *emanesh*.
 
 Name|Clearable|Description

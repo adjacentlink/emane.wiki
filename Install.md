@@ -2,17 +2,17 @@ The following instructions are for installing EMANE from pre-built distribution 
 
 See the [[Build]] page for information on building EMANE from source.
 
-## <a name='Contents'></a>Contents
-* [Bundles](#Bundles)
-* [RHEL/CentOS 6 (x86_64)](#RHEL/CentOS 6 (x86_64))
-* [RHEL/CentOS 7 (x86_64)](#RHEL/CentOS 7 (x86_64))
-* [Fedora 23 (x86_64)](#Fedora 23 (x86_64))
-* [Fedora 24 (x86_64)](#Fedora 24 (x86_64))
-* [Ubuntu 14.04 LTS (amd64)](#Ubuntu 14.04 LTS (amd64))
-* [Ubuntu 16.04 LTS (amd64)](#Ubuntu 16.04 LTS (amd64))
-* [Package Signature](#Package Signature)
+## Contents
+* [Bundles](#bundles)
+* [RHEL/CentOS 6 (x86_64)](#rhelcentos-6-(x86_64))
+* [RHEL/CentOS 7 (x86_64)](#rhelcentos-7-(x86_64))
+* [Fedora 23 (x86_64)](#fedora-23-(x86_64))
+* [Fedora 24 (x86_64)](#fedora-24-(x86_64))
+* [Ubuntu 14.04 LTS (amd64)](#ubuntu-14.04-lts-(amd64))
+* [Ubuntu 16.04 LTS (amd64)](#ubuntu-16.04-lts-(amd64))
+* [Package Signature](#package-signature)
 
-## <a name='Bundles'></a>Bundles
+## Bundles
 
 Pre-built packages for popular distributions are bundled together for convenience. [[Package Signature](#Package Signature)]
 
@@ -25,7 +25,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 |Ubuntu 14.04   |amd64 |[emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz)|8cf5586f117d3d225d928f694688c34de1103877|
 |Ubuntu 16.04   |amd64 |[emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz](https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz)|26189db45377fb52100d02658388c084c8a2b0e7|
 
-## <a name='RHEL/CentOS 6 (x86_64)'></a>RHEL/CentOS 6 (x86_64)
+## RHEL/CentOS 6 (x86_64)
 
 1. Get the latest EMANE bundle:
 
@@ -42,7 +42,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 # yum install $(ls | grep -v debuginfo)
 ```
 
-## <a name='RHEL/CentOS 7 (x86_64)'></a>RHEL/CentOS 7 (x86_64)
+## RHEL/CentOS 7 (x86_64)
 
 1. Get the latest EMANE bundle:
 
@@ -59,7 +59,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 # yum install $(ls | grep -v debuginfo)
 ```
 
-## <a name='Fedora 23 (x86_64)'></a>Fedora 23 (x86_64)
+## Fedora 23 (x86_64)
 
 1. Get the latest EMANE bundle:
 
@@ -75,7 +75,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 # dnf install $(ls | grep -v debuginfo)
 ```
 
-## <a name='Fedora 24 (x86_64)'></a>Fedora 24 (x86_64)
+## Fedora 24 (x86_64)
 
 1. Get the latest EMANE bundle:
 
@@ -91,7 +91,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 # dnf install $(ls | grep -v debuginfo)
 ```
 
-## <a name='Ubuntu 14.04 LTS (amd64)'></a>Ubuntu 14.04 LTS (amd64)
+## Ubuntu 14.04 LTS (amd64)
 
 1. Get the latest EMANE bundle:
 
@@ -108,7 +108,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 # apt-get install -f
 ```
 
-## <a name='Ubuntu 16.04 LTS (amd64)'></a>Ubuntu 16.04 LTS (amd64)
+## Ubuntu 16.04 LTS (amd64)
 
 1. Get the latest EMANE bundle:
 
@@ -126,7 +126,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 ```
 
 
-## <a name='Package Signature'>Package Signature
+## Package Signature
 
 All packages built by Adjacent Link LLC are signed with the following [key](https://adjacentlink.com/downloads/emane/RPM-GPG-KEY-adjacentlink):
 

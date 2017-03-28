@@ -2,14 +2,14 @@ The following instructions are for building distribution packages from EMANE sou
 
 See the [[Install]] page for information on installing EMANE from pre-built packages.
 
-## <a name='Contents'></a>Contents
-* [General Build Instructions](#General Build Instructions)
-* [RHEL/CentOS 6](#RHELCentOS 6)
-* [RHEL/CentOS 7](#RHELCentOS 7)
-* [Fedora 23/24](#Fedora 23/24)
-* [Ubuntu 14.04/16.04 LTS](#Ubuntu 14.04/16.04 LTS)
+## Contents
+* [General Build Instructions](#general-build-instructions)
+* [RHEL/CentOS 6](#rhelcentos-6)
+* [RHEL/CentOS 7](#rhelcentos-7)
+* [Fedora 23/24](#fedora-2324)
+* [Ubuntu 14.04/16.04 LTS](#ubuntu-14.0416.04-lts)
 
-## <a name='General Build Instructions'></a>General Build Instructions
+## General Build Instructions
 
 The general steps to build EMANE are the same across all distributions.
 
@@ -38,7 +38,7 @@ The general steps to build EMANE are the same across all distributions.
 # ./autogen.sh && ./configure --prefix=/usr && make install
 ```
 
-## <a name='RHELCentOS 6'></a>RHEL/CentOS 6
+## RHEL/CentOS 6
 
 1. Create a devtools-2 repo (required for C++11 support). Place the following lines in */etc/yum.repos.d/devtools-2.repo*:
 
@@ -85,7 +85,7 @@ python-devel python-lxml python-setuptools rpm-build make
 # sudo yum install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
 ```
 
-## <a name='RHELCentOS 7'></a>RHEL/CentOS 7
+## RHEL/CentOS 7
 
 1. Install EMANE build dependencies and tools:
  
@@ -123,7 +123,7 @@ make gcc-c++
 ```
 
 
-## <a name='Fedora 23/24'></a>Fedora 23/24
+## Fedora 23/24
 
 1. Install EMANE build dependencies:
  
@@ -154,7 +154,7 @@ python-setuptools git make
 ```
 
 
-## <a name='Ubuntu 14.04/16.04 LTS'></a>Ubuntu 14.04/16.04 LTS
+## Ubuntu 14.04/16.04 LTS
 
 1. Install EMANE build dependencies:
  

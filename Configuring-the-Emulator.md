@@ -1,4 +1,4 @@
-## <a name='Contents'></a>Contents
+## Contents
 * [Configuration Parameters](#configuration-parameters)
 
 ---
