@@ -14,7 +14,7 @@ See the [[Build]] page for information on building EMANE from source.
 
 ## Bundles
 
-Pre-built packages for popular distributions are bundled together for convenience. [[Package Signature](#Package Signature)]
+Pre-built packages for popular distributions are bundled together for convenience. [[Package Signature](#package-signature)]
 
 | Distro        | Arch | Bundle                                        | sha1sum |
 |---------------|------|-----------------------------------------------|---------|

@@ -9,23 +9,23 @@
 ---
 ## Features
 
-The TDMA radio model implements a generic TDMA scheme that supports [TDMA schedule](#TDMA Schedule) distribution and updates in realtime using [events](#Sending a TDMA Schedule). The TDMA radio model supports the following features:
+The TDMA radio model implements a generic TDMA scheme that supports [TDMA schedule](#tdma-schedule) distribution and updates in realtime using [events](#sending-a-tdma-schedule). The TDMA radio model supports the following features:
 
-1. Supports TDMA schedule [definition](#Defining a TDMA Schedule) including [slot size](#Timing and Slot Size), slot overhead, frame size as well as per slot datarate, frequency, power, service class and optional destination.
+1. Supports TDMA schedule [definition](#defining-a-tdma-schedule) including [slot size](#timing-and-slot-size), slot overhead, frame size as well as per slot datarate, frequency, power, service class and optional destination.
 
-2. Supports [priority queues](#Queuing) which map user traffic based on DSCP. Outbound messages are dequeued FIFO based on slot service class queue mapping and a highest to lowest priority queue search, if necessary.
+2. Supports [priority queues](#queuing) which map user traffic based on DSCP. Outbound messages are dequeued FIFO based on slot service class queue mapping and a highest to lowest priority queue search, if necessary.
 
-3. Supports [fragmentation](#Fragmentation) and [reassembly](#Fragment Reassembly) of large outbound messages based on per slot datarates.
+3. Supports [fragmentation](#fragmentation) and [reassembly](#fragment-reassembly) of large outbound messages based on per slot datarates.
 
-4. Supports [aggregation](#Aggregation) of smaller outbound messages into larger over-the-air messages.
+4. Supports [aggregation](#aggregation) of smaller outbound messages into larger over-the-air messages.
 
 5. Supports [[flow control|Flow Control]].
 
-6. Supports user defined [Packet Completion Rate](#Packet Completion Rate) curves as a function of SINR.
+6. Supports user defined [Packet Completion Rate](#packet-completion-rate) curves as a function of SINR.
 
 ### Queuing
 
-The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for all queues. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. The packet selected for discard will be the oldest packet where no portion of the packet has been transmitted due to [fragmentation](#Fragmentation). If all packets in the queue have had a portion transmitted, then the oldest packet is discarded regardless of fragmentation state. 
+The TDMA model classifies user traffic into four categories which map to four queues. Traffic is assigned to a queue based on downstream packet priority. The [queue.depth](\#queue.depth) configuration parameter controls the queue depth for all queues. All queues will overflow, dropping the oldest packet when an enqueue operation occurs on a queue at max queue depth. The packet selected for discard will be the oldest packet where no portion of the packet has been transmitted due to [fragmentation](#fragmentation). If all packets in the queue have had a portion transmitted, then the oldest packet is discarded regardless of fragmentation state. 
 
 The Virtual Transport and Raw Transport use DSCP as downstream packet priority.
 

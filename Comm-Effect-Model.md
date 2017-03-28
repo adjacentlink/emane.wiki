@@ -21,7 +21,7 @@ The Comm Effect utility model provides the ability to define the following netwo
 
  * Broadcast Bitrate: The bitrate for packets destined for the NEM broadcast address.
 
-The network impairments defined above can be controlled via two mechanisms: Comm Effect Events and [static filter](#Static Filters) based impairments.
+The network impairments defined above can be controlled via two mechanisms: Comm Effect Events and [static filter](#static-filters) based impairments.
 
 --
 ## Static Filters
