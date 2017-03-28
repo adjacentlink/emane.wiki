@@ -66,7 +66,7 @@ and provides [[python modules|EMANE Shell]] to allow you to create your own even
  * emanesh.events.PathlossEvent
 
 ---
-##<a name='Additional Plugins'></a>Additional Plugins
+## Additional Plugins
 
 *Have an open source EMANE plugin that you would like us to link to or would you like to sponsor the development of an open source radio model?*
 
