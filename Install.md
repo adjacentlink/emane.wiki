@@ -29,101 +29,101 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 1. Get the latest EMANE bundle:
 
- ```
-# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el6.x86_64.tar.gz
-```
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el6.x86_64.tar.gz
+    ```
 
 2. Install EMANE from a pre-built bundle:
 
-  ```
-# tar zxvf emane-1.0.1-release-1.el6.x86_64.tar.gz
-# cd emane-1.0.1-release-1/rpms/el6/x86_64
-# yum install epel-release
-# yum install $(ls | grep -v debuginfo)
-```
+    ```
+    # tar zxvf emane-1.0.1-release-1.el6.x86_64.tar.gz
+    # cd emane-1.0.1-release-1/rpms/el6/x86_64
+    # yum install epel-release
+    # yum install $(ls | grep -v debuginfo)
+    ```
 
 ## RHEL/CentOS 7 (x86_64)
 
 1. Get the latest EMANE bundle:
 
- ```
-# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el7.x86_64.tar.gz
-```
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.el7.x86_64.tar.gz
+    ```
 
 2. Install EMANE from a pre-built bundle:
 
-  ```
-# tar zxvf emane-1.0.1-release-1.el7.x86_64.tar.gz
-# cd emane-1.0.1-release-1/rpms/el7/x86_64
-# yum install epel-release
-# yum install $(ls | grep -v debuginfo)
-```
+    ```
+    # tar zxvf emane-1.0.1-release-1.el7.x86_64.tar.gz
+    # cd emane-1.0.1-release-1/rpms/el7/x86_64
+    # yum install epel-release 
+    # yum install $(ls | grep -v debuginfo)
+   ```
 
 ## Fedora 23 (x86_64)
 
 1. Get the latest EMANE bundle:
 
- ```
-# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f23.x86_64.tar.gz
-```
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f23.x86_64.tar.gz
+    ```
 
 2. Install EMANE from a pre-built bundle:
 
-  ```
-# tar zxvf emane-1.0.1-release-1.f23.x86_64.tar.gz 
-# cd emane-1.0.1-release-1/rpms/f23/x86_64
-# dnf install $(ls | grep -v debuginfo)
-```
+    ```
+    # tar zxvf emane-1.0.1-release-1.f23.x86_64.tar.gz 
+    # cd emane-1.0.1-release-1/rpms/f23/x86_64
+    # dnf install $(ls | grep -v debuginfo)
+    ```
 
 ## Fedora 24 (x86_64)
 
 1. Get the latest EMANE bundle:
 
- ```
-# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f24.x86_64.tar.gz
-```
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.f24.x86_64.tar.gz
+    ```
 
 2. Install EMANE from a pre-built bundle:
 
-  ```
-# tar zxvf emane-1.0.1-release-1.f24.x86_64.tar.gz 
-# cd emane-1.0.1-release-1/rpms/f24/x86_64
-# dnf install $(ls | grep -v debuginfo)
-```
+    ```
+    # tar zxvf emane-1.0.1-release-1.f24.x86_64.tar.gz 
+    # cd emane-1.0.1-release-1/rpms/f24/x86_64
+    # dnf install $(ls | grep -v debuginfo)
+    ```
 
 ## Ubuntu 14.04 LTS (amd64)
 
 1. Get the latest EMANE bundle:
 
- ```
-# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz
-```
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz
+    ```
 
 2. Install EMANE from a pre-built bundle:
 
-  ```
-# tar zxvf emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz 
-# cd emane-1.0.1-release-1/debs/ubuntu-14_04/amd64
-# dpkg -i *.deb
-# apt-get install -f
-```
+    ```
+    # tar zxvf emane-1.0.1-release-1.ubuntu-14_04.amd64.tar.gz 
+    # cd emane-1.0.1-release-1/debs/ubuntu-14_04/amd64
+    # dpkg -i *.deb
+    # apt-get install -f
+    ```
 
 ## Ubuntu 16.04 LTS (amd64)
 
 1. Get the latest EMANE bundle:
 
- ```
-# wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz
-```
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz
+    ```
 
 2. Install EMANE from a pre-built bundle:
 
-  ```
-# tar zxvf emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz 
-# cd emane-1.0.1-release-1/debs/ubuntu-16_04/amd64
-# dpkg -i *.deb
-# apt-get install -f
-```
+    ```
+    # tar zxvf emane-1.0.1-release-1.ubuntu-16_04.amd64.tar.gz 
+    # cd emane-1.0.1-release-1/debs/ubuntu-16_04/amd64
+    # dpkg -i *.deb
+    # apt-get install -f
+    ```
 
 
 ## Package Signature
