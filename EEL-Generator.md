@@ -34,61 +34,55 @@ There are four EEL sentence parsing plugins:
 
     *\<time\> nem:\<Id\> pathloss nem:\<Id\>,\<pathloss\>\[,\<reversePathloss\>\] \[nem:\<Id\>,\<pathloss\>\[,\<reversePathloss\>\]\]...*
 
-  Where,
-
-  *pathoss* is the pathloss in dB  
-  *reversePathloss* is the reverse pathloss in dB
+   Where,  
+   *pathoss* is the pathloss in dB  
+   *reversePathloss* is the reverse pathloss in dB
 
 2. Location Parser - Parses location sentences and builds the resulting event.
 
-  *\<time\> nem:\<Id\> location gps \<latitude\>,\<longitude\>,\<altitude\>\[,msl|agl\]*
+    *\<time\> nem:\<Id\> location gps \<latitude\>,\<longitude\>,\<altitude\>\[,msl|agl\]*
 
-  Where,
+    Where,  
+    *latitude* is the latitude in degrees  
+    *longitude* is the longitude in degrees  
+    *altitude* is the altitude in meters
 
-  *latitude* is the latitude in degrees  
-  *longitude* is the longitude in degrees  
-  *altitude* is the altitude in meters
+    *\<time\> nem:\<Id\> orientation \<pitch\>,\<roll\>,\<yaw\>*
 
-  *\<time\> nem:\<Id\> orientation \<pitch\>,\<roll\>,\<yaw\>*
+    Where,  
+    *pitch* is the pitch in degrees  
+    *roll* is the roll in degrees  
+    *yaw* is the yaw in degrees
 
-  Where,
+    *\<time\> nem:\<Id\> velocity \<azimuth\>,\<elevation\>,\<magnitude\>*
 
-  *pitch* is the pitch in degrees  
-  *roll* is the roll in degrees  
-  *yaw* is the yaw in degrees
-
-  *\<time\> nem:\<Id\> velocity \<azimuth\>,\<elevation\>,\<magnitude\>*
-
-  Where,
-
-  *azimuth* is the azimuth in degrees  
-  *elevation* is the elevation in degrees  
-  *magnitude* is the mgnitude in meters/second  
+    Where,  
+    *azimuth* is the azimuth in degrees  
+    *elevation* is the elevation in degrees  
+    *magnitude* is the mgnitude in meters/second  
 
 3. Antenna Profile Parser - Parses antenna profile sentences and builds the resulting event.
 
-  *\<time\> nem:\<Id\> antennaprofile \<profileId\>,\<azimuth\>,\<elevation\>*
+    *\<time\> nem:\<Id\> antennaprofile \<profileId\>,\<azimuth\>,\<elevation\>*
 
-  Where,
-
-  *profileId* is the antenna profile id  
-  *azimuth* is the antenna azimuth in degrees  
-  *elevation* is the antenna elevation degrees
+    Where,  
+   *profileId* is the antenna profile id  
+   *azimuth* is the antenna azimuth in degrees  
+   *elevation* is the antenna elevation degrees
 
 4. Comm Effect Parser - Parses comm effect sentences and builds the resulting event.
 
-  *\<time\> nem:\<Id\> commeffect nem:\<Id\>,\<CommEffectEntryList\> \[nem:\<Id\>,\<CommEffectEntryList\>\]...*
+    *\<time\> nem:\<Id\> commeffect nem:\<Id\>,\<CommEffectEntryList\> \[nem:\<Id\>,\<CommEffectEntryList\>\]...*
 
-  *CommEffectEntryList := \<latencySeconds\>,\<jitterSeconds\>,\<probabilityLoss\>,\<probabilityDuplication\>,\<unicastBitRate\>,\<multicastBitRate\>*
+    *CommEffectEntryList := \<latencySeconds\>,\<jitterSeconds\>,\<probabilityLoss\>,\<probabilityDuplication\>,\<unicastBitRate\>,\<multicastBitRate\>*
 
-  Where,
-
-  *latencySeconds* is the latency seconds (float)  
-  *jitterSeconds* is the jitter seconds (float)  
-  *probabilityLoss* is the probability of loss (float)  
-  *probabilityDuplication* is the probability of duplication (float)  
-  *unicastBitRate* is the unicast bit rate in bits/second (uint64)  
-  *multicastBitRate* is the multicast bit rate in bits/second (uint64)
+    Where,  
+    *latencySeconds* is the latency seconds (float)  
+    *jitterSeconds* is the jitter seconds (float)  
+    *probabilityLoss* is the probability of loss (float)  
+    *probabilityDuplication* is the probability of duplication (float)  
+    *unicastBitRate* is the unicast bit rate in bits/second (uint64)  
+    *multicastBitRate* is the multicast bit rate in bits/second (uint64)
 
 ### Example Sentences
 
