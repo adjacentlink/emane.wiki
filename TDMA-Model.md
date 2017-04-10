@@ -73,11 +73,11 @@ The TDMA model uses three units to describe time allocation: *slot*, *frame* and
 
 The TDMA model receives a schedule via TDMA Schedule events. There are two types of TDMA schedules: *full* and *update*. A full TDMA schedule defines the TDMA structure in use along with assigning per NEM transmit, receive and idle slots. The TDMA structure defines:
 
- * Slot size in microseconds
- * Slot overhead in microseconds
- * Number of slots per frame
- * Number of frames per multiframe
- * Transceiver bandwidth in Hz
+   * Slot size in microseconds
+   * Slot overhead in microseconds
+   * Number of slots per frame
+   * Number of frames per multiframe
+   * Transceiver bandwidth in Hz
 
 An update TDMA schedule changes slot assignment information for an NEM but does not change the TDMA structure.
 
@@ -98,12 +98,12 @@ A TDMA Schedule is defined using XML. The XML [schema](https://github.com/adjace
  5. For an update schedule, any additional frequencies used by an NEM are added to the FOI frequency set cached since the last full schedule and sent to the physical layer.
  6. Reception of a full schedule resets all TDMA schedule information.
  7. TDMA model instances can reject schedules that contains errors. Acceptance and rejection of a schedule is conveyed using the following statistics:
-  * scheduler.scheduleAcceptFull
-  * scheduler.scheduleAcceptUpdate
-  * scheduler.scheduleRejectFrameIndexRange
-  * scheduler.scheduleRejectSlotIndexRange
-  * scheduler.scheduleRejectUpdateBeforeFull
-  * scheduler.scheduleRejectOther
+    * scheduler.scheduleAcceptFull
+    * scheduler.scheduleAcceptUpdate
+    * scheduler.scheduleRejectFrameIndexRange
+    * scheduler.scheduleRejectSlotIndexRange
+    * scheduler.scheduleRejectUpdateBeforeFull
+    * scheduler.scheduleRejectOther
  8. Only NEMs referenced within a schedule XML file receive events when using `emaneevent-tdmaschedule`. As such, all NEMs within the scenario utilizing the TDMA model must be referenced within a full schedule.
  9. Reception of a full or update schedule containing one or more errors will cause a TDMA model instance to flush all schedule information, resetting to its initial state of having no schedule.
 
