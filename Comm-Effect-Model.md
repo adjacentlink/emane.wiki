@@ -23,7 +23,6 @@ The Comm Effect utility model provides the ability to define the following netwo
 
 The network impairments defined above can be controlled via two mechanisms: Comm Effect Events and [static filter](#static-filters) based impairments.
 
---
 ## Static Filters
 In addition to the event based network impairments, the Comm Effect model provides the ability to define static filters to control network impairments. Filters are defined via an XML configuration file and have the following characteristics:
 
@@ -31,14 +30,14 @@ In addition to the event based network impairments, the Comm Effect model provid
 
 2. Currently only IPv4 Ethernet packet filter targets are supported. The target element has the following format within the filter XML file:
 
-  ```xml
-<target>
-<ipv4 src=’0.0.0.0’ dst=’0.0.0.0’ len=’0’ ttl=’0’ tos=’0’>
-<udp sport=’0’ dport=’0’/>
-<protocol type=’0’/>
-</ipv4>
-</target>
-```
+    ```xml
+    <target>
+      <ipv4 src=’0.0.0.0’ dst=’0.0.0.0’ len=’0’ ttl=’0’ tos=’0’>
+      <udp sport=’0’ dport=’0’/>
+      <protocol type=’0’/>
+      </ipv4>
+    </target>
+    ```
 
 3. All of the IPv4 attributes are optional:
 
@@ -48,45 +47,46 @@ In addition to the event based network impairments, the Comm Effect model provid
     4. ttl - Time to live in IPv4 header. Valid range 0 - 255, where 0 implies don’t care.
     5. tos - Type of Service/Differentiated Services in IPv4 header. Valid range 0 - 255, where 0 implies don’t care.
 
-  In addition, a filter can be defined via the IPv4 protocol field in the header. The communication protocol can be defined by name or numerical value. Currently, udp is the only protocol that can be defined by name. All other protocols must be identified via numerical value.
+    In addition, a filter can be defined via the IPv4 protocol field in the header. The communication protocol can be defined by name or numerical value. Currently, udp is the only protocol that can be defined by name. All other protocols must be identified via numerical value.
 
-  1. udp - Used to identify UDP protocol by name. When using this mechanism to define the udp
+    1. udp - Used to identify UDP protocol by name. When using this mechanism to define the udp
 protocol, sport and/or dport can also be identified for the udp protocol header. The valid range
 for sport and dport are 0 to 65535, where 0 implies don’t care.  
 
-      ```xml
-<target>
-<ipv4 dst=’224.1.2.3’>
-<udp sport=’12345’ dport=’12346’/>
-</ipv4>
-</target>
-```
+        ```xml
+        <target>
+          <ipv4 dst=’224.1.2.3’>
+            <udp sport=’12345’ dport=’12346’/>
+          </ipv4>
+        </target>
+        ```
 
     2. protocol - Used when identifying the communication protocol based on numerical value. The type
 attribute identifies the numerical value for the IPv4 communication protocol with a valid range
 from 0 to 255.
-      ```xml
-<target>
-<ipv4 dst=’224.1.2.3’/>
-<protocol type=’89’/>
-</ipv4>
-</target>
-```
+
+        ```xml
+        <target>
+          <ipv4 dst=’224.1.2.3’>
+            <protocol type=’89’/>
+          </ipv4>
+        </target>
+       ```
 
 4. Each filter is assigned static network impairments (loss, latency, jitter, duplicates, unicastbitrate and broadcastbitrate).
 
-  ```xml
-<effect>
-<loss>20</loss>;
-<duplicate>0</duplicate>
-<latency sec=’0’ usec=’200000’/>
-<jitter sec=’0’ usec=’0’/>
-<broadcastbitrate>1024</broadcastbitrate>
-<unicastbitrate>8096</unicastbitrate>
-</effect>
-```
+    ```xml
+    <effect>
+      <loss>20</loss>
+      <duplicate>0</duplicate>
+      <latency sec=’0’ usec=’200000’/>
+      <jitter sec=’0’ usec=’0’/>
+      <broadcastbitrate>1024</broadcastbitrate>
+      <unicastbitrate>8096</unicastbitrate>
+    </effect>
+   ```
 
-  The effect element has the following format:
+    The effect element has the following format:
     1. loss - The loss 0 to 100 in percentage to be applied to the packets that match the associated target.
     2. duplicate - The duplicates 0 to 100 in percentage to be applied to the packets that match the associated target.
     3. latency - The fixed average delay to be applied to the packets that match the associated target.  
@@ -102,65 +102,65 @@ from 0 to 255.
 
 6. Filter ordering determines the network impairment, and as such, more specific filters should be defined first. Each received packet is evaluated against the defined filters in order and the first match determines the impairment to be applied. In the below example, a packet as it is received by a node will be evaluated against each of the four filters (OSPF, TOS, UDP, DEFAULT) in order and the respective effect will be applied based on the first match. It should be noted that the inclusion of the DEFAULT filter should only be used when Comm Effect events are not being utilized since the filters take precedence. When filters are used in conjunction with Comm Effect events, the event driven impairments serve as the default effect for all packets that do not match a filter target.
 
-  ```xml
-<?xml version='1.0' encoding='UTF-8'?>
-<!DOCTYPE commeffect SYSTEM "file:///usr/share/emane/dtd/commeffectfilters.dtd">
-<commeffect>
-<filter>
-  <description>OSPF Packets</description>
-  <target>
-    <ipv4>
-      <protocol type="89"/>
-    </ipv4>
-  </target>
-  <effect>
-    <loss>0</loss>
-    <duplicate>0</duplicate>
-    <latency sec='0' usec='0'/>
-    <jitter sec='0' usec='0'/>
-  </effect>
-</filter>
-<filter>
-  <description>TOS (Type of Service) = 192</description>
-  <target>
-    <ipv4 tos='192'>
-    </ipv4>
-  </target>
-  <effect>
-    <loss>10</loss>
-    <duplicate>150</duplicate>
-    <latency sec='0' usec='100000'/>
-    <jitter sec='0' usec='0'/>
-  </effect>
-</filter>
-<filter>
-  <description>UDP Multicast (destination address = 224.1.2.3 and destination port = 12345)</description>
-  <target>
-    <ipv4 dst='224.1.2.3'>
-      <udp dport='12345'/>
-    </ipv4>
-  </target>
-  <effect>
-    <loss>20</loss>
-    <duplicate>0</duplicate>
-    <latency sec='0' usec='200000'/>
-    <jitter sec='0' usec='0'/>
-  </effect>
-</filter>
-<filter>
-  <description>DEFAULT:  All Other Packets</description>
-  <target/>
-  <effect>
-    <loss>40</loss>
-    <duplicate>30</duplicate>
-    <latency sec='0' usec='600000'/>
-    <jitter sec='0' usec='100000'/>
-    <broadcastbitrate>8096</broadcastbitrate>
-    <unicastbitrate>8096</unicastbitrate>
-  </effect>
-</filter>
-</commeffect>
-```
+    ```xml
+    <?xml version='1.0' encoding='UTF-8'?>
+    <!DOCTYPE commeffect SYSTEM "file:///usr/share/emane/dtd/commeffectfilters.dtd">
+    <commeffect>
+    <filter>
+      <description>OSPF Packets</description>
+      <target>
+        <ipv4>
+          <protocol type="89"/>
+        </ipv4>
+      </target>
+      <effect>
+        <loss>0</loss>
+        <duplicate>0</duplicate>
+        <latency sec='0' usec='0'/>
+        <jitter sec='0' usec='0'/>
+      </effect>
+    </filter>
+    <filter>
+      <description>TOS (Type of Service) = 192</description>
+      <target>
+        <ipv4 tos='192'>
+        </ipv4>
+      </target>
+      <effect>
+        <loss>10</loss>
+        <duplicate>150</duplicate>
+        <latency sec='0' usec='100000'/>
+        <jitter sec='0' usec='0'/>
+      </effect>
+    </filter>
+    <filter>
+      <description>UDP Multicast (destination address = 224.1.2.3 and destination port = 12345)</description>
+      <target>
+        <ipv4 dst='224.1.2.3'>
+          <udp dport='12345'/>
+        </ipv4>
+      </target>
+      <effect>
+        <loss>20</loss>
+        <duplicate>0</duplicate>
+        <latency sec='0' usec='200000'/>
+        <jitter sec='0' usec='0'/>
+      </effect>
+    </filter>
+    <filter>
+      <description>DEFAULT:  All Other Packets</description>
+      <target/>
+      <effect>
+        <loss>40</loss>
+        <duplicate>30</duplicate>
+        <latency sec='0' usec='600000'/>
+        <jitter sec='0' usec='100000'/>
+        <broadcastbitrate>8096</broadcastbitrate>
+        <unicastbitrate>8096</unicastbitrate>
+      </effect>
+    </filter>
+    </commeffect>
+    ```
 
 ---
 ## Configuration Parameters
