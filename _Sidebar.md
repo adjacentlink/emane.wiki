@@ -27,5 +27,6 @@
    * [[emaneeventd|Man Page emaneeventd]]
 * [[Building Packages|Build]]
 * [[Installing Packages|Install]]
+* [Developer Documentation](https://adjacentlink.com/documentation/emane/v1.0.1)
 * [[FAQ]]
 * [[Copyright]]
