@@ -22,8 +22,8 @@ For each received packet, the physical layer computes the receiver power associa
 
 Where,
 
-*txPower* is provided by the transmitter via the Common PHY Header  
-*txAntennaGain* is provided by the transmitter via the Common PHY Header or via an Antenna Profile event  
+*txPower* is provided by the transmitter via the [Common PHY Header](https://github.com/adjacentlink/emane/blob/master/src/libemane/commonphyheader.proto)  
+*txAntennaGain* is provided by the transmitter via the [Common PHY Header](https://github.com/adjacentlink/emane/blob/master/src/libemane/commonphyheader.proto) or via an Antenna Profile event  
 *rxAntennaGain* is provided via the [*fixedantennagain*](#fixedantennagain) and [*fixedantennagainenable*](#fixedantennagainenable) configuration parameters or via an Antenna Profile event  
 *pathloss* is the pathloss between transmitter and receiver determined based on the [*propagationmodel*](#propagationmodel) configuration parameter
 
@@ -42,7 +42,7 @@ For the emulator physical layer, antenna gain for a given NEM is defined via con
 
 #### Fixed Antenna Gain
 
-The fixed antenna gain option provides the ability to specify the antenna gain for a given NEM to be utilized for all transmissions and receptions. To use a fixed antenna gain the  [*fixedantennagainenable*](#fixedantennagainenable) configuration parameter must be set to *on* and the  [*fixedantennagain*](#fixedantennagain) configuration parameter must be set to the floating point antenna gain in dBi. Both of these parameters are optional and the default configuration is to use a fixed antenna gain of 0 dBi. An NEM configured to use a fixed antenna gain utilizes the configured gain as the *rxAntennaGain* for all OTA received packets when computing *rxPower*. For all OTA transmissions, the NEM indicates the use of fixed antenna gain and the gain value within the Common PHY Header which in turn is used as the *txAntennaGain* by all NEMs receiving the OTA packets.
+The fixed antenna gain option provides the ability to specify the antenna gain for a given NEM to be utilized for all transmissions and receptions. To use a fixed antenna gain the  [*fixedantennagainenable*](#fixedantennagainenable) configuration parameter must be set to *on* and the  [*fixedantennagain*](#fixedantennagain) configuration parameter must be set to the floating point antenna gain in dBi. Both of these parameters are optional and the default configuration is to use a fixed antenna gain of 0 dBi. An NEM configured to use a fixed antenna gain utilizes the configured gain as the *rxAntennaGain* for all OTA received packets when computing *rxPower*. For all OTA transmissions, the NEM indicates the use of fixed antenna gain and the gain value within the [Common PHY Header](https://github.com/adjacentlink/emane/blob/master/src/libemane/commonphyheader.proto) which in turn is used as the *txAntennaGain* by all NEMs receiving the OTA packets.
 
 #### Antenna Profile
 
