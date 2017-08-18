@@ -186,7 +186,7 @@ Defines the time in seconds of no RF receptions from a given neighbor before it 
 *Default Value(s):* 60.000000   
 
 ### **pcrcurveuri**
-Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR).
+Defines the URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR).
 
 *Type:* string   
 *Running-State Modifiable:* no   

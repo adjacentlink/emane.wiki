@@ -475,7 +475,7 @@ Defines the neighbor table update interval in seconds.
 *Default Value(s):* 1.000000   
 
 ### **pcrcurveuri**
-Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR).
+Defines the URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR).
 
 *Type:* string   
 *Running-State Modifiable:* no   

@@ -485,7 +485,7 @@ Defines the neighbor timeout in seconds for the neighbor estimation algorithm.
 *Default Value(s):* 30.000000   
 
 ### **pcrcurveuri**
-Defines the absolute URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR) for each data rate.
+Defines the URI of the Packet Completion Rate (PCR) curve file. The PCR curve file contains probability of reception curves as a function of Signal to Interference plus Noise Ratio (SINR) for each data rate.
 
 *Type:* string   
 *Running-State Modifiable:* no   

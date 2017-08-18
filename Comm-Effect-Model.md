@@ -191,7 +191,7 @@ Defines whether promiscuous mode is enabled or not. If promiscuous mode is enabl
 *Default Value(s):* no   
 
 ### **filterfile**
-Defines the absolute URI of the effects filter XML file which contains static filters to control network impairments.
+Defines the URI of the effects filter XML file which contains static filters to control network impairments.
 
 *Type:* string   
 *Running-State Modifiable:* no   

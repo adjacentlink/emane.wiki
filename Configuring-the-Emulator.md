@@ -16,7 +16,7 @@ The following configuration parameters are available to tailor layer functionali
 * [otamanagerttl](\#otamanagerttl)
 
 ### **antennaprofilemanifesturi**
-Absolute URI of the antenna profile manifest to load. The antenna profile manifest contains a list of antenna profile entries. Each entry contains a unique profile identifier, an antenna pattern URI and an antenna blockage URI. This parameter is required when antennaprofileenable is on or if any other NEM participating in the emulation has antennaprofileenable set on, even in the case where antennaprofileenable is off locally.
+URI of the antenna profile manifest to load. The antenna profile manifest contains a list of antenna profile entries. Each entry contains a unique profile identifier, an antenna pattern URI and an antenna blockage URI. This parameter is required when antennaprofileenable is on or if any other NEM participating in the emulation has antennaprofileenable set on, even in the case where antennaprofileenable is off locally.
 
 *Type:* string   
 *Running-State Modifiable:* no   
