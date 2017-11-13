@@ -79,6 +79,10 @@ The TDMA model receives a schedule via TDMA Schedule events. There are two types
    * Number of frames per multiframe
    * Transceiver bandwidth in Hz
 
+
+Slot overhead should be set to account for the various waveform overhead parameters such as synchronization,
+waveform headers, turnaround time, propagation delay, etc.  At a minimum, the *slotoverhead* should be set to the maximum propagation you expect the signal to travel when using location events within your emulation.  For example, if you expect to support ranges out to 10km with the TDMA model, the overhead in the schedule should be set to at least 34 microseconds.  This will ensure the *max amount of data packed in each frame* + *the max propagation delay* will always be less than the *slot size*.  Failure to do so, can result in frames being discarded by the receiver when end of reception crosses the slot boundary.
+
 An update TDMA schedule changes slot assignment information for an NEM but does not change the TDMA structure.
 
 TDMA slots can be assigned as transmit, receive and idle. A transmit slot is assigned a frequency (Hz), power (dBm), class ([0,4]), datarate (bps) and an optional destination NEM. A receive slot is assigned a frequency (Hz). An idle slot has no assignments and indicates an NEM is neither transmitting nor receiving.
