@@ -12,26 +12,7 @@
 ---
 ## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
-* [gpsdconnectionenabled](\#gpsdconnectionenabled)
-* [gpsdcontrolsocket](\#gpsdcontrolsocket)
 * [pseudoterminalfile](\#pseudoterminalfile)
-
-### **gpsdconnectionenabled**
-Enable active connection to GPSd.
-
-*Type:* bool   
-*Running-State Modifiable:* no   
-*Occurrence Range:* [1,1]   
-*Value Range:* [no,yes]   
-*Default Value(s):* no   
-
-### **gpsdcontrolsocket**
-GPSd Control Socket.
-
-*Type:* string   
-*Running-State Modifiable:* no   
-*Occurrence Range:* [1,1]   
-*Default Value(s):* /tmp/gpsd.control   
 
 ### **pseudoterminalfile**
 File to write the name of the created pseudo term.
@@ -49,7 +30,6 @@ File to write the name of the created pseudo term.
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE eventagent SYSTEM "file:///usr/share/emane/dtd/eventagent.dtd">
 <eventagent library="gpsdlocationagent">
-  <param name="gpsdconnectionenabled" value="no"/>
   <param name="pseudoterminalfile" value="/var/lib/gps.pty"/>
 </eventagent>
 ```
