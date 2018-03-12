@@ -92,7 +92,7 @@ stream.
   </nem>
   ````
 
-  Similarly, *transportdeamon* instance element XML supports the same *protocol* configuration item, value set and default. The `emanegentransportxml` script was updated to support generating `emanetransportd` XML containing optional protocol specifications.
+  Similarly, *transportdaemon* instance element XML supports the same *protocol* configuration item, value set and default. The `emanegentransportxml` script was updated to support generating `emanetransportd` XML containing optional protocol specifications.
 
   Functionality was added to the *BoundaryMessageManager* to allow when using TCP, either side of an external transport connection (emane or the application hosting the *TransportManager* instance) to start or stop in any order with automatic reconnection.
 
