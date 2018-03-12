@@ -1,3 +1,140 @@
+### 1.2.1
+
+##### New Features
+
+* [Issue 80](https://github.com/adjacentlink/emane/issues/80): Python module rename/reorg from *emanesh* to *emane*.
+  
+  Renamed the `emanesh` python model to `emane`. Moved all shell related module content to `emane.shell`. Split the former `emanesh.schema` package data into `emane.shell.schema`, `emane.events.schema` and `emane.ota.schema` to hold respective sub-module schema.
+
+  Added the `emane.info` module to provided `__version__` and `__version_info__`. Where, `__version__` is the version string corresponding to PACKAGE_VERSION and `__version_info__` is an integer 3-tuple corresponding to the PACKAGE_VERSION parts.
+
+  Scripts can achieve backward compatibility with the `emanesh` module using try block imports such as:
+
+  ```python
+     try:
+         from emane.events import EventService,PathlossEvent
+     except:
+         from emanesh.events import EventService,PathlossEvent
+  ```
+
+* [Pull 77](https://github.com/adjacentlink/emane/pull/77): Added Nakagami-m fading support to the emulator physical layer. The emulator physical layer supports per source fading model selection that can be modified via fading selection events.
+
+  The following configuration parameters were added:
+
+  1. *fading.model*: One of either `none`,`event` or `nakagami`. Selecting `event` requires fading selection events in order to determine the fading model to use per NEM source. Running-state modifiable.
+
+  2. *fading.nakagami.distance0*: Distance used for lower bound shape selection in meters. Running-state modifiable.
+
+  3. *fading.nakagami.distance1*: Distance used for upper bound shape selection in meters. Running-state modifiable.
+
+  4. *fading.nakagami.m0*: Shape factor to use for distance <  *fading.nakagami.distance0*. Running-state modifiable.
+
+  5. *fading.nakagami.m1*: Shape factor to use for distance >=  *fading.nakagami.distance0* and < *fading.nakagami.distance1*.  Running-state modifiable.
+
+  6. *fading.nakagami.m2*: Shape factor to use for distance >=  *fading.nakagami.distance1*. Running-state modifiable.
+
+  Additional drop table columns were added for fading related drops: *Fade Location*, *Fade Algorithm* and *Fade Select*. Fade Location indicates fading was enabled but source and/or destination location is unknown. Fade Algorithm indicates the selected fading model was unable to calculate receive power due to an internal error. Fade Select indicates no fading model selection was made for the NEM source.
+
+  The physical layer `FadingSelectionInfoTable` table lists the fading model used per NEM source.
+
+  ```
+    nem 1   phy FadingSelectionInfoTable
+    | NEM | Model    |
+    | 2   | none     |
+    | 3   | nakagami |
+  ```
+
+  Note: This table only reflects the fading model used when the *fading.model* configuration parameter is set to `event`.
+
+  The `emaneevent-fadingselection` utility can be used to quickly set the fading model selection of 1 or more NEMs:
+
+  ```
+    emaneevent-fadingselection 1:10 nakagami -i lo
+  ```
+
+  The EEL `fadingselection` sentence parser adds fading selection support to EEL scenarios:
+
+  ```
+    <time> nem:<Id> fadingselection nem:<Id>,'none'|'nakagami'
+      [nem:<Id>,'none'|'nakagami']...
+  ```
+
+* [Pull 75](https://github.com/adjacentlink/emane/pull/75):  Added functionality to the *OTAManager* to allow fragmenting OTA messages based on a configurable MTU value. This functionality allows for emulating waveforms with burst rates greater than what can be supported via the UDP multicast OTA channel.
+
+  Three new configuration items were added to support OTA fragmentation:
+
+    1. *otamanagermtu*: MTU to enforce. Set to 0 to disable fragmentation.
+
+    2. *otamanagerpartcheckthreshold*: Rate in seconds to check if part reassembly efforts should be abandoned due to missing fragments.
+
+    3. *otamanagerparttimeoutthreshold*: Threshold in seconds to wait for another fragment before abandoning a specific packet reassembly.
+
+  An additional column was added to the `OTAChannelPacketCountTable` emulator statistic table to indicate the number of packets dropped by the emulator due to missing one or more fragments broken out by source.
+
+  A new statistic `dropnumOTAChannelUpstreamPacketsDroppedMissingPart` was added to indicate total packets dropped due to missing fragments.
+
+  This functionality breaks OTA message compatibility with previous versions of emane.
+
+* [Pull 75](https://github.com/adjacentlink/emane/pull/75):  Added *BoundaryMessageManager* support for using either UDP or TCP connections when using external transports. OTA support for fragmenting messages means a transport may send/receive a downstream/upstream message that is larger than what can be communicated using UDP wire-level messaging. Configuring the NEM to use TCP allows the transport to communicate messages via a connected
+stream.
+
+  The *protocol* configuration item was added to the platform nem element and can be either: `udp` or `tcp`. The configuration item defaults to `udp`, allowing existing configuration for external transports to remain unchanged.
+
+  ```xml
+  <nem id="1" definition="rfpipenem.xml" transport="external">
+    <param name="platformendpoint" value="10.99.0.100:8201"/>
+    <param name="transportendpoint" value="10.99.0.1:8301"/>
+    <param name="protocol" value="tcp"/>
+    <transport definition="transvirtual.xml">
+      <param name="address" value="10.100.0.1"/>
+      <param name="mask" value="255.255.255.0"/>
+    </transport>
+  </nem>
+  ````
+
+  Similarly, *transportdeamon* instance element XML supports the same *protocol* configuration item, value set and default. The `emanegentransportxml` script was updated to support generating `emanetransportd` XML containing optional protocol specifications.
+
+  Functionality was added to the *BoundaryMessageManager* to allow when using TCP, either side of an external transport connection (emane or the application hosting the *TransportManager* instance) to start or stop in any order with automatic reconnection.
+
+* Python3 packaging improvements.    
+
+  Modified rpm spec and debian control files to support building both *python2-emane* and *python3-emane* as part of the same build process.
+    
+  Modified package install rules to add the python version to all python script file names. With a non-version default sym linked to python2. This allows side by side installation of both *python2-emane* and *python3-emane*. For example:
+
+  * /usr/bin/emanesh-2 -> /usr/bin/emanesh-2.7
+  * /usr/bin/emanesh -> /usr/bin/emanesh-2
+  * /usr/bin/emanesh-3 -> /usr/bin/emanesh-3.6
+    
+  Python3 package build support can be disabled:
+  
+  ```  
+   # make rpm RPMBUILD_ARGS="--without python3"
+  ``` 
+
+  ```
+  # make deb WITHOUT_PYTHON3=1
+  ```  
+
+* TDMA model enhancements.
+
+  Enhanced TDMA radio model message reassembly logic to support reconstruction when encountering out-of-order fragments.
+
+  Added TDMA radio model `RxSlotStatusTable` *Lock* drop reason column to count the number of packets dropped due to receiver lock. When more than one over-the-air message arrives in the same slot, on the same frequency, the receiver    will lock on to the message with the earliest start-of-reception or the first one processed when start-of-reception time is equal.
+
+##### Bugs
+* [Issue 81](https://github.com/adjacentlink/emane/issues/81): Added `make uninstall` functionality to `src/emane/python`.
+* [Issue 79](https://github.com/adjacentlink/emane/issues/79): Added *DownstreamPacket::prependLengthPrefixFramingLong()* method to prepend a 4 byte length prefix frame. Added *UpstreamPacket::stripLengthPrefixFramingLong()* method to strip and return a 4 byte length prefix frame.
+* [Issue 73](https://github.com/adjacentlink/emane/issues/73): Added missing *INETAddr::getPort()* implementation. 
+* [Issue 71](https://github.com/adjacentlink/emane/issues/71): Added logic to *NEMQueuedLayer::processWorkQueue()* to continue when *epoll_wait* interrupted by a signal handler.
+* [Issue 70](https://github.com/adjacentlink/emane/issues/70): Reserved via name change and initialized existing unused member to preserve ABI.
+* [Issue 68](https://github.com/adjacentlink/emane/issues/68): Added missing throw for *makeException* statements.
+* [Issue 66](https://github.com/adjacentlink/emane/issues/66): Added logic to *ControlPortService* to close a session socket on a non-zero return from *ControlPortSession::process()*.
+* [Issue 65](https://github.com/adjacentlink/emane/issues/65): Removed absolute path requirement from parameter descriptions that allow relative path.
+* [Issue 64](https://github.com/adjacentlink/emane/issues/64): Removed flag suppressing DTD validation errors during CommEffect filter file parsing.
+
+---
+
 ### 1.0.1
 
 ##### New Features
@@ -7,12 +144,12 @@
 
   The target `emulator` can be used to query emulator level items, the target `*` now means all NEMS and the emulator, and a new target `nems` means all NEMs:
 
- Get the mac config from all nems
+  Get the mac config from all nems
   ```
   [emanesh (host:47000)] ## get config nems mac
   ```
 
- Get the stats from all nem components and the emulator:
+  Get the stats from all nem components and the emulator:
   ```
   [emanesh (localhost:47000)] ## get stat * all
   ```
@@ -40,8 +177,9 @@
   Added an Event Channel event count statistic table to track the number of rx and tx events per emulator/generator instance (using emulator/generator UUID). The event count table tracks events, where it is possible to have more than one event in a single event channel message:
   * EventChannelEventCountTable
 
- The number of allowed rows in the `EventChannelEventCountTable` is controlled by a new emulator (platform xml) configuration item which defaults to 0, meaning do not populate the table:
+  The number of allowed rows in the `EventChannelEventCountTable` is controlled by a new emulator (platform xml) configuration item which defaults to 0, meaning do not populate the table:
   * stats.event.maxeventcountrows
+
 * [Issue 49](https://github.com/adjacentlink/emane/issues/49): Modified *UpstreamPacket* and *DownstreamPacket* implementation to use reference counted shared data store for packet data.
 * [Issue 50](https://github.com/adjacentlink/emane/issues/50): Added a new *FileDescriptorServiceProvider* API that allows for adding arbitrary file descriptors for functor queue processing.
 
