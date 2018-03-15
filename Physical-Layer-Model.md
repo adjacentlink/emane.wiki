@@ -104,6 +104,12 @@ Regardless of [*noisemode*](#noisemode), the radio model will only receive the p
 ## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [bandwidth](\#bandwidth)
+* [fading.model](\#fadingmodel)
+* [fading.nakagami.distance0](\#fadingnakagamidistance0)
+* [fading.nakagami.distance1](\#fadingnakagamidistance1)
+* [fading.nakagami.m0](\#fadingnakagamim0)
+* [fading.nakagami.m1](\#fadingnakagamim1)
+* [fading.nakagami.m2](\#fadingnakagamim2)
 * [fixedantennagain](\#fixedantennagain)
 * [fixedantennagainenable](\#fixedantennagainenable)
 * [frequency](\#frequency)
@@ -128,6 +134,60 @@ Defines receiver bandwidth in Hz and also serves as the default bandwidth for OT
 *Occurrence Range:* [1,1]   
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 1000000   
+
+### **fading.model**
+Defines the fading model: none, event, nakagami.
+
+*Type:* string   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Default Value(s):* none   
+*Regex:* ^(none|event|nakagami)$
+
+### **fading.nakagami.distance0**
+Defines the distance in meters used for lower bound shape selection.
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 100.000000   
+
+### **fading.nakagami.distance1**
+Defines the distance in meters used for upper bound shape selection.
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 250.000000   
+
+### **fading.nakagami.m0**
+Defines the shape factor to use for distance < fading.nakagami.distance0.
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [0.500000,DOUBLE_MAX]   
+*Default Value(s):* 0.750000   
+
+### **fading.nakagami.m1**
+Defines the shape factor to use for distance >= fading.nakagami.distance0 and < fading.nakagami.distance1.
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [0.500000,DOUBLE_MAX]   
+*Default Value(s):* 1.000000   
+
+### **fading.nakagami.m2**
+Defines the shape factor to use for distance >= fading.nakagami.distance1.
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [0.500000,DOUBLE_MAX]   
+*Default Value(s):* 200.000000   
 
 ### **fixedantennagain**
 Defines the antenna gain in dBi and is valid only when fixedantennagainenable is enabled.
