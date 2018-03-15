@@ -1,7 +1,9 @@
 ## Contents
 * [Configuration Parameters](#configuration-parameters)
-
+* [Statistics](#statistics)
+* [Statistic Tables](#statistic-tables)
 ---
+
 ## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [antennaprofilemanifesturi](\#antennaprofilemanifesturi)
@@ -158,5 +160,27 @@ OTA channel max packet count table rows.
 
 
 
+---
+## Statistics
+The below statistics can be accessed using *emanesh*.
 
+Name|Type|Clearable|Description
+:--|:--:|:--:|:--
+|numEventChannelEventsRx|uint64|yes||
+|numEventChannelEventsTx|uint64|yes||
+|numOTAChannelDownstreamPackets|uint64|yes||
+|numOTAChannelEventsRx|uint64|yes||
+|numOTAChannelEventsTx|uint64|yes||
+|numOTAChannelUpstreamPackets|uint64|yes||
+|numOTAChannelUpstreamPacketsDroppedMissingPart|uint64|yes||
+
+---
+## Statistic Tables
+The below statistics can be accessed using *emanesh*.
+
+Name|Clearable|Description
+:--|:--:|:--
+EventChannelEventCountTable|yes|EventChannel Event count table.
+OTAChannelEventCountTable|yes|OTAChannel Event count table.
+OTAChannelPacketCountTable|yes|OTA packet count table.
 
