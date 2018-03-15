@@ -8,6 +8,7 @@
 ---
 ## Features
 
+The Raw Transport uses a specific network interface as the application/emulation boundary.
 
 ---
 ## Configuration Parameters
