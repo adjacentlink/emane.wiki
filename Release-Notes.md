@@ -71,7 +71,7 @@
 
   An additional column was added to the `OTAChannelPacketCountTable` emulator statistic table to indicate the number of packets dropped by the emulator due to missing one or more fragments broken out by source.
 
-  A new statistic `dropnumOTAChannelUpstreamPacketsDroppedMissingPart` was added to indicate total packets dropped due to missing fragments.
+  A new statistic `numOTAChannelUpstreamPacketsDroppedMissingPart` was added to indicate total packets dropped due to missing fragments.
 
   This functionality breaks OTA message compatibility with previous versions of emane.
 
