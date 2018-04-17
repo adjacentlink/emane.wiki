@@ -27,9 +27,9 @@ The location event provides the position of the platform and when computing azim
 
 Where:
 
- 1. The *north* attribute defines the longitudinal offset of the antenna location on the platform.
- 2. The *east* attribute defines the latitudinal offset of the antenna location on the platform.
- 3. The *up* attribute defines the vertical offset of the antenna location on the platform.
+ 1. The *north* attribute defines the longitudinal offset in meters of the antenna location on the platform.
+ 2. The *east* attribute defines the latitudinal offset in meters of the antenna location on the platform.
+ 3. The *up* attribute defines the vertical offset in meters of the antenna location on the platform.
 
 ### Defining Antenna Patterns
 
