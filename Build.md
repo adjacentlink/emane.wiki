@@ -7,6 +7,7 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 * [RHEL/CentOS 7](#rhelcentos-7)
 * [Fedora 26/27](#fedora-2627)
 * [Ubuntu 14.04/16.04 LTS](#ubuntu-14041604-lts)
+* [Ubuntu 18.04 LTS](#ubuntu-1804-lts)
 
 ## General Build Instructions
 
@@ -135,3 +136,34 @@ The general steps to build EMANE are the same across all distributions.
     # cd .debbuild
     # sudo dpkg -i *.deb
     ```
+
+## Ubuntu 18.04 LTS
+
+1. Install EMANE build dependencies:
+ 
+    ```
+    # sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-dev \
+    python-protobuf libpcap-dev libpcre3-dev uuid-dev debhelper pkg-config \
+    python-setuptools protobuf-compiler git dh-python python3-protobuf python3-setuptools 
+    ```
+
+3. Clone the EMANE repo:
+
+    ```
+    # git clone https://github.com/adjacentlink/emane.git
+    ```
+
+4. Build debs:
+
+    ```
+    # cd emane
+    # ./autogen.sh && ./configure && make deb
+    ```
+
+5. Install debs:
+
+    ```
+    # cd .debbuild
+    # sudo dpkg -i *.deb
+    ```
+
