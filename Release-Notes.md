@@ -9,6 +9,8 @@
 * Fixed RPM spec file Fedora version test for Python 3 to work for all versions >= 26.
 * [Pull 86](https://github.com/adjacentlink/emane/pull/86): Added missing function implementation for *INETAddr::isMulticast*.
 
+---
+
 ### 1.2.1
 
 ##### New Features
