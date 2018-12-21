@@ -1,3 +1,119 @@
+### 1.2.3
+
+##### New Features
+
+*   Added support for instantiating an emulator instance as part of
+    another application using an embedded radio model similar to what is
+    supported for embedded transports. 
+    
+    An embedded radio model is an `EMANE::MACLayerImplementor` derived class
+    that is instantiated as part of an application using
+    `NEMBuilder::buildMACLayer_T()`:
+
+    ```c++
+     // create an NEM builder
+     EMANE::Application::NEMBuilder nemBuilder{};
+    
+     // create an NEMLayers instance to hold the layers of your NEM
+     EMANE::Application::NEMLayers layers{};
+    
+     // create an instance of YOUR radio model
+     auto items =
+       nemBuilder.buildMACLayer_T<Embedded::RadioModel>(id,
+                                                  "embeddedradiomodel",
+                                                  {
+                                                     {"message",{sMessage}}
+                                                  },
+                                                  false);
+    
+     // store a borrowed reference to your radio model instance for your use
+     Embedded::RadioModel * pRadioModel{std::get<0>(items)};
+    
+     // add your radio model (as an NEMLayer) to your NEM layers
+     layers.push_back(std::move(std::get<1>(items)));
+    
+     // create and add to layers an emulator physical layer instance
+     layers.push_back(nemBuilder.buildPHYLayer(id,
+                                       "",
+                                       {
+                                        {"fixedantennagain",{"0.0"}},
+                                        {"fixedantennagainenable",{"on"}},
+                                        {"bandwidth",{"1M"}},
+                                        {"noisemode",{"all"}},
+                                        {"propagationmodel",{"precomputed"}},
+                                        {"systemnoisefigure",{"7.0"}},
+                                        {"subid",{"65533"}}
+                                       },
+                                       false));
+    
+     // create a list of all NEMs in your application
+     // (there should only be one)
+     EMANE::Application::NEMs nems{};
+    
+     nems.push_back(nemBuilder.buildNEM(id,
+                                        layers,
+                                        {},
+                                        false));
+    
+     // create application instance UUID
+     uuid_t uuid;
+     uuid_generate(uuid);
+    
+     // create an NEM manager to control the emulator state
+     // transitions and specify all the configuration traditionally
+     // part of the platform XML
+     auto pNEMManager =
+       nemBuilder.buildNEMManager(uuid,
+                            nems,
+                            {
+                             {"otamanagerchannelenable",{"on"}},
+                             {"otamanagergroup",{"224.1.2.8:45702"}},
+                             {"otamanagerloopback",{"on"}},
+                             {"otamanagerdevice",{"lo"}},
+                             {"eventservicegroup",{"224.1.2.8:45703"}},
+                             {"eventservicedevice",{"lo"}},
+                             {"controlportendpoint",{sControlPortEndpoint}}
+                            });
+    
+     // start the NEM manager
+     pNEMManager->start();
+    
+     // post-start the NEM manager
+     pNEMManager->postStart();
+    ```
+
+    See the [emane-embedded-example]( https://github.com/adjacentlink/emane-embedded-example) project for a complete example application.
+     
+* Added slot status `uint64` counters to the TDMA model to summarize
+slot performance:
+
+    *  **numTxSlotValid**: Number of valid Tx slots
+    *  **numTxSlotErrorMissed**: Number of Tx slot missed errors
+    *  **numTxSlotErrorTooBig**: Number of Tx slot too big errors
+    *  **numRxSlotValid**: Number of valid Rx slots
+    *  **numRxSlotErrorMissed**: Number of Rx slot missed errors
+    *  **numRxSlotErrorRxDuringIdle**: Number of Rx slot rx during idle errors
+    *  **numRxSlotErrorRxDuringTx**: Number of Rx slot during tx errors
+    *  **numRxSlotErrorRxTooLong**: Number of Rx slot rx too long errors
+    *  **numRxSlotErrorRxWrongFrequency**: Number of Rx slot rx wrong frequency errors
+    *  **numRxSlotErrorRxLock**: Number of Rx slot rx lock errors
+
+ 
+##### Bugs
+
+* [Issue 89](https://github.com/adjacentlink/emane/issues/89): Fixed
+    `GainManager` below horizon check. The variable holding the distance
+    between nodes, which is used in the below horizon check, was only
+    being populated when the transmitter was using antenna
+    profiles. The updated logic works with both fixed gain and antenna
+    profiles.
+
+* [Issue 88](https://github.com/adjacentlink/emane/issues/88) Added logic to the TDMA base model implementation to cancel a pending transmit timer on stop. This addresses a race condition where model contents may have been destroyed prior to a callback referencing those contents executing.
+
+* Syntax modifications to address segmentation faults caused by
+  redhat-hardened rpmbuild compiler settings used in Fedora 29.
+
+---
 ### 1.2.2
 
 ##### Notes
