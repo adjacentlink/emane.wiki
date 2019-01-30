@@ -23,6 +23,7 @@ Latest stable version: 1.2.3
    * [[RF Pipe Model]]
    * [[IEEE 802.11abg Model]]
    * [[TDMA Model]]
+   * [LTE](https://github.com/adjacentlink/emane-model-lte)/[srsLTE-emane](https://github.com/adjacentlink/srsLTE-emane)
 * Utility Models  
    * [[Comm Effect Model]]
 * Transports  
