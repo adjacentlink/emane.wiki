@@ -11,6 +11,7 @@
    * [[RF Pipe|RF Pipe Model]]
    * [[IEEE802.11abg|IEEE 802.11abg Model]]
    * [[TDMA|TDMA Model]]
+   * [LTE](https://github.com/adjacentlink/emane-model-lte)/[srsLTE-emane](https://github.com/adjacentlink/srsLTE-emane)
 * Utility Models  
    * [[Comm Effect|Comm Effect Model]]
 * Transports  
