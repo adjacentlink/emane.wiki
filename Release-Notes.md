@@ -1,3 +1,22 @@
+### 1.2.4
+
+##### New Features
+
+*  Added `TxWhileRxInterferenceControlMessage` downstream control message
+   to allow a radio model that is capable of simultaneous transmit and
+   receive to specify energy to apply to the spectrum monitor as noise
+   during a transmission.
+
+##### Notes
+
+* This release results in no change in performance of the emulator or existing
+  radio models unless the new `TxWhileRxInterferenceControlMessage` is
+  transmitted by a radio model supporting simultaneous transmit and receive.
+  Radio models in this distribution do not support simultaneous transmit and
+  receive.
+
+---
+
 ### 1.2.3
 
 ##### New Features
