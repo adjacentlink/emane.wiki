@@ -91,7 +91,7 @@ When a TDMA model instance receives its schedule, it will take affect at the sta
 
 ### Defining a TDMA Schedule
 
-A TDMA Schedule is defined using XML. The XML [schema](https://github.com/adjacentlink/emane/blob/develop/src/emanesh/emanesh/schema/tdmaschedule.xsd) documents the details involved in authoring a schedule. Some important items to consider:
+A TDMA Schedule is defined using XML. The XML [schema](https://github.com/adjacentlink/emane/blob/master/src/python/emane/events/schema/tdmaschedule.xsd) documents the details involved in authoring a schedule. Some important items to consider:
 
  1. A schedule that contains a \<structure\> element is a full schedule and one without is an update schedule.
  2. A multiframe can define a default frequency, power, datarate and class. A frame can define the same defaults, overriding all or some of those defined in the multiframe. A transmit slot can override all or some frame or multiframe defaults, plus add an optional destination NEM. A receive slot can only override frequency.
