@@ -135,6 +135,7 @@ The general steps to build EMANE are the same across all distributions.
     ```
     # cd .debbuild
     # sudo dpkg -i *.deb
+    # sudo apt-get install -f
     ```
 
 ## Ubuntu 18.04 LTS
@@ -165,5 +166,6 @@ The general steps to build EMANE are the same across all distributions.
     ```
     # cd .debbuild
     # sudo dpkg -i *.deb
+    # sudo apt-get install -f
     ```
 
