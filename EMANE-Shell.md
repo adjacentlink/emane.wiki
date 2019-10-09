@@ -466,7 +466,7 @@ export EMANEMANIFESTPATH:/usr/share/emane/manifest:/path/to/your/local/model/man
 ```
 
 ===
-### emanesh Python Module
+### emane Python Module
 
 You can also reuse emane Python module classes in your own applications:
  * emane.shell.ControlPortClient
