@@ -48,12 +48,13 @@ Application/emulation boundaries are not limited to plugins loaded internally by
 
 In order to be interesting, a running emulation requires a scenario. A scenario is a set of *events* that are sent to one or more NEMs in order to change environmental characteristics. Events are delivered opaquely to registered radio model instances so individual radio models may require their own specialized events. Whenever possible we advocate reusing EMANE standard events over creating new events that do the same thing.
 
-The EMANE distribution contains five events:
+The EMANE distribution contains the following events:
  * Antenna Profile Event
  * Comm Effect Event
  * Location Event
  * Pathloss Event
  * TDMA Schedule Event
+ * Fading Selection Event
 
 Events are created by an event generator. The [[Event Service|Man Page emaneeventservice]] EMANE application processes [[configuration XML|Configuring the Event Service]] in order to determine the types of event generator plugins to instantiate, how the plugins should be configured and what general application level settings to apply.
 
@@ -61,11 +62,13 @@ The EMANE distribution contains one event generator that will create all the sta
  * [[EEL Generator]]
 
 and provides [[python modules|EMANE Shell]] to allow you to create your own event generator applications:
- * emanesh.events.EventService
- * emanesh.events.AntennaProfileEvent
- * emanesh.events.CommEffectEvent
- * emanesh.events.LocationEvent
- * emanesh.events.PathlossEvent
+ * emane.events.EventService
+ * emane.events.AntennaProfileEvent
+ * emane.events.CommEffectEvent
+ * emane.events.LocationEvent
+ * emane.events.PathlossEvent
+ * emane.events.TDMAScheduleEvent
+ * emane.events.FadingSelectionEvent
 
 ---
 ## Additional Plugins
