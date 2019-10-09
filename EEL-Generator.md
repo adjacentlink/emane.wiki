@@ -84,6 +84,11 @@ There are four EEL sentence parsing plugins:
     *unicastBitRate* is the unicast bit rate in bits/second (uint64)  
     *multicastBitRate* is the multicast bit rate in bits/second (uint64)
 
+5. Fading Selection Parser - Parses fading selection sentences and builds the resulting event.
+
+   *\<time\> nem:\<Id\> fadingselection nem:\<Id\>,'none'|'nakagami' [nem:\<Id\>,'none'|'nakagami']...*
+
+   
 ### Example Sentences
 
 ```
@@ -102,7 +107,7 @@ There are four EEL sentence parsing plugins:
 0.0  nem:2 commeffect nem:1,11.055000,22.000330,11.000000,13.000000,46,55 nem:3,0.000000,0.000000,0.000000,0.000000,10000,10000 nem:4,0.000000,0.000000,0.000000,0.000000,5000,5000 
 0.0  nem:3 commeffect nem:1,0.050000,0.025000,0.000000,0.000000,0,0 nem:2,0.000000,0.000000,0.000000,0.000000,10000,10000 nem:4,0.000000,0.000000,0.000000,10.000000,0,0 
 0.0  nem:4 commeffect nem:1,0.000000,0.000000,50.000000,0.000000,0,0 nem:2,0.000000,0.000000,0.000000,0.000000,5000,5000 nem:3,0.000000,0.000000,0.000000,10.000000,0,0 
-
+0.0  nem:1 fadingselection nem:2,none nem:3,nakagami nem:4,none
 ```
 
 ---
@@ -144,6 +149,7 @@ EEL Loader plugin.
     <item value="location,velocity,orientation:eelloaderlocation:delta"/>
     <item value="pathloss:eelloaderpathloss:delta"/>
     <item value="antennaprofile:eelloaderantennaprofile:delta"/>
+    <item value="fadingselection:eelloaderfadingselection:delta"/>
   </paramlist>
 </eventgenerator>
 ```
