@@ -20,7 +20,7 @@ Options:
 * [info Command](#info-command)
 * [Shell Commands from the Command Line](#shell-commands-from-the-command-line)
 * [Manifest XML Search Path](#manifest-xml-search-path)
-* [emanesh Python Module](#emanesh-python-module)
+* [emane Python Module](#emane-python-module)
 
 ===
 ### Interactive Mode
