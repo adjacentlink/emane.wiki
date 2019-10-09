@@ -468,11 +468,13 @@ export EMANEMANIFESTPATH:/usr/share/emane/manifest:/path/to/your/local/model/man
 ===
 ### emanesh Python Module
 
-You can also reuse emanesh Python module classes in your own applications:
- * emanesh.ControlPortClient
- * emanesh.Manifest
- * emanesh.events.EventService
- * emanesh.events.AntennaProfileEvent
- * emanesh.events.CommEffectEvent
- * emanesh.events.LocationEvent
- * emanesh.events.PathlossEvent
+You can also reuse emane Python module classes in your own applications:
+ * emane.shell.ControlPortClient
+ * emane.shell.Manifest
+ * emane.events.EventService
+ * emane.events.AntennaProfileEvent
+ * emane.events.CommEffectEvent
+ * emane.events.LocationEvent
+ * emane.events.PathlossEvent
+ * emane.events.TDMAScheduleEvent
+ * emane.events.FadingSelectionEvent
