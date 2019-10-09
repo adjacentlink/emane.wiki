@@ -100,6 +100,12 @@ Upon the reception of an OTA packet with multiple transmitters, the physical lay
 
 Regardless of [*noisemode*](#noisemode), the radio model will only receive the packet when the *summed rxPower* > *rxSensitivity*. The radio model will receive no indication that this packet was a collaborative transmission.
 
+#### Fading Model
+
+The physical layer supports per source fading model selection that can be modified via fading selection events. Fading selection is controlled by the [*fading.model*](#fadingmodel) configuration parameter and can be one of either *none*, *event*, or *nakagami*. Specifying *event* requires fading selection events in order to determine the fading model to use per NEM source.
+
+
+
 ---
 ## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
