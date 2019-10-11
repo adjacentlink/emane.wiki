@@ -5,7 +5,8 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 ## Contents
 * [General Build Instructions](#general-build-instructions)
 * [RHEL/CentOS 7](#rhelcentos-7)
-* [Fedora 28/29](#fedora-2829)
+* [Fedora 29/30](#fedora-2930)
+* [Fedora 31](#fedora-31)
 * [Ubuntu 14.04/16.04 LTS](#ubuntu-14041604-lts)
 * [Ubuntu 18.04 LTS](#ubuntu-1804-lts)
 
@@ -75,7 +76,7 @@ The general steps to build EMANE are the same across all distributions.
     ```
 
 
-## Fedora 28/29
+## Fedora 29/30
 
 1. Install EMANE build dependencies:
  
@@ -106,6 +107,35 @@ The general steps to build EMANE are the same across all distributions.
     # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
     ```
 
+## Fedora 31
+
+1. Install EMANE build dependencies:
+ 
+    ```
+    # dnf install gcc-c++ autoconf automake libtool libxml2-devel protobuf-devel \
+    python3-protobuf libpcap-devel pcre-devel libuuid-devel rpm-build \
+    python3-setuptools python3-devel git make
+    ```
+
+2. Clone the EMANE repo:
+
+    ```
+    # git clone https://github.com/adjacentlink/emane.git
+    ```
+
+4. Build RPMs:
+
+    ```
+    # cd emane
+    # ./autogen.sh && ./configure && make rpm
+    ```
+
+5. Install RPMs:
+
+    ```
+    # cd .rpmbuild
+    # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
+    ```
 
 ## Ubuntu 14.04/16.04 LTS
 
