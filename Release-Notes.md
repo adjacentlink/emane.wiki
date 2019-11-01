@@ -1,3 +1,15 @@
+### 1.2.5
+
+##### Bugs
+
+* [Issue 97](https://github.com/adjacentlink/emane/issues/97): TDMA model earliest SOR in-band receiver lock selection error.
+
+* [051ec00](https://github.com/adjacentlink/emane/commit/051ec00b76254694f400084be35de30128cb5189): Noise recorder clear and flush updates.
+
+* [Issue 112](https://github.com/adjacentlink/emane/pull/112 ): Make otamessage.py python3 compatible.
+
+---
+
 ### 1.2.4
 
 ##### New Features
