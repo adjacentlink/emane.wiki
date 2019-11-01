@@ -5,9 +5,9 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 ## Contents
 * [General Build Instructions](#general-build-instructions)
 * [RHEL/CentOS 7](#rhelcentos-7)
-* [Fedora 29/30](#fedora-2930)
+* [Fedora 30](#fedora-30)
 * [Fedora 31](#fedora-31)
-* [Ubuntu 14.04/16.04 LTS](#ubuntu-14041604-lts)
+* [Ubuntu 16.04 LTS](#ubuntu-1604-lts)
 * [Ubuntu 18.04 LTS](#ubuntu-1804-lts)
 
 ## General Build Instructions
@@ -76,7 +76,7 @@ The general steps to build EMANE are the same across all distributions.
     ```
 
 
-## Fedora 29/30
+## Fedora 30
 
 1. Install EMANE build dependencies:
  
@@ -137,7 +137,7 @@ The general steps to build EMANE are the same across all distributions.
     # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
     ```
 
-## Ubuntu 14.04/16.04 LTS
+## Ubuntu 16.04 LTS
 
 1. Install EMANE build dependencies:
  
