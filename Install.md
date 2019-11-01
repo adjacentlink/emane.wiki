@@ -5,9 +5,8 @@ See the [[Build]] page for information on building EMANE from source.
 ## Contents
 * [Bundles](#bundles)
 * [RHEL/CentOS 7 (x86_64)](#rhelcentos-7-x86_64)
-* [Fedora 28 (x86_64)](#fedora-28-x86_64)
-* [Fedora 29 (x86_64)](#fedora-29-x86_64)
-* [Ubuntu 14.04 LTS (amd64)](#ubuntu-1404-lts-amd64)
+* [Fedora 30 (x86_64)](#fedora-30-x86_64)
+* [Fedora 31 (x86_64)](#fedora-31-x86_64)
 * [Ubuntu 16.04 LTS (amd64)](#ubuntu-1604-lts-amd64)
 * [Ubuntu 18.04 LTS (amd64)](#ubuntu-1804-lts-amd64)
 * [Package Signature](#package-signature)
@@ -18,12 +17,11 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 | Distro        | Bundle                                        | sha1sum |
 |---------------|-----------------------------------------------|---------|
-|RHEL/CentOS 7|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.el7.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.el7.x86_64.tar.gz.asc)|431f31da89b37ea9d4c77addfb11a1c1c4613ece|
-|Fedora 28      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.f28.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.f28.x86_64.tar.gz.asc)|6e99ae6a82b213a51066fe39e0e0c49e669b5551|
-|Fedora 29      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.f29.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.f29.x86_64.tar.gz.asc)|7c085da36d055e74bb97c8f998f42a3b0a7e19cf|
-|Ubuntu 14.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-1.ubuntu-14_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-1.ubuntu-14_04.amd64.tar.gz.asc)|a1298634207052bff9410a3ebd65b82c0f34e82c|
-|Ubuntu 16.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.ubuntu-16_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.ubuntu-16_04.amd64.tar.gz.asc)|1aa8ef4a6dd9a20e008cb66880cd76e5025f0fa4|
-|Ubuntu 18.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.ubuntu-18_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.ubuntu-18_04.amd64.tar.gz.asc)|b0ed3582d0b7f2ace1240c8febc22cfbe65aa85b|
+|RHEL/CentOS 7|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.el7.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.el7.x86_64.tar.gz.asc)|97413c52a2793e8e283722e0194a6ddd5a93ffcf|
+|Fedora 28      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f30.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f30.x86_64.tar.gz.asc)|dd3abb552c678d62dc0ec3df210b0063b6f1c846|
+|Fedora 31      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f31.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f31.x86_64.tar.gz.asc)|7cdf271eb4905b45bee39982321dab49b22f31b0|
+|Ubuntu 16.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz.asc)|79378cd266dc06d8bc1dd6ad742f5d8478fface5|
+|Ubuntu 18.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz.asc)|b6af97b38a303aefd2e6f1f316b4f8e0c3fa3e1e|
 
 
 ## RHEL/CentOS 7 (x86_64)
@@ -31,65 +29,48 @@ Pre-built packages for popular distributions are bundled together for convenienc
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.el7.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.el7.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.3-release-2.el7.x86_64.tar.gz
-    # cd emane-1.2.3-release-2/rpms/el7/x86_64
+    # tar zxvf emane-1.2.5-release-1.el7.x86_64.tar.gz
+    # cd emane-1.2.5-release-1/rpms/el7/x86_64
     # yum install epel-release 
     # yum install *.rpm
    ```
 
-## Fedora 28 (x86_64)
+## Fedora 30 (x86_64)
 
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.f28.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f30.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.3-release-2.f28.x86_64.tar.gz 
-    # cd emane-1.2.3-release-2/rpms/f28/x86_64
+    # tar zxvf emane-1.2.5-release-1.f30.x86_64.tar.gz 
+    # cd emane-1.2.5-release-1/rpms/f30/x86_64
     # dnf install *.rpm
     ```
 
-## Fedora 29 (x86_64)
+## Fedora 31 (x86_64)
 
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.f29.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f31.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.3-release-2.f29.x86_64.tar.gz 
-    # cd emane-1.2.3-release-2/rpms/f29/x86_64
+    # tar zxvf emane-1.2.5-release-1.f31.x86_64.tar.gz 
+    # cd emane-1.2.5-release-1/rpms/f31/x86_64
     # dnf install *.rpm
-    ```
-
-## Ubuntu 14.04 LTS (amd64)
-
-1. Get the latest EMANE bundle:
-
-    ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.3-release-1.ubuntu-14_04.amd64.tar.gz
-    ```
-
-2. Install EMANE from a pre-built bundle:
-
-    ```
-    # tar zxvf emane-1.2.3-release-1.ubuntu-14_04.amd64.tar.gz 
-    # cd emane-1.2.3-release-1/debs/ubuntu-14_04/amd64
-    # dpkg -i *.deb
-    # apt-get install -f
     ```
 
 ## Ubuntu 16.04 LTS (amd64)
@@ -97,14 +78,14 @@ Pre-built packages for popular distributions are bundled together for convenienc
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.ubuntu-16_04.amd64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.3-release-2.ubuntu-16_04.amd64.tar.gz 
-    # cd emane-1.2.3-release-2/debs/ubuntu-16_04/amd64
+    # tar zxvf emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz 
+    # cd emane-1.2.5-release-1/debs/ubuntu-16_04/amd64
     # dpkg -i *.deb
     # apt-get install -f
     ```
@@ -114,14 +95,14 @@ Pre-built packages for popular distributions are bundled together for convenienc
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.3-release-2.ubuntu-18_04.amd64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.3-release-2.ubuntu-18_04.amd64.tar.gz 
-    # cd emane-1.2.3-release-2/debs/ubuntu-18_04/amd64
+    # tar zxvf emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz 
+    # cd emane-1.2.5-release-1/debs/ubuntu-18_04/amd64
     # dpkg -i *.deb
     # apt-get install -f
     ```
