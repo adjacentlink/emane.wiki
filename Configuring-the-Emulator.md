@@ -79,7 +79,7 @@ Device to associate with the OTA channel multicast endpoint.
 *Occurrence Range:* [1,1]   
 
 ### **otamanagergroup**
-IPv4 or IPv6 Event Service OTA channel endpoint.
+IPv4 or IPv6 OTA channel multicast endpoint.
 
 *Type:* inetaddr   
 *Running-State Modifiable:* no   
