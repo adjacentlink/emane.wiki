@@ -110,6 +110,7 @@ The physical layer supports per source fading model selection that can be modifi
 ## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
 * [bandwidth](\#bandwidth)
+* [excludesamesubidfromfilterenable](\#excludesamesubidfromfilterenable)
 * [fading.model](\#fadingmodel)
 * [fading.nakagami.distance0](\#fadingnakagamidistance0)
 * [fading.nakagami.distance1](\#fadingnakagamidistance1)
@@ -140,6 +141,15 @@ Defines receiver bandwidth in Hz and also serves as the default bandwidth for OT
 *Occurrence Range:* [1,1]   
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 1000000   
+
+### **excludesamesubidfromfilterenable**
+Defines whether over-the-air (downstream) messages with a subid matching the emulator PHY subid (inband) should be processed for filter inclusion.
+
+*Type:* bool   
+*Running-State Modifiable:* no   
+*Occurrence Range:* [1,1]   
+*Value Range:* [no,yes]   
+*Default Value(s):* no 
 
 ### **fading.model**
 Defines the fading model: none, event, nakagami.
@@ -277,13 +287,13 @@ Noise maximum segment offset in microseconds.
 *Default Value(s):* 300000   
 
 ### **noisemode**
-Defines the noise processing mode of operation: none, all or outofband.
+Defines the noise processing mode of operation: none, all, outofband or passthrough.
 
 *Type:* string   
 *Running-State Modifiable:* no   
 *Occurrence Range:* [1,1]   
 *Default Value(s):* all   
-*Regex:* ^(none|all|outofband)$   
+*Regex:* ^(none|all|outofband|passthrough)$   
 
 ### **propagationmodel**
 Defines the pathloss mode of operation: precomputed, 2ray or freespace.
