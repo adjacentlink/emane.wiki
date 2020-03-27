@@ -1,3 +1,13 @@
+### 1.2.6
+
+##### New Features
+
+* [e0af1f6](https://github.com/adjacentlink/emane/commit/5fb9905fec3f83c90049de50f79da99ade0af1f6): Added SpectrumFilter support to the emulator physical layer. A physical layer spectrum filter is [added](https://github.com/adjacentlink/emane/blob/v1.2.6/include/emane/controls/spectrumfilteraddcontrolmessage.h#L77)/[removed](https://github.com/adjacentlink/emane/blob/v1.2.6/include/emane/controls/spectrumfilterremovecontrolmessage.h#L63) dynamically by a radio model. [Filter spectrum windows](https://github.com/adjacentlink/emane/blob/v1.2.6/include/emane/spectrumserviceprovider.h#L78) are [queried](https://github.com/adjacentlink/emane/blob/v1.2.6/include/emane/spectrumserviceprovider.h#L185) similar to spectrum energy windows, and are used in conjunction with spectrum energy windows to perform actions such as excision and cancellation.
+
+* [67c34ff](https://github.com/adjacentlink/emane/commit/93cd8c53cb5067ac4d81890ca5315c56267c34ff): Added physical layer [passthrough](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#noisemode) noise mode. When configured for passthrough noise, the physical layer will send all over-the-air messages, provided they have at least one frequency segment above the receiver sensitivity, to the radio model for processing. Spectrum monitor energy recording (signal and noise) does not occur in the    physical layer when in passthrough mode.
+
+---
+
 ### 1.2.5
 
 ##### Bugs
