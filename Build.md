@@ -9,6 +9,7 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 * [Fedora 31](#fedora-31)
 * [Ubuntu 16.04 LTS](#ubuntu-1604-lts)
 * [Ubuntu 18.04 LTS](#ubuntu-1804-lts)
+* [Ubuntu 20.04 LTS](#ubuntu-2004-lts)
 
 ## General Build Instructions
 
@@ -199,3 +200,31 @@ The general steps to build EMANE are the same across all distributions.
     # sudo apt-get install -f
     ```
 
+## Ubuntu 20.04 LTS
+
+1. Install EMANE build dependencies:
+ 
+    ```
+    # sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-dev \
+    libpcap-dev libpcre3-dev uuid-dev debhelper pkg-config protobuf-compiler git dh-python \
+    python3-protobuf python3-setuptools 
+    ```
+
+2. Clone the EMANE repo:
+
+    ```
+    # git clone https://github.com/adjacentlink/emane.git
+    ```
+3. Build debs:
+
+    ```
+    # cd emane
+    # ./autogen.sh && ./configure && make deb
+    ```
+
+4. Install debs:
+
+    ```
+    # cd .debbuild
+    # sudo dpkg -i *.deb
+    # sudo apt-get install -f
