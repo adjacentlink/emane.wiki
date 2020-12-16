@@ -1,3 +1,21 @@
+### 1.2.7
+
+##### New Features
+
+* [0bd1c3a](https://github.com/adjacentlink/emane/pull/159) & [2afbb07](https://github.com/adjacentlink/emane/pull/173): Allow custom MAC and Transport constructor arguments. Change uses a parameter pack to allow an arbitrary number of arguments to be passed to the custom constructors.  Using perfect forwarding there should be no additional cost in copying those params to the MAC instance.
+
+##### Bugs
+
+* [6ac55b0](https://github.com/adjacentlink/emane/commit/4e6d3aa78282c05a753712cd6057d522c6ac55b0): Fixed the physical layer checkHorizon calculation. checkHorizon calculates the distance to the earth's horizon as a function of a NEM's altitude. The calculation is performed to determine whether two NEMs are mutually in line of sight above the curved surface of the earth. The physical layer drops packets between two nodes when their summed distance to horizon is less than their distance apart. Calculation was incorrectly assuming NEM altitude above the earth's surface was always less than the mean earth radius.
+
+* [8b9c95d](https://github.com/adjacentlink/emane/commit/b5562d85bf56ec246ea2f1e33e67556cf8b9c95d): Fixed noise recorder clear issue for spectrum filters with sub-band bins. Stale wheel entry recordings were only overwritten for the sub-band bins specified during an update, leaving old energy in the remaining sub-band bins. Updated logic now clears all sub-band bins before setting the bins specified in the update when a stale wheel entry is detected.
+
+* [00032e4](https://github.com/adjacentlink/emane/commit/5d2d6c0de449e446cdf3f71193d7579e000032e4): Added pcap_set_immediate_mode to rawtransport.cc. Later Fedora and Ubuntu distros were experiencing a delay in packet read/receive processing. With immediate mode, packets are always delivered as soon as they arrive, with no buffering.
+
+
+
+---
+
 ### 1.2.6
 
 ##### New Features
