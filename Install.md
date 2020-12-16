@@ -5,10 +5,9 @@ See the [[Build]] page for information on building EMANE from source.
 ## Contents
 * [Bundles](#bundles)
 * [RHEL/CentOS 7 (x86_64)](#rhelcentos-7-x86_64)
-* [Fedora 30 (x86_64)](#fedora-30-x86_64)
-* [Fedora 31 (x86_64)](#fedora-31-x86_64)
-* [Ubuntu 16.04 LTS (amd64)](#ubuntu-1604-lts-amd64)
+* [Fedora 33 (x86_64)](#fedora-33-x86_64)
 * [Ubuntu 18.04 LTS (amd64)](#ubuntu-1804-lts-amd64)
+* [Ubuntu 20.04 LTS (amd64)](#ubuntu-2004-lts-amd64)
 * [Package Signature](#package-signature)
 
 ## Bundles
@@ -17,77 +16,42 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 | Distro        | Bundle                                        | sha1sum |
 |---------------|-----------------------------------------------|---------|
-|RHEL/CentOS 7|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.el7.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.el7.x86_64.tar.gz.asc)|97413c52a2793e8e283722e0194a6ddd5a93ffcf|
-|Fedora 28      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f30.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f30.x86_64.tar.gz.asc)|dd3abb552c678d62dc0ec3df210b0063b6f1c846|
-|Fedora 31      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f31.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f31.x86_64.tar.gz.asc)|7cdf271eb4905b45bee39982321dab49b22f31b0|
-|Ubuntu 16.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz.asc)|79378cd266dc06d8bc1dd6ad742f5d8478fface5|
-|Ubuntu 18.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz.asc)|b6af97b38a303aefd2e6f1f316b4f8e0c3fa3e1e|
-
+|RHEL/CentOS 7|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.el7.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.el7.x86_64.tar.gz.asc)|6ec4a5a9161667d90e5e2a39ce9cc7ecb5539d53|
+|Fedora 33      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.f33.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.f33.x86_64.tar.gz.asc)|7de17b4550a9f4222e2441f72f28dd93ef37cbba|
+|Ubuntu 18.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz.asc)|acfc2eb5938d48506c898e6e20ca8b72a2a6001d|
+|Ubuntu 20.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz.asc)|6dfbd09e111e661978ff81ffd14b635e48bd5982|
 
 ## RHEL/CentOS 7 (x86_64)
 
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.el7.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.el7.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.5-release-1.el7.x86_64.tar.gz
-    # cd emane-1.2.5-release-1/rpms/el7/x86_64
+    # tar zxvf emane-1.2.7-release-1.el7.x86_64.tar.gz
+    # cd emane-1.2.7-release-1/rpms/el7/x86_64
     # yum install epel-release 
     # yum install *.rpm
    ```
 
-## Fedora 30 (x86_64)
+## Fedora 33 (x86_64)
 
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f30.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.f33.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.5-release-1.f30.x86_64.tar.gz 
-    # cd emane-1.2.5-release-1/rpms/f30/x86_64
+    # tar zxvf emane-1.2.7-release-1.f33.x86_64.tar.gz 
+    # cd emane-1.2.7-release-1/rpms/f33/x86_64
     # dnf install *.rpm
-    ```
-
-## Fedora 31 (x86_64)
-
-1. Get the latest EMANE bundle:
-
-    ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.f31.x86_64.tar.gz
-    ```
-
-2. Install EMANE from a pre-built bundle:
-
-    ```
-    # tar zxvf emane-1.2.5-release-1.f31.x86_64.tar.gz 
-    # cd emane-1.2.5-release-1/rpms/f31/x86_64
-    # dnf install *.rpm
-    ```
-
-## Ubuntu 16.04 LTS (amd64)
-
-1. Get the latest EMANE bundle:
-
-    ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz
-    ```
-
-2. Install EMANE from a pre-built bundle:
-
-    ```
-    # tar zxvf emane-1.2.5-release-1.ubuntu-16_04.amd64.tar.gz 
-    # cd emane-1.2.5-release-1/debs/ubuntu-16_04/amd64
-    # dpkg -i *.deb
-    # apt-get install -f
     ```
 
 ## Ubuntu 18.04 LTS (amd64)
@@ -95,18 +59,34 @@ Pre-built packages for popular distributions are bundled together for convenienc
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.5-release-1.ubuntu-18_04.amd64.tar.gz 
-    # cd emane-1.2.5-release-1/debs/ubuntu-18_04/amd64
+    # tar zxvf emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz 
+    # cd emane-1.2.7-release-1/debs/ubuntu-18_04/amd64
     # dpkg -i *.deb
     # apt-get install -f
     ```
 
+## Ubuntu 20.04 LTS (amd64)
+
+1. Get the latest EMANE bundle:
+
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz
+    ```
+
+2. Install EMANE from a pre-built bundle:
+
+    ```
+    # tar zxvf emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz 
+    # cd emane-1.2.7-release-1/debs/ubuntu-20_04/amd64
+    # dpkg -i *.deb
+    # apt-get install -f
+    ```
 
 ## Package Signature
 
