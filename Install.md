@@ -5,8 +5,8 @@ See the [[Build]] page for information on building EMANE from source.
 ## Contents
 * [Bundles](#bundles)
 * [RHEL/CentOS 7 (x86_64)](#rhelcentos-7-x86_64)
+* [RHEL/CentOS 8 (x86_64)](#rhelcentos-8-x86_64)
 * [Fedora 33 (x86_64)](#fedora-33-x86_64)
-* [Ubuntu 18.04 LTS (amd64)](#ubuntu-1804-lts-amd64)
 * [Ubuntu 20.04 LTS (amd64)](#ubuntu-2004-lts-amd64)
 * [Package Signature](#package-signature)
 
@@ -16,59 +16,62 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 | Distro        | Bundle                                        | sha1sum |
 |---------------|-----------------------------------------------|---------|
-|RHEL/CentOS 7|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.el7.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.el7.x86_64.tar.gz.asc)|6ec4a5a9161667d90e5e2a39ce9cc7ecb5539d53|
-|Fedora 33      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.f33.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.f33.x86_64.tar.gz.asc)|7de17b4550a9f4222e2441f72f28dd93ef37cbba|
-|Ubuntu 18.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz.asc)|acfc2eb5938d48506c898e6e20ca8b72a2a6001d|
-|Ubuntu 20.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz.asc)|6dfbd09e111e661978ff81ffd14b635e48bd5982|
+|RHEL/CentOS 7|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.el7.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.el7.x86_64.tar.gz.asc)|64e3facb559ca74a24cafdb6c1094c29efa8d01d|
+|RHEL/CentOS 8|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.el8.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.el8.x86_64.tar.gz.asc)|34d6fccda54c7bad78e1ee97f83bbadb9af3c8e2|
+|Fedora 33      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.f33.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.f33.x86_64.tar.gz.asc)|0c6f68c6d9fac02a3ad8e734f0354e8d71fe03ae|
+|Ubuntu 20.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.ubuntu-20_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.ubuntu-20_04.amd64.tar.gz.asc)|65903e2b5198adb81cdd714a051e44ea623673d3|
 
 ## RHEL/CentOS 7 (x86_64)
 
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.el7.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.el7.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.7-release-1.el7.x86_64.tar.gz
-    # cd emane-1.2.7-release-1/rpms/el7/x86_64
+    # tar zxvf emane-1.3.1-release-1.el7.x86_64.tar.gz
+    # cd emane-1.3.1-release-1/rpms/el7/x86_64
     # yum install epel-release 
     # yum install *.rpm
    ```
+
+
+## RHEL/CentOS 8 (x86_64)
+
+1. Get the latest EMANE bundle:
+
+    ```
+    # wget https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.el8.x86_64.tar.gz
+    ```
+
+2. Install EMANE from a pre-built bundle:
+
+    ```
+    # tar zxvf emane-1.3.1-release-1.el8.x86_64.tar.gz
+    # cd emane-1.3.1-release-1/rpms/el8/x86_64
+    # dnf install epel-release 
+    # dnf config-manager --set-enabled powertools
+    # dnf install *.rpm
+   ```
+
 
 ## Fedora 33 (x86_64)
 
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.f33.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.f33.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.7-release-1.f33.x86_64.tar.gz 
-    # cd emane-1.2.7-release-1/rpms/f33/x86_64
+    # tar zxvf emane-1.3.1-release-1.f33.x86_64.tar.gz 
+    # cd emane-1.3.1-release-1/rpms/f33/x86_64
     # dnf install *.rpm
-    ```
-
-## Ubuntu 18.04 LTS (amd64)
-
-1. Get the latest EMANE bundle:
-
-    ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz
-    ```
-
-2. Install EMANE from a pre-built bundle:
-
-    ```
-    # tar zxvf emane-1.2.7-release-1.ubuntu-18_04.amd64.tar.gz 
-    # cd emane-1.2.7-release-1/debs/ubuntu-18_04/amd64
-    # dpkg -i *.deb
-    # apt-get install -f
     ```
 
 ## Ubuntu 20.04 LTS (amd64)
@@ -76,14 +79,14 @@ Pre-built packages for popular distributions are bundled together for convenienc
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.3.1-release-1.ubuntu-20_04.amd64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.2.7-release-1.ubuntu-20_04.amd64.tar.gz 
-    # cd emane-1.2.7-release-1/debs/ubuntu-20_04/amd64
+    # tar zxvf emane-1.3.1-release-1.ubuntu-20_04.amd64.tar.gz 
+    # cd emane-1.3.1-release-1/debs/ubuntu-20_04/amd64
     # dpkg -i *.deb
     # apt-get install -f
     ```
