@@ -2,7 +2,7 @@ Welcome to the EMANE wiki!
 
 EMANE (Extendable Mobile Ad-hoc Network Emulator) is an open source distributed emulation framework which provides wireless network experimenters with a highly flexible modular environment for use during the design, development and testing of simple and complex network architectures.
 
-Latest stable version: 1.2.7  
+Latest stable version: 1.3.1  
 [[Release Notes]]  
 [Developer Documentation](https://adjacentlink.com/documentation/emane/v1.2.1)
 
@@ -23,7 +23,7 @@ Latest stable version: 1.2.7
    * [[RF Pipe Model]]
    * [[IEEE 802.11abg Model]]
    * [[TDMA Model]]
-   * [LTE](https://github.com/adjacentlink/emane-model-lte)/[srsLTE-emane](https://github.com/adjacentlink/srsLTE-emane)
+   * [LTE](https://github.com/adjacentlink/emane-model-lte)/[srsRAN-emane](https://github.com/adjacentlink/srsRAN-emane)
 * Utility Models  
    * [[Comm Effect Model]]
 * Transports  
