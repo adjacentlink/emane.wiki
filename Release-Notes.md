@@ -1,3 +1,22 @@
+### 1.3.1
+
+##### New Features
+
+* [afb0271](https://github.com/adjacentlink/emane/commit/aab0b4f54ddac7a089df71e80122ced7bafb0271): Added MIMO capability to the emulator physical layer. The physical layer supports MIMO by allowing simultaneous use of multiple transmit and receive antenna. Waveform implementation specifics are modeled within the radio model, with MIMO control messages conveying transmit and receive information between the layers.
+
+* [02f0500](https://github.com/adjacentlink/emane/commit/298af954ce844503841fdb493ac45f1f302f0500): Added Doppler shift processing to the emulator physical layer. Doppler shift is calculated when both the transmitter and receiver location and velocity are known at the receiver, and the physical layer `dopplershiftenable` parameter is set to `on`. Setting `dopplershiftenable` to `off` disables Doppler shift processing.
+
+* [66c74fd](https://github.com/adjacentlink/emane/commit/0c183c4549993482d58c850d8b87cc39666c74fd): Updated the physical layer ReceivePowerTable to include per antenna path per frequency: pathloss, tx gain, and rx gain values used to compute the most recent receive power. Pathloss value is either a precomputed value or the calculated freespace or 2ray computed value, depending on `propagationmodel`. The tx and rx gain values are either fixed or computed from the current antenna profile, depending on `fixedantennagainenable`.
+  
+* [Pull 198](https://github.com/adjacentlink/emane/pull/198): Added lognormal fading model to the emulator physical layer. The Lognormal fading model was created to more accurately model Free Space Optical (FSO) loss, but is written in a purely statistical manner so it may have other uses. The model works by creating a constant series of fades, each of which has a constant fade depth that may or may not cause packet loss. The model keeps internal state on the time each fading period ends, and generates a new fading period once
+ a packet arrives after the current fading period has ended. Fade depths (related to the effective pathloss experienced during the fade) are lognormally distributed (but constant during a given fading period). Fade lengths are normally distributed.
+
+##### Bugs
+
+* [8755b9f](https://github.com/adjacentlink/emane/commit/0426631f41c4cd429df855432974e3382b9d206b): For the physical layer 2ray propagation model, limit remote and local altitude inputs to a minimum of 1.0 meters to avoid divergence to infinite pathloss as altitude approaches 0.
+
+---
+
 ### 1.2.7
 
 ##### New Features
