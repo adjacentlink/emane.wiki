@@ -102,15 +102,30 @@ Regardless of [*noisemode*](#noisemode), the radio model will only receive the p
 
 #### Fading Model
 
-The physical layer supports per source fading model selection that can be modified via fading selection events. Fading selection is controlled by the [*fading.model*](#fadingmodel) configuration parameter and can be one of either *none*, *event*, or *nakagami*. Specifying *event* requires fading selection events in order to determine the fading model to use per NEM source.
+The physical layer supports per source fading model selection that can be modified via fading selection events. Fading selection is controlled by the [*fading.model*](#fadingmodel) configuration parameter and can be one of either *none*, *event*, *nakagami*, or *lognormal*. Specifying *event* requires fading selection events in order to determine the fading model to use per NEM source.
 
+The Nakagami-m Fading model uses a gamma distribution to determine a fade loss value based on distance and power. Configuration parameters provide the ability to model various fading effects experienced in both indoor and outdoor environments based on empirical data. Parameters are used to specify two distance thresholds (meters) to establish three distance bounds: *below*, *between*, and *above*; and three shape factors corresponding to the three distance bounds.
 
-
+The Lognormal Fading model models Free Space Optical (FSO) loss using a statistical mechanism. The Lognormal Fading model works by creating a constant series of fades, each having a constant fade depth that may contribute to over-the-air loss. The fading model keeps track of the time each fading period ends and generates a new fading period upon the arrival of the next over-ther-air frame after the conclusion of the current fading period. Fade depths are log normally distributed but constant during a given fading period. Fade lengths are normally distributed.
+    
+Lognormal Fading model configuration parameters are used to relate the fading depth to pathloss in order to cause a corresponding amount of over-the-air loss. There is an inverse relationship bewteen fading depth and pathloss, where lower values for fading depth result in 100% loss, while higher values result in no loss. For values between no loss and full loss, linear interpolation is used to calculate the corresponding pathloss which may result in random loss during the fading period.
+ 
 ---
 ## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
+
 * [bandwidth](\#bandwidth)
+* [compatibilitymode](\#compatibilitymode)
+* [dopplershiftenable](\#dopplershiftenable)
 * [excludesamesubidfromfilterenable](\#excludesamesubidfromfilterenable)
+* [fading.lognormal.dlthresh](\#fadinglognormaldlthresh)
+* [fading.lognormal.dmu](\#fadinglognormaldmu)
+* [fading.lognormal.dsigma](\#fadinglognormaldsigma)
+* [fading.lognormal.duthresh](\#fadinglognormalduthresh)
+* [fading.lognormal.lmean](\#fadinglognormallmean)
+* [fading.lognormal.lstddev](\#fadinglognormallstddev)
+* [fading.lognormal.maxpathloss](\#fadinglognormalmaxpathloss)
+* [fading.lognormal.minpathloss](\#fadinglognormalminpathloss)
 * [fading.model](\#fadingmodel)
 * [fading.nakagami.distance0](\#fadingnakagamidistance0)
 * [fading.nakagami.distance1](\#fadingnakagamidistance1)
@@ -127,7 +142,10 @@ The following configuration parameters are available to tailor layer functionali
 * [noisemaxsegmentduration](\#noisemaxsegmentduration)
 * [noisemaxsegmentoffset](\#noisemaxsegmentoffset)
 * [noisemode](\#noisemode)
+* [processingpoolsize](\#processingpoolsize)
 * [propagationmodel](\#propagationmodel)
+* [rxsensitivitypromiscuousmodeenable](\#rxsensitivitypromiscuousmodeenable)
+* [stats.receivepowertableenable](\#stats.receivepowertableenable)
 * [subid](\#subid)
 * [systemnoisefigure](\#systemnoisefigure)
 * [timesyncthreshold](\#timesyncthreshold)
@@ -142,6 +160,24 @@ Defines receiver bandwidth in Hz and also serves as the default bandwidth for OT
 *Value Range:* [1,18446744073709551615]   
 *Default Value(s):* 1000000   
 
+### **compatibilitymode**
+Defines the physical layer compatibility mode.
+
+*Type:* uint16   
+*Running-State Modifiable:* no   
+*Occurrence Range:* [1,1]   
+*Value Range:* [1,2]   
+*Default Value(s):* 1   
+
+### **dopplershiftenable**
+Defines whether to perform Doppler shift processing when location and velocity information is known for both the transmitter and receiver.
+
+*Type:* bool   
+*Running-State Modifiable:* no   
+*Occurrence Range:* [1,1]   
+*Value Range:* [no,yes]   
+*Default Value(s):* yes   
+
 ### **excludesamesubidfromfilterenable**
 Defines whether over-the-air (downstream) messages with a subid matching the emulator PHY subid (inband) should be processed for filter inclusion.
 
@@ -151,8 +187,80 @@ Defines whether over-the-air (downstream) messages with a subid matching the emu
 *Value Range:* [no,yes]   
 *Default Value(s):* no 
 
+### **fading.lognormal.dlthresh**
+Defines the lognormal fading depth lower threshold (below this threshold is 0% POR/100% loss).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 0.250000   
+
+### **fading.lognormal.dmu**
+Defines the lognormal fading depth mu (mean of underlying normal distribution).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 5.000000   
+
+### **fading.lognormal.dsigma**
+Defines the lognormal fading depth sigma (standard deviation of underlying normal distribution).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 1.000000   
+
+### **fading.lognormal.duthresh**
+Defines the lognormal fading depth upper threshold (above this threshold is 100% POR/0% loss).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 0.750000   
+
+### **fading.lognormal.lmean**
+Defines the lognormal fading length mean in seconds (normal distribution).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [0.000000,DOUBLE_MAX]   
+*Default Value(s):* 0.005000   
+
+### **fading.lognormal.lstddev**
+Defines the lognormal fading length standard deviation in seconds (normal distribution).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [0.000000,DOUBLE_MAX]   
+*Default Value(s):* 0.001000   
+
+### **fading.lognormal.maxpathloss**
+Defines the pathloss value (in dBm) corresponding to the fading depth lower threshold (0% POR/100% loss).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 100.000000   
+
+### **fading.lognormal.minpathloss**
+Defines the pathloss value (in dBm) corresponding to the fading depth upper threshold (100% POR/0% loss).
+
+*Type:* double   
+*Running-State Modifiable:* yes   
+*Occurrence Range:* [1,1]   
+*Value Range:* [-DOUBLE_MAX,DOUBLE_MAX]   
+*Default Value(s):* 0.000000   
+
 ### **fading.model**
-Defines the fading model: none, event, nakagami.
+Defines the fading model: none, event, nakagami, lognormal.
 
 *Type:* string   
 *Running-State Modifiable:* yes   
@@ -295,6 +403,17 @@ Defines the noise processing mode of operation: none, all, outofband or passthro
 *Default Value(s):* all   
 *Regex:* ^(none|all|outofband|passthrough)$   
 
+### **processingpoolsize**
+Defines the number of processing pool threads. If > 2, pool threads are used to process receive paths per receive antenna. Using a processing pool does not guarantee increased performance. The processing pool can reduce the amount of processing time for an upstream message that contains a large number of frequency segments and/or a large number of transmit antenna (MIMO). Without a processing pool receive paths are calculated serially in a loop. There is a threshold where serial processing is faster than the context switching of the thread pool.  Additionally, if the number of cores available to a running emane process is less than the processing pool size worse performance may be encountered.
+
+*Type:* uint16   
+*Running-State Modifiable:* no   
+*Occurrence Range:* [1,1]   
+*Value Range:* [0,65535]   
+*Default Value(s):* 0   
+*Regex:* ^(0|[2-9]|[1-9]\d+)$   
+
+
 ### **propagationmodel**
 Defines the pathloss mode of operation: precomputed, 2ray or freespace.
 
@@ -303,6 +422,25 @@ Defines the pathloss mode of operation: precomputed, 2ray or freespace.
 *Occurrence Range:* [1,1]   
 *Default Value(s):* precomputed   
 *Regex:* ^(precomputed|2ray|freespace)$   
+
+### **rxsensitivitypromiscuousmodeenable**
+Defines whether over-the-air messages are sent upstream if below receiver sensitivity. Compatibility mode  > 1 only. Messages sent upstream without a MIMOReceivePropertiesControlMessage.
+
+*Type:* bool   
+*Running-State Modifiable:* no   
+*Occurrence Range:* [1,1]   
+*Value Range:* [no,yes]   
+*Default Value(s):* no   
+
+### **stats.receivepowertableenable**
+Defines whether the receive power table will be populated. Large number of antenna (MIMO) and/or frequency segments will increases processing load when populating.
+
+*Type:* bool   
+*Running-State Modifiable:* no   
+*Occurrence Range:* [1,1]   
+*Value Range:* [no,yes]   
+*Default Value(s):* yes   
+
 
 ### **subid**
 Defines the emulator PHY subid used by multiple NEM definitions. Once instantiated, these NEMs may be using the same frequency. In order to differentiate between emulator PHY instances for different waveforms, the subid is used as part of the unique waveform identifying tuple: PHY Layer Registration Id, emulator PHY subid and packet center frequency.
