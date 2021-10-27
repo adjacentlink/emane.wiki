@@ -1,5 +1,14 @@
 ## Contents
 * [Features](#features)
+  * [Propagation Model](#propagation-model)
+  * [Receive Power Calculation](#receive-power-calculation)
+  * [Antenna Gain Support](#antenna-gain-support)
+  * [Noise Processing](#noise-processing)
+  * [Frequency Diversity](#frequency-diversity)
+  * [Collaborative Transmission](#collaborative-transmission)
+  * [Fading Models](#fading-models)
+  * [MIMO](#mimo)
+  * [Doppler](#doppler)
 * [Configuration Parameters](#configuration-parameters)
 * [Example XML](#example-xml)
 * [Statistics](#statistics)
@@ -58,7 +67,7 @@ Radio Models can send the physical layer an antenna profile control message to c
 
   2. If the antenna profile control message was sent as part of a downstream control processing request, the antenna profile event will be sent using the event multicast channel.
 
-#### Noise Processing
+### Noise Processing
 
 The physical layer provides the ability to assess the impact of intentional and unintentional noise sources within the emulation by adjusting the noise floor. This is achieved by summing the energy of signals within the appropriate frequency of interest over a given time interval and reporting a spectrum window containing received signal energy to a requesting radio model. A radio model should wait until the transmission end-of-reception time before requesting a spectrum window over a desired time period.
 
@@ -68,7 +77,7 @@ When recording all signal energy, it is the radio model's responsibility to remo
 
 The spectrum service can also be utilized by a radio model to support Dynamic Spectrum Access (*DSA*) by requesting a spectrum window over a valid time interval independent of an upstream packet reception.
 
-#### Frequency Diversity
+### Frequency Diversity
 
 The physical layer provides the ability to send multiple signals (of constant bandwidth) in frequency and/or time within a single OTA message. A radio model can utilize this feature by populating the frequency control message which accompanies a downstream packet processing request, with information for multiple frequency segments. Frequency segment information includes the segment center frequency, total time duration, and the offset from the transmission time stamp.
 
@@ -84,7 +93,7 @@ Depending on the current noise mode, one of four actions will be taken for all s
 
 A radio model will only receive those frequency segments where *rxPower* > *rxSensitivity*. Any frequency segment that has a center frequency that is not in the physical layer's frequency of interest list will cause the entire message to be treated as out-of-band.
 
-#### Collaborative Transmission
+### Collaborative Transmission
 
 The physical layer provides the ability to send a single OTA message specifying multiple transmitters to minimize OTA traffic. A radio model can utilize this feature by populating the transmitter control message, which accompanies a downstream packet processing request, with information for multiple transmitters. Transmitter information includes the NEM Id of the transmitter and the transmission power.
 
@@ -100,7 +109,7 @@ Upon the reception of an OTA packet with multiple transmitters, the physical lay
 
 Regardless of [*noisemode*](#noisemode), the radio model will only receive the packet when the *summed rxPower* > *rxSensitivity*. The radio model will receive no indication that this packet was a collaborative transmission.
 
-#### Fading Model
+### Fading Models
 
 The physical layer supports per source fading model selection that can be modified via fading selection events. Fading selection is controlled by the [*fading.model*](#fadingmodel) configuration parameter and can be one of either *none*, *event*, *nakagami*, or *lognormal*. Specifying *event* requires fading selection events in order to determine the fading model to use per NEM source.
 
@@ -108,8 +117,94 @@ The Nakagami-m Fading model uses a gamma distribution to determine a fade loss v
 
 The Lognormal Fading model models Free Space Optical (FSO) loss using a statistical mechanism. The Lognormal Fading model works by creating a constant series of fades, each having a constant fade depth that may contribute to over-the-air loss. The fading model keeps track of the time each fading period ends and generates a new fading period upon the arrival of the next over-ther-air frame after the conclusion of the current fading period. Fade depths are log normally distributed but constant during a given fading period. Fade lengths are normally distributed.
     
-Lognormal Fading model configuration parameters are used to relate the fading depth to pathloss in order to cause a corresponding amount of over-the-air loss. There is an inverse relationship bewteen fading depth and pathloss, where lower values for fading depth result in 100% loss, while higher values result in no loss. For values between no loss and full loss, linear interpolation is used to calculate the corresponding pathloss which may result in random loss during the fading period.
- 
+Lognormal Fading model configuration parameters are used to relate the fading depth to pathloss in order to cause a corresponding amount of over-the-air loss. There is an inverse relationship between fading depth and pathloss, where lower values for fading depth result in 100% loss, while higher values result in no loss. For values between no loss and full loss, linear interpolation is used to calculate the corresponding pathloss which may result in random loss during the fading period.
+
+### MIMO
+
+The physical layer supports MIMO by allowing simultaneous use of multiple transmit and receive antenna. Waveform implementation specifics are modeled within the radio model, with MIMO control messages conveying transmit and receive information between layers.
+
+#### Compatibility
+
+The MIMO capable physical layer is backward compatible with all radio models using with the emane 1.2.x non-MIMO API, allowing
+over-the-air compatibility between MIMO (compatibility 2) and non-MIMO (compatibility 1) radio models.  The physical layer [*compatibilitymode*](#compatibilitymode) parameter is used to select between the non-MIMO API and the MIMO API. The [*compatibilitymode*](#compatibilitymode) parameter defaults to `1` for the emane 1.2.x non-MIMO API. Radio models wishing to use the MIMO API should set [*compatibilitymode*](#compatibilitymode) to `2`. New radio models should use the compatibility 2 API, even if not modeling MIMO features. *Note: Existing compatiblity 1 radio models will require a recompile.*
+
+#### Multiple Antenna
+
+Using MIMO API control messages, a radio model can define any number of receive antenna (ideal omni or antenna profile defined), and  likewise, define multiple transmit antenna for each over-the-air transmission. Every received over-the-air message will be processed once for each receive path, where the total number of receive paths is equal to the number of transmit antenna multiplied by the number of receive antenna.
+
+Receive antennas are added using the `RxAntennaAddControlMessage`, updated using the `RxAntennaUpdateControlMessage`, and removed using the    `RxAntennaRemoveControlMessage`. When adding a receive antenna, a unique antenna index must be specified along with the frequency of interest information for the antenna and the antenna type: ideal omni (fixed gain) or antenna pattern defined (profile id and pointing). The unique index value supplied during `RxAntennaAddControlMessage` is how an antenna is referenced during an update or remove. It is also how per antenna receive power information is identified when communicating received over-the-air transmissions to the radio model via   `MIMOReceivePropertiesControlMessage`.
+
+When sending an over-the-transmission, a radio model specifies one or more transmit antenna along with one or more groups of frequency segments using `MIMOTransmitPropertiesControlMessage`. Each transmit antenna may be mapped to its own unique group of frequency segments or   share a group with other transmit antennas. Each transmit antenna is specified using a unique antenna index value which is unrelated to   indexes used when adding receive antennas via `RxAntennaAddControlMessage`.
+
+A radio model is free to use the same index for receive and transmit antennas to create its own logical association of the same antenna  being used for both receive and transmit. The physical layer does not store any transmit antenna information in the downstream direction. In
+the upstream (receive) direction, the physical layer caches computed gain information when using antenna profiles, so it is important to be consistent when indexing transmit antennas when sending over-the-air transmissions. For example, if NEM 1 has antenna *A1* and antenna *A2*, where *A1* is pointing at *(Az1,El1)* and *A2* is pointing at *(Az2,El2)*, sending over-the-air messages and alternating or changing transmit antenna indexes while not updating position and/or pointing, will defeat any possible receive side caching gains which are keyed off of transmit antenna index. Pick indexes for *A1* and *A2*, then be consistent so receiving physical layers will not invalidate cached antenna gains unless actual position and/or pointing updates dictate so.
+
+#### Antenna Defaults
+
+A radio model uses `RxAntennaAddControlMessage` to add receive antenna. Use one of the following methods to create antenna instances:
+
+```
+Antenna Antenna::createDefault();
+
+Antenna Antenna::createIdealOmni(AntennaIndex antennaIndex,
+                                 double dFixedGaindBi);
+
+Antenna Antenna::createProfileDefined(AntennaIndex antennaIndex,
+                                      const Pointing & pointing = {});
+```
+
+1. `Antenna::createDefault()`: Creates a default antenna which will either be an ideal omni with a fixed gain or a profile defined antenna, based on the  physical layer [*fixedantennagainenable*](#fixedantennagainenable) configuration parameter.
+
+2. `Antenna::createIdealOmni()`: Creates an ideal omni antenna with a specified fixed gain.
+
+3. `Antenna::createProfileDefined()`: Creates an antenna profile defined antenna with an optional initial pointing.
+
+If the newly created receive antenna does not have it's bandwidth set, the physical layer will use the value from its [*bandwidth*](#bandwidth) configuration  parameter.
+
+If the `RxAntennaAddControlMessage` contains an empty frequency of interest set, the physical layer will use the value(s) from its [*frequencyofinterest*](#frequencyofinterest) configuration parameter.
+
+When sending a `MIMOTransmitPropertiesControlMessage`, use one of the following methods to create the transmit antenna:
+
+```
+Antenna Antenna::createIdealOmni(AntennaIndex antennaIndex,
+                                 double dFixedGaindBi);
+
+Antenna Antenna::createProfileDefined(AntennaIndex antennaIndex,
+                                      const Pointing & pointing = {});
+```
+
+Use an empty antenna set when creating a `MIMOTransmitPropertiesControlMessage` to indicate use of the default antenna configuration, which follows the same assignment logic as `Antenna::createDefault()`.
+
+If the newly created antenna does not have it's bandwidth set, the physical layer will use the value from its [*bandwidth*](#bandwidth) configuration parameter.
+
+If any frequency segment has a 0 Hz frequency, the physical layer will use the value from its [*frequency*](#frequency) configuration parameter.
+
+If any frequency segment does not specify a transmit power, the physical layer will use the value from its [*txpower*](#txpower) configuration parameter.
+
+ #### Antenna Profiles and Pointing
+
+MIMO API radio models using antenna profiles must specify pointing information in every over-the-air transmission as part of  `MIMOTransmitPropertiesControlMessage`. The MIMO compatible physical layer supports event compatibility with compatibility 1 radio models using  external antenna profile events. Where, the `AntennaProfileEvent` allows for specifying profile and pointing information for a single antenna (always index 0) for each specified NEM.
+
+When using the MIMO API to point and transmit simultaneously, and modeling a logical re-pointing of the same antenna for receive, you must specify both a `MIMOTransmitPropertiesControlMessage` and a `RxAntennaUpdateControlMessage` in order for the pointing to take effect for receive.
+
+#### Spectrum Windows
+
+Each receive antenna has its own view of the spectrum, which internally maps to a unique spectrum monitor instance. When processing    received over-the-air transmissions, radio models should wait for end-of-reception and then query for a spectrum window from each receive antenna using:
+
+```
+SpectrumWindow
+SpectrumServiceProvider::requestAntenna(AntennaIndex antennaIndex,
+                                        std::uint64_t u64FrequencyHz,
+                                        const Microseconds & duration,
+                                        const TimePoint & startTime);
+```
+
+Using the requested SpectrumWindow(s), the `MIMOReceivePropertiesControlMessage`, and the contents of the radio model specific header, a radio model can perform its MIMO or non-MIMO receive processing.
+
+### Doppler
+
+The emulator physical layer calculates and applies Doppler shift when transmitter and receiver location and velocity are known at the receiver, and the [*dopplershiftenable*](#dopplershiftenable) configuration parameter is set to `on`. Doppler shift is applied when energy is added to spectrum monitor bins based on bandwidth overlap. Doppler shift information is communicated to [*compatibilitymode*](#compatibilitymode) 2 radio models via the `MIMOReceivePropertiesControlMessage` as a mapping of center frequencies and their corresponding shift, both in Hz. 
+
 ---
 ## Configuration Parameters
 The following configuration parameters are available to tailor layer functionality:
