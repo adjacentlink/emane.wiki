@@ -1,3 +1,13 @@
+### 1.3.2
+
+##### Bugs
+
+* [b6a1ce4](https://github.com/adjacentlink/emane/commit/78a5db356565525112ed1ec6ccc145d27b6a1ce4): Added additional AntennaManager logic when processing antenna profile updates to determine if a new pattern has been selected.
+
+* [cb13fb6](https://github.com/adjacentlink/emane/commit/6d7f138ecfbac79bef1979ac4247d37f8cb13fb6):  Added logic to GainManager to verify a local profile defined antenna pattern is defined prior to attempting to determine gain.
+
+---
+
 ### 1.3.1
 
 ##### New Features
