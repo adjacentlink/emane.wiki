@@ -6,7 +6,7 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 * [General Build Instructions](#general-build-instructions)
 * [RHEL/CentOS 7](#rhelcentos-7)
 * [RHEL/Rocky/CentOS Stream 8](#rhelrockycentos-stream-8)
-* [Fedora 35](#fedora-33)
+* [Fedora 35](#fedora-35)
 * [Ubuntu 20.04 LTS](#ubuntu-2004-lts)
 
 ## General Build Instructions
