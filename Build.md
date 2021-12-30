@@ -5,8 +5,8 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 ## Contents
 * [General Build Instructions](#general-build-instructions)
 * [RHEL/CentOS 7](#rhelcentos-7)
-* [Fedora 33](#fedora-33)
-* [Ubuntu 18.04 LTS](#ubuntu-1804-lts)
+* [RHEL/Rocky/CentOS Stream 8](#rhelrockycentos-stream-8)
+* [Fedora 35](#fedora-33)
 * [Ubuntu 20.04 LTS](#ubuntu-2004-lts)
 
 ## General Build Instructions
@@ -74,7 +74,44 @@ The general steps to build EMANE are the same across all distributions.
     # sudo yum install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
     ```
 
-## Fedora 33
+## RHEL/Rocky/CentOS Stream 8
+
+1. Enable the [EPEL](https://fedoraproject.org/wiki/EPEL) package repository and powertools:
+  
+    ```
+    # sudo dnf install epel-release
+    # sudo dnf config-manager --set-enabled powertools
+    ```
+
+2. Install EMANE build dependencies:
+ 
+    ```
+    # dnf install gcc-c++ autoconf automake libtool libxml2-devel protobuf-devel \
+    python3-protobuf libpcap-devel pcre-devel libuuid-devel rpm-build \
+    python3-setuptools python3-devel git make
+    ```
+
+3. Clone the EMANE repo:
+
+    ```
+    # git clone https://github.com/adjacentlink/emane.git
+    ```
+
+4. Build RPMs:
+
+    ```
+    # cd emane
+    # ./autogen.sh && ./configure && make rpm
+    ```
+
+5. Install RPMs:
+
+    ```
+    # cd .rpmbuild
+    # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
+    ```
+
+## Fedora 35
 
 1. Install EMANE build dependencies:
  
@@ -104,36 +141,6 @@ The general steps to build EMANE are the same across all distributions.
     # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
     ```
 
-## Ubuntu 18.04 LTS
-
-1. Install EMANE build dependencies:
- 
-    ```
-    # sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-dev \
-    libpcap-dev libpcre3-dev uuid-dev debhelper pkg-config protobuf-compiler git dh-python \
-    python3-protobuf python3-setuptools 
-    ```
-
-3. Clone the EMANE repo:
-
-    ```
-    # git clone https://github.com/adjacentlink/emane.git
-    ```
-
-4. Build debs:
-
-    ```
-    # cd emane
-    # ./autogen.sh && ./configure && make deb
-    ```
-
-5. Install debs:
-
-    ```
-    # cd .debbuild
-    # sudo dpkg -i *.deb
-    # sudo apt-get install -f
-    ```
 
 ## Ubuntu 20.04 LTS
 
