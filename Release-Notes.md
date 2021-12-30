@@ -1,3 +1,11 @@
+### 1.3.3
+
+##### Bugs
+
+* [ceab06e](https://github.com/adjacentlink/emane/commit/3e9534ec9e9c642e5c752bd58efd5715bceab06e):  Modified to address compile errors with gcc 11.2.1.
+
+--
+
 ### 1.3.2
 
 ##### Bugs
