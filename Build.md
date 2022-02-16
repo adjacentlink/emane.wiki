@@ -54,20 +54,28 @@ The general steps to build EMANE are the same across all distributions.
     # sudo yum install protobuf protobuf-devel protobuf-compiler protobuf-python
     ```
 
-4. Clone the EMANE repo:
+4. C++17 support:
+
+   ```
+   # sudo yum install centos-release-scl
+   # sudo yum install devtoolset-9
+   ```
+
+5. Clone the EMANE repo:
 
     ```
     # git clone https://github.com/adjacentlink/emane.git
     ```
 
-5. Build RPMs:
+6. Build RPMs using devtoolset:
 
     ```
+    # scl enable devtoolset-9 bash
     # cd emane
     # ./autogen.sh && ./configure && make rpm
     ```
 
-6. Install RPMs:
+7. Install RPMs:
 
     ```
     # cd .rpmbuild
