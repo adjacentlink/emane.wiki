@@ -65,7 +65,7 @@ The following steps 1 through 12 define the process of determining the *rxAntenn
         a11 = cos(pitch)cos(yaw)  
         a12 = cos(pitch)sin(yaw)  
         a13 = sin(pitch)  
-        a21 = -sin(pitch)cos(yaw)sin(roll) - cos(roll)sin(yaw)  
+        a21 = sin(pitch)cos(yaw)sin(roll) - cos(roll)sin(yaw)  
         a22 = cos(roll)cos(yaw) + sin(pitch)sin(roll)sin(yaw)  
         a23 = -cos(pitch)sin(roll)  
         a31 = -cos(yaw)sin(pitch)cos(roll) - sin(yaw)sin(roll)  
