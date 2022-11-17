@@ -1,10 +1,30 @@
+### 1.4.1
+
+##### New Features
+
+* [86854c4](https://github.com/adjacentlink/emane/commit/81a11297e52616c397b83d7eeccaf089486854c4): Added spectral mask support to the emulator physical layer to model the effects at receiving nodes from transmitters that radiate energy at frequencies (side lobes and spurs) outside its defined bandwidth (main lobe/beam).
+
+* [bc32fd7](https://github.com/adjacentlink/emane/commit/b69ff58feda69d5f28adfc0feb5b77df8bc32fd7): Changed the antennaprofile.dtd profile element quantifier to allow for an antenna manifest file with zero profiles to be valid.
+
+* [a1cc222](https://github.com/adjacentlink/emane/commit/bbb0b779e9067c49bcf4d6d441ff7ce71a1cc222): Updated build settings to c++17.
+
+##### Bugs
+
+* [5d4c88b](https://github.com/adjacentlink/emane/commit/06599ce4ef4d41b8ca6da14f41e9826495d4c88b): Restored radio model ability to set TX antenna bandwidth.
+
+* [449ef0b](https://github.com/adjacentlink/emane/commit/62cc159d54ad454536b872adf2393ba0b449ef0b): Fixed Doppler factor calculation.
+
+* [25eaa60](https://github.com/adjacentlink/emane/commit/509e7c6f1df91476c32dcdfab6a35be2e25eaa60): Updated term within transformation matrix that was incorrectly inverted when accounting for both sine(pitch) and sine(roll) in counter clockwise direction.
+
+---
+
 ### 1.3.3
 
 ##### Bugs
 
 * [ceab06e](https://github.com/adjacentlink/emane/commit/3e9534ec9e9c642e5c752bd58efd5715bceab06e):  Modified to address compile errors with gcc 11.2.1.
 
---
+---
 
 ### 1.3.2
 
