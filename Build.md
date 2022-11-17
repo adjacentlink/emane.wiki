@@ -6,7 +6,7 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 * [General Build Instructions](#general-build-instructions)
 * [RHEL/CentOS 7](#rhelcentos-7)
 * [RHEL/Rocky/CentOS Stream 8](#rhelrockycentos-stream-8)
-* [Fedora 35](#fedora-35)
+* [Fedora 37](#fedora-37)
 * [Ubuntu 20.04 LTS](#ubuntu-2004-lts)
 
 ## General Build Instructions
@@ -119,7 +119,7 @@ The general steps to build EMANE are the same across all distributions.
     # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
     ```
 
-## Fedora 35
+## Fedora 37
 
 1. Install EMANE build dependencies:
  
