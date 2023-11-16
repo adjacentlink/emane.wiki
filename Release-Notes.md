@@ -1,3 +1,31 @@
+### 1.5.1
+
+##### New Features
+
+* [befa0f3](https://github.com/adjacentlink/emane/commit/b990cd330d9d2a16428bd361b3a6cc149befa0f3): Initial development of the Bent Pipe radio model: a generic regenerative bent-pipe (u-bend) satellite model. The model supports configuration of one or more transponders, where each transponder may operate in ubend or process mode. A transponder operating in ubend mode will relay any successfully received over-the-air uplink frame over its downlink channel. A transponder operating in process mode will forward any successfully received over-the-air frame up the stack for processing.  Bent Pipe differentiates between operating as a satellite or ground station solely based on transponder receive  action, either ubend or process, and can be configured as a satellite with inter-satellite links by using a combination of ubend and process transponders.
+
+* [2be4840](https://github.com/adjacentlink/emane/commit/64d8ed464b8bd6de5f34082d5042603c32be4840): Added two configuration parameters to the virtual and raw transports:
+
+   `ethernet.type.unknown.priority` - Defines the emulator priority value
+   (DSCP used for IP) to use when the specified unknown Ethernet type is
+   encountered during downstream processing. Uses the following format:
+   `<ethernet type>:<priority>`. Prior to the availability of this
+   configuration parameter, the transport would assign all ethertypes not
+   IPv4 or IPv6 (categorized as unknown) a priority of 0.
+
+   `ethernet.type.arp.priority` - Defines the emulator priority value (DSCP
+   used for IP) to use when an ARP Ethernet frame is encountered during
+   downstream processing. Default is 0, which is the priority that has
+   always been assign to ARP.
+
+* [210df81](https://github.com/adjacentlink/emane/commit/75ab1350a6afb9d8b090d64154901ae4c210df81): Modified RFSignalTable internals and update method to use dB instead of mW. Added an additional SINR parameter to update method. Modified long duration average implementation. Changed NeighborMetricManager float usage to double for increased precision.
+
+##### Bugs
+
+* [5eda6db](https://github.com/adjacentlink/emane/commit/85ee5189bba1a75c5c355403c37ee10575eda6db) & [45fd7ef](https://github.com/adjacentlink/emane/commit/202d6e024c8871f56cebc33f8bdd3af0a45fd7ef): Fixed rfpipe issue with delay and/or jitter which incorrectly resulted in a compounded delay over time. Configuring a delay and/or jitter delays the insertion of the packet into the downstream queue using a timer. When the timer expires, the packet is inserted into the downstream queue where packets are worked off FIFO, rate limited by datarate.
+
+---
+
 ### 1.4.1
 
 ##### New Features
