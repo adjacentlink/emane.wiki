@@ -16,7 +16,7 @@ Pre-built packages for popular distributions are bundled together for convenienc
 
 | Distro        | Bundle                                        | sha256sum |
 |---------------|-----------------------------------------------|-----------|
-|RHEL/Rocky 8|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.el8.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.el8.x86_64.tar.gz.asc)|61ba44e6544a4fed67bf2dae706c2335476c024321f16f9b1512dec54da4d778|
+|RHEL/Rocky 8|[64-bit](https://adjacentlink.com/downloads/emane/emane-1.5.2-release-1.el8.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.5.2-release-1.el8.x86_64.tar.gz.asc)|ddb2db9d8fbc3deb4cb86d2d0ff27b26abe28757d8e2ffdf5ec482a45a72ede4|
 |Fedora 39      |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.f39.x86_64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.f39.x86_64.tar.gz.asc)|dbf5220f9130a24b5d07db58858dc8abe686e18b8fd461b79cd9472fbd04b1a6|
 |Ubuntu 20.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.ubuntu-20_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.ubuntu-20_04.amd64.tar.gz.asc)|fd69ed2b2ba00f26986f9b5c847fa68d2d109631d42c2d987c379bef587e36e6|
 |Ubuntu 22.04   |[64-bit](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.ubuntu-22_04.amd64.tar.gz) [*(sig)*](https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.ubuntu-22_04.amd64.tar.gz.asc)|5a4bfdb04ed45ec8b8220d7e8f51d78f1726887c3407ce9dbcfd7c237043d349|
@@ -26,14 +26,14 @@ Pre-built packages for popular distributions are bundled together for convenienc
 1. Get the latest EMANE bundle:
 
     ```
-    # wget https://adjacentlink.com/downloads/emane/emane-1.5.1-release-1.el8.x86_64.tar.gz
+    # wget https://adjacentlink.com/downloads/emane/emane-1.5.2-release-1.el8.x86_64.tar.gz
     ```
 
 2. Install EMANE from a pre-built bundle:
 
     ```
-    # tar zxvf emane-1.5.1-release-1.el8.x86_64.tar.gz
-    # cd emane-1.5.1-release-1/rpms/el8/x86_64
+    # tar zxvf emane-1.5.2-release-1.el8.x86_64.tar.gz
+    # cd emane-1.5.2-release-1/rpms/el8/x86_64
     # dnf install epel-release 
     # dnf config-manager --set-enabled powertools
     # dnf install *.rpm
