@@ -1,3 +1,13 @@
+### 1.5.2
+
+##### Bugs
+
+* [9bac424](https://github.com/adjacentlink/emane/commit/1bffeb3b1156ce1c001b366dedcde9c619bac424): Fixed BentPipe configuration regex for `transponder.transmit.txslots` to group `na` within the or expression.
+
+* [2e8d87b](https://github.com/adjacentlink/emane/commit/a715e9034850f87a861c21b9135c5b12b2e8d87b): Fixed issue with ieee80211abg model where number of terminals contributing to hidden interference (hidden terminals) was being calculated incorrectly. Since a terminal can not be hidden from itself, a change was made to skip the self-node when searching for hidden terminals.
+
+---
+
 ### 1.5.1
 
 ##### New Features
