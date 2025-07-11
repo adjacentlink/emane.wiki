@@ -5,7 +5,7 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 ## Contents
 * [General Build Instructions](#general-build-instructions)
 * [RHEL/Rocky/CentOS Stream 8](#rhelrockycentos-stream-8)
-* [RHEL/Rocky/CentOS Stream 8](#rhelrockycentos-stream-9)
+* [RHEL/Rocky/CentOS Stream 9](#rhelrockycentos-stream-9)
 * [Fedora 41](#fedora-41)
 * [Ubuntu 22.04 LTS](#ubuntu-2204-lts)
 * [Ubuntu 24.04 LTS](#ubuntu-2404-lts)
