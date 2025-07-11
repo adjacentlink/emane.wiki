@@ -4,10 +4,11 @@ See the [[Install]] page for information on installing EMANE from pre-built pack
 
 ## Contents
 * [General Build Instructions](#general-build-instructions)
-* [RHEL/CentOS 7](#rhelcentos-7)
 * [RHEL/Rocky/CentOS Stream 8](#rhelrockycentos-stream-8)
-* [Fedora 37](#fedora-37)
-* [Ubuntu 20.04 LTS](#ubuntu-2004-lts)
+* [RHEL/Rocky/CentOS Stream 8](#rhelrockycentos-stream-9)
+* [Fedora 41](#fedora-41)
+* [Ubuntu 22.04 LTS](#ubuntu-2204-lts)
+* [Ubuntu 24.04 LTS](#ubuntu-2404-lts)
 
 ## General Build Instructions
 
@@ -38,49 +39,6 @@ The general steps to build EMANE are the same across all distributions.
     # ./autogen.sh && ./configure --prefix=/usr && make install
     ```
 
-## RHEL/CentOS 7
-
-1. Install EMANE build dependencies and tools:
- 
-    ```
-    # sudo yum install autoconf automake git libtool libxml2-devel libpcap-devel \
-    pcre-devel libuuid-devel python-devel python-setuptools rpm-build make gcc-c++ 
-    ```
-
-3. Enable the [EPEL](https://fedoraproject.org/wiki/EPEL) package repository and install Google Protocol Buffer dependencies:
-  
-    ```
-    # sudo yum install epel-release
-    # sudo yum install protobuf protobuf-devel protobuf-compiler protobuf-python
-    ```
-
-4. C++17 support:
-
-   ```
-   # sudo yum install centos-release-scl
-   # sudo yum install devtoolset-9
-   ```
-
-5. Clone the EMANE repo:
-
-    ```
-    # git clone https://github.com/adjacentlink/emane.git
-    ```
-
-6. Build RPMs using devtoolset:
-
-    ```
-    # scl enable devtoolset-9 bash
-    # cd emane
-    # ./autogen.sh && ./configure && make rpm
-    ```
-
-7. Install RPMs:
-
-    ```
-    # cd .rpmbuild
-    # sudo yum install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
-    ```
 
 ## RHEL/Rocky/CentOS Stream 8
 
@@ -119,14 +77,52 @@ The general steps to build EMANE are the same across all distributions.
     # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
     ```
 
-## Fedora 37
+
+## RHEL/Rocky/CentOS Stream 9
+
+1. Enable the [EPEL](https://fedoraproject.org/wiki/EPEL) package repository and powertools:
+  
+    ```
+	# sudo dnf -y install epel-release dnf-plugins-core
+    # sudo dnf config-manager --enable crb
+    ```
+
+2. Install EMANE build dependencies:
+ 
+    ```
+    # dnf install git gcc-c++ make autoconf automake libtool rpm-build python3-setuptools \
+    libxml2-devel libpcap-devel pcre-devel libuuid-devel python3-devel \
+    python3-protobuf protobuf-devel
+    ```
+
+3. Clone the EMANE repo:
+
+    ```
+    # git clone https://github.com/adjacentlink/emane.git
+    ```
+
+4. Build RPMs:
+
+    ```
+    # cd emane
+    # ./autogen.sh && ./configure && make rpm
+    ```
+
+5. Install RPMs:
+
+    ```
+    # cd .rpmbuild
+    # sudo dnf install $(ls RPMS/x86_64/*.rpm RPMS/noarch/*.rpm | grep -v debuginfo)
+    ```
+
+## Fedora 41
 
 1. Install EMANE build dependencies:
  
     ```
-    # dnf install gcc-c++ autoconf automake libtool libxml2-devel protobuf-devel \
-    python3-protobuf libpcap-devel pcre-devel libuuid-devel rpm-build \
-    python3-setuptools python3-devel git make
+    # dnf install git gcc-c++ make autoconf automake libtool rpm-build python3-setuptools \
+    libxml2-devel libpcap-devel pcre-devel libuuid-devel python3-devel \
+    python3-protobuf protobuf-devel
     ```
 
 2. Clone the EMANE repo:
@@ -150,14 +146,44 @@ The general steps to build EMANE are the same across all distributions.
     ```
 
 
-## Ubuntu 20.04 LTS
+## Ubuntu 22.04 LTS
 
 1. Install EMANE build dependencies:
  
     ```
-    # sudo apt-get install gcc g++ autoconf automake libtool libxml2-dev libprotobuf-dev \
-    libpcap-dev libpcre3-dev uuid-dev debhelper pkg-config protobuf-compiler git dh-python \
-    python3-protobuf python3-setuptools 
+    # sudo apt-get install git gcc g++ autoconf automake libtool dh-python  debhelper python3-setuptools \
+    libxml2-dev libprotobuf-dev libpcap-dev libpcre3-dev uuid-dev pkg-config \
+    python3-protobuf protobuf-compiler
+    ```
+
+2. Clone the EMANE repo:
+
+    ```
+    # git clone https://github.com/adjacentlink/emane.git
+    ```
+3. Build debs:
+
+    ```
+    # cd emane
+    # ./autogen.sh && ./configure && make deb
+    ```
+
+4. Install debs:
+
+    ```
+    # cd .debbuild
+    # sudo dpkg -i *.deb
+    # sudo apt-get install -f
+
+
+## Ubuntu 24.04 LTS
+
+1. Install EMANE build dependencies:
+ 
+    ```
+    # sudo apt-get install git gcc g++ autoconf automake libtool dh-python  debhelper python3-setuptools \
+    libxml2-dev libprotobuf-dev libpcap-dev libpcre3-dev uuid-dev pkg-config \
+    python3-protobuf protobuf-compiler
     ```
 
 2. Clone the EMANE repo:
