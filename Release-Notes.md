@@ -1,9 +1,6 @@
 ### 1.5.3
 
-* [855047a](https://github.com/adjacentlink/emane/commit/855047a061ae46e0c7d81eba98cf024821dfd4b6)
-
-    Modification to emane.events.PathlossExEvent for Python 3.6.8 (Rocky
-    Linux 8) compatibility.
+##### New Features
 
 * [a94f33b](https://github.com/adjacentlink/emane/commit/a94f33b4b395f3bd7e3f7f80ab23a7146e242ed5)
 
