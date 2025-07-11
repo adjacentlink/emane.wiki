@@ -1,3 +1,78 @@
+### 1.5.3
+
+* [855047a](https://github.com/adjacentlink/emane/commit/855047a061ae46e0c7d81eba98cf024821dfd4b6)
+
+    Modification to emane.events.PathlossExEvent for Python 3.6.8 (Rocky
+    Linux 8) compatibility.
+
+* [a94f33b](https://github.com/adjacentlink/emane/commit/a94f33b4b395f3bd7e3f7f80ab23a7146e242ed5)
+
+    Added a new PathlossEx (pathloss extended) event to support the use of
+    different precomputed pathloss values based on transmit frequency by
+    specifying one or more transmit frequency (Hz) pathloss (dB) value
+    pairs from a given source to one or more destinations.
+    
+    A frequency of 0 Hz can be used to specify a default pathloss. If a
+    default is present, its associated pathloss will be used when no exact
+    frequency match is found. When no match is found and no default is
+    present, the transmission is dropped and the transmitter specific
+    Propagation Model drop table entry is incremented.
+    
+    PathlossExEvent is defined in
+    emane/src/libemane/pathlossexevent.proto.
+    
+    Modified the physical layer PrecomputedPropagationModelAlgorithm to
+    support both PathlossEvent and PathlossExEvent. All PathlossEvents are
+    treated the same as a PathlossExEvent specifying only the default (0
+    Hz) pathloss to use from the transmitter.
+    
+    Added emane.events python module support for PathlossExEvent.
+    
+    Added EEL generator support for PathlossExEvent via a pathlossex
+    sentence parser:
+    
+     <time> nem:<SrcId> pathlossex
+       [nem:<DestId>[,<frequencyHz>:<pathlossdB>[:<reversePathlossdB>]]+]+
+    
+    For example:
+    
+     0.0  nem:1 pathlossex nem:2,0:70,2.4G:75
+    
+    To support pathlossex sentences, the eel generator XML must include:
+    
+     <item value="pathlossex:eelloaderpathlossex:delta"/>
+    
+    Added emaneevent-pathlossex utility script for simple command line
+    PathlossExEvent generation.
+    
+    Added a new physical layer long form table to detail pathloss
+    information received via PathlossExEvents: pathlossexeventinfotable.
+
+    ```
+     nem 1   phy PathlossExEventInfoTable
+     | NEM | Frequency  | Pathloss |
+     | 2   | 2400000000 | 75.0     |
+     | 2   | 0          | 70.0     |
+    ```
+
+* [4167b9a](https://github.com/adjacentlink/emane/commit/4167b9a48b75f6e53f02c74f48d82bb6f0e599fd)
+
+    Added radio silence support to the physical layer. Radio silence is
+    controlled entirely in the physical layer and its current enable state
+    is not communicated to the radio model. Packets dropped when radio
+    silence is enabled are dropped before any other processing.
+    
+    Radio silence is controlled by the phyisical layer configuration
+    parameter 'radiosilenceenable'. When 'radiosilenceenable' is set to
+    'on' all transmissions are dropped. The parameter is running-state
+    modifiable, and defaults to 'off'.
+    
+    Added a new statistic numDownstreamPacketsRadioSilenceEnabledDrop
+    which indicates the total packets dropped/not transmitted due to
+    'radiosilenceenable' being set to 'on'
+
+---
+
 ### 1.5.2
 
 ##### Bugs
